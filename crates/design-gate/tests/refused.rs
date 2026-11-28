@@ -70,6 +70,7 @@ const CITING: &[(&str, Line)] = &[
     ("scaled-polygon", Line::Duration),
     ("scripted-sequence", Line::Duration),
     ("scrolling", Line::Presentation),
+    ("sums", Line::Duration),
     ("thimbleweed-park", Line::Duration),
     ("threshold-trigger", Line::Duration),
     ("two-components", Line::AboutTheRecord),
@@ -148,12 +149,12 @@ fn the_refusal_of_duration_is_load_bearing_in_fifteen_places() {
             of(Line::Both),
             of(Line::AboutTheRecord)
         ),
-        (14, 5, 3, 3),
+        (15, 5, 3, 3),
         "the duration line, the presentation line, both, and neither"
     );
     assert_eq!(
         of(Line::Duration) + of(Line::Both),
-        17,
+        18,
         "places the refusal of duration is load-bearing"
     );
 }

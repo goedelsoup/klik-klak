@@ -288,6 +288,10 @@ fn summary(src: &str) -> String {
 /// `one-place` moved it from 895 to 900: its citations of the record it answers and the files its
 /// measurements were read from, and the one `found-in` gained pointing back. One of those files is
 /// a test no record had cited, which is the 91st.
+///
+/// `sums` moved it from 900 to 907: its citations of the record it answers, the catalog entry it
+/// counted from, the three records its grounds are and the test that writes both shapes, and the
+/// one `script-boundary` gained pointing back. The test is the 92nd.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -311,7 +315,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (900, 146, 91));
+    assert_eq!((total, mentions, tests.len()), (907, 147, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -426,7 +430,11 @@ fn a_record_nothing_cites_is_named() {
     //
     // `one-place` is the 113th and adds two: it cites `found-in`, and the marker it closed cites
     // it back on the day it lands.
-    assert_eq!((c.len(), edges), (113, 459));
+    //
+    // `sums` is the 114th and adds five: it cites `script-boundary`, `escape-hatch`,
+    // `effect-list-semantics` and `duplication`, and the marker it closed cites it back on the day
+    // it lands.
+    assert_eq!((c.len(), edges), (114, 464));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -544,7 +552,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 51, "live open questions in this directory");
+    assert_eq!(total, 50, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -729,9 +737,13 @@ fn no_record_has_changed_what_it_decided() {
     // The sixty-fourth is `second-document`, edited for the first time: it asked whether a specimen
     // should be revised, and `revised-specimen` revised one and closed the marker on the same line.
     // The summary did not move.
+    //
+    // The sixty-fifth is `script-boundary`, edited for the first time: it said the cost of the cut
+    // was unmeasured and needed game source, and `sums` counted it in seven released games and
+    // closed the marker on the same line. The summary did not move.
     assert_eq!(
         edited,
-        64,
+        65,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
