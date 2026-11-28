@@ -97,12 +97,17 @@ fn talking(root: &Path) -> Vec<String> {
 /// bindings shows the player its lines in order, and `walked-in` asked whether that order was
 /// duration nobody had decided on. It is not: the turn's state is settled before the first line is
 /// shown, so the order belongs to the presenter and the state model has no instant between them.
+///
+/// **The twenty-fourth is `sums`, and it uses the word to say which line it means.** Twenty-two of
+/// the arithmetic statements shipped AGS games write are counters stepped every frame, and the
+/// record sets them aside on the duration line, naming it as `effect-list-semantics` asks a citing
+/// phase to.
 #[test]
 fn duration_is_the_presenters_and_the_state_model_is_free_of_it() {
     let root = repo_root();
     assert_eq!(
         talking(&root).len(),
-        23,
+        24,
         "files that say the word — this record is one"
     );
 

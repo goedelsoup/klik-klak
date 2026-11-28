@@ -205,11 +205,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `one-place` is the 113th and rests on no document either. Its evidence is twenty mutations of
 /// the specimens, read back by the format and the checker.
+///
+/// `sums` is the 114th and the 64th: `catalog/ags-game-sources` a third time, the same games'
+/// arithmetic, beside the checker test that writes the two shapes it found.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 113, "every record, in the order it was created");
+    assert_eq!(all.len(), 114, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -222,7 +225,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (63, 62, 45),
+        (64, 63, 45),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -449,6 +452,10 @@ fn the_evidence_each_record_rests_on() {
 /// `one-place` makes it two, for the same reason: which rule this repository's format should
 /// enforce is not a question about another engine, and what answered it was the format and the
 /// checker run on mutations of the specimens.
+///
+/// **`sums` clears it, by going back to a document already in the house.** Its question was how
+/// often a shipped AGS game writes a sum, which only game source can answer, and it rests on
+/// `.yidam/catalog/ags-game-sources.md` read a third time. Both runs are zero.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -464,7 +471,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (2, 0),
+        (0, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -550,12 +557,14 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// this repository's own format should enforce, and the evidence was mutations of its own
 /// specimens. A no-document record replaces a re-reading: five re-readings, one retrieval, two
 /// needing no document.
+///
+/// `sums` pushes `pq-stops` out and re-reads the AGS clones a third time, for their arithmetic. A
+/// re-reading replaces a re-reading: five re-readings, one retrieval, two needing no document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("pq-stops", Some(false)),
         ("larry-rooms", Some(false)),
         ("latched-close", Some(false)),
         ("ags-pickups", Some(true)),
@@ -563,6 +572,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("forced-order", Some(false)),
         ("revised-specimen", None),
         ("one-place", None),
+        ("sums", Some(false)),
     ];
 
     let root = repo_root();

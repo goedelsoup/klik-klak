@@ -1,7 +1,7 @@
 ---
 title: what the specimens found
 status: proposal
-reconciled: 63cbc29da9416aa2201677e76c701e31ce1b52b0
+reconciled: de94d9b05a108cca359e161728b72df1a7f7005b
 rests_on:
   - design/bounded-expression-language.md
   - .yidam/corpus/actor/player-character.yml
@@ -525,9 +525,15 @@ artifact they compose into. Noted rather than proposed — and noted more carefu
 
 ## Using them as fixtures
 
-**226 tests**, in `crates/reachability/tests` and `crates/game-format/tests`. This document said
+**228 tests**, in `crates/reachability/tests` and `crates/game-format/tests`. This document said
 thirty-eight for six phases; the figure was never derived from anything and is held by a check now
 (`crates/design-gate/tests/watermark.rs`).
+
+**Two of them write shapes no specimen has.** `crates/reachability/tests/sums.rs` builds the two
+kinds of sum shipped AGS games write that a puzzle reads: a tally of three things done in any order,
+which is three flags and an `and` in eight states, and a dial of ten values stepped both ways,
+which is ten states and twenty bindings that differ in two numbers. The test generates the dial in
+a loop because the format cannot. `.yidam/decisions/sums.yml`.
 
 **And three of them are here to say what these games could not have shown.**
 `crates/game-format/tests/declared.rs` counts the sixteen items across the six and finds every one

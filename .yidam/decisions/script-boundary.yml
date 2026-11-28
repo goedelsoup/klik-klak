@@ -93,4 +93,8 @@ rationale: |
   other API pages are still unread, and the question *how often does a shipped AGS game reach the
   hatch for a sum* has an answer in a corpus of published games that this repository does not hold.
   [escape-hatch](escape-hatch.yml) answered the same question for Delores by counting call sites,
-  and the equivalent count here needs game source rather than a manual. `[open]`
+  and the equivalent count here needs game source rather than a manual. `[open]` — *quoted; answered by
+  [sums](sums.yml).* Rarely, and never for something the format cannot say. Seven released games
+  write 114 arithmetic statements, and 11 are a sum a puzzle reads. Ten of those are tallies or
+  fail counts, which are flags and an `and`. The eleventh is a radio dial, which is twenty
+  bindings that differ in two numbers: a copy, not a missing state, and recorded as one.

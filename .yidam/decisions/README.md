@@ -162,10 +162,6 @@ does not re-emit it.
 
 - **:90** — **What this does not settle.** Whether the corpus should count deferrals at all. This record found four instances of one question by matching a phrase, which worked because the four happened to reach for the same words — and `marker-count`'s question, the one still refused, is exactly the machinery …
 
-### [script-boundary](script-boundary.yml)
-
-- **:96** — **What this does not settle.** What authors actually do with the arithmetic. The cut is clean and the *cost* of the cut is unmeasured: `Globalfunctions_General`, the `Maths` page and the fifty-odd other API pages are still unread, and the question *how often does a shipped AGS game reach the hatch f…
-
 ### [second-game-width](second-game-width.yml)
 
 - **:96** — **The question that remains is narrower again.** Not whether games have acts. This one does, and they are enforced. The question is whether an act's width *in puzzles* is small enough for the sum to stay cheap. The next reading is this game's hint book. The next measurement is the other Sierra sourc…
@@ -214,7 +210,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**51 open.**
+**50 open.**
 
 ## What nothing cites
 
