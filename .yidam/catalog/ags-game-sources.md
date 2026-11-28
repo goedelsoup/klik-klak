@@ -1,6 +1,6 @@
 ---
 name: AGS game sources on GitHub
-description: The script source of twelve Adventure Game Studio games their authors published, most of them released to players. Read for what authors wrote when they made an object pickable, rather than what they asked about it, and later for the dialog options no code of theirs ever shows.
+description: The script source of twelve Adventure Game Studio games their authors published, most of them released to players. Read for what authors wrote when they made an object pickable, rather than what they asked about it, and later for the dialog options no code of theirs ever shows, and the sums they write.
 type: dataset
 obtained: true
 retrieved: 2026-11-27
@@ -152,6 +152,54 @@ present, and all five of its commits carry the same 11 options and 6 dialogs. [v
 orphan in this sample was ever repaired, and the one game that has orphans has had the same ones
 for as long as its source has been public. [inference]
 
+## The arithmetic, read later
+
+`ags-arith` came back for a third question, left open by
+[script-boundary](../decisions/script-boundary.yml): how often a shipped game reaches through the
+script for a sum. A third scanner, kept outside the repository like the others, read only the files
+an author writes for one game, each room's `.asc` and `GlobalScript.asc`. Modules were left out, so
+code an author imported is not counted. Comments, strings and character literals were removed
+first. It found every `++`, `--`, compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) and
+assignment of a variable to an expression of itself, and each hit was then classified by hand from
+what reads the variable. [verified]
+
+**The released seven, Cart Life apart, write 114 such statements.** [verified]
+
+| What the sum is for | Statements |
+|---|---|
+| Presentation or interface | 38 |
+| A loop's own index | 28 |
+| Time: a counter stepped each frame | 22 |
+| Which line is said next | 6 |
+| A counted item: money in Demo Quest (`Room12.asc` 186, `Room30.asc` 295) | 2 |
+| A step of a sequence, written as `order = k` after `order == k-1` (*Pink Sky* `room36.asc`) | 6 |
+| A once-only latch written as `++` and read `== 0` (*Pink Sky* `room11.asc` 23) | 1 |
+| A sum on world state that a puzzle reads | 11 |
+
+**The eleven are in two games.** [verified]
+
+- *Pink Sky* `drillon`, stepped in `room15.asc` 94, `room22.asc` 97 and `room27.asc` 98, and read
+  `== 3` and `< 3` in rooms 7 and 31. `engineon`, stepped in `room7.asc` 102 and `room31.asc` 133,
+  read `< 2` and `== 2`. Both count things done in any order and are read against their top.
+- *The 4th Wall* `faith`, stepped in `room5.asc` 73, 124 and 143, once for each of three things
+  done in any order, and read at every value from 0 to 4 to choose what is said.
+- *Pink Sky* `switch` in `room36.asc` 43, counting failed attempts, read `== 2`.
+- *Pink Sky* `curr` in `room32.asc` 194 and 217, stepped up and down and wrapping over ten radio
+  stations. A puzzle reads the station it selects.
+
+**The score is written and never read.** `GiveScore` is called 24 times in the released games,
+19 in *Pink Sky* and 5 in Demo Quest, and once in Neofeud. No condition in any of the twelve reads
+the score. [verified] *Wilfred* and the demo game write no arithmetic at all, and *10 Ways from
+Sunday* and *I Rented a Boat* none on state. [verified]
+
+**The three not known to be released** write 20, and none is a puzzle's: Steamed Hams has 12 that
+rotate a response, 2 of time and 1 of presentation, and Neofeud and Cargo step a mouse mode and loop
+indices. The starter pack writes none. [verified]
+
+**Cart Life is a different kind of game.** It writes 1,485 such statements in 21 files, and 649
+are on variables named for money, stock, prices and wages. It is a retail simulation, and the
+arithmetic is the game. [verified] for the counts, [inference] for the reading.
+
 ## What was looked for and not found
 
 A shipped pickup that leaves the object pickable. None in 24. Twelve small games are not the AGS
@@ -168,4 +216,5 @@ board's threads were not read for player reports, because the forum rate-limits 
   `Game.agf`. They were not read for pickups, so a pickup window fixed before release would not
   show.
 - Cart Life's development before 2015, which its repository does not hold.
+- Script modules, for arithmetic. The sums above are in the files an author wrote for one game.
 - Every AGS game on GitHub outside these twelve, and every one whose source was never published.

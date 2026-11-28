@@ -1,0 +1,70 @@
+id: sums
+summary: >-
+  Sums are rare in shipped AGS games, and every one that a puzzle reads can be written in the
+  format as it stands. No arithmetic is added. The one shape that costs something, a dial stepped
+  up and down, costs a copy and not a state, and it is recorded as a case of the duplication
+  pressure.
+context: |
+  [script-boundary](script-boundary.yml) drew the format's line where AGS's own declarative layer
+  drew it: the interaction editor had no arithmetic, so nothing increments, and a sum is reached
+  only through the script. It left the cost open: *"how often does a shipped AGS game reach the
+  hatch for a sum"* needed game source, which this repository did not then hold.
+  [escape-hatch](escape-hatch.yml) had answered the same question for Delores by counting call
+  sites.
+
+  It holds game source now. [ags-game-sources](../catalog/ags-game-sources.md) lists twelve AGS
+  games whose script their authors published, seven of them released and small.
+decision: |
+  **1. The count.** In the seven released games, apart from Cart Life, the files an author wrote
+  for one game hold 114 arithmetic statements. [verified] Of those, 11 are a sum on world state
+  that a puzzle reads, and they are all in two games, *Pink Sky* and *The 4th Wall*. The other 103
+  are presentation, loop indices, frame counters, choosing the next line, money, steps of a
+  sequence and one latch. [verified] The table and every site are in the catalog.
+
+  **2. Each of the 103 already has its answer.** A frame counter is time, which
+  [effect-list-semantics](effect-list-semantics.yml) keeps out on purpose: this rests on its
+  duration line. Presentation, loop
+  indices and choosing the next line are not world state. Money is a counted item, which the
+  format already adds to with `give coin 3` and `spend`. The six sequence steps are written as
+  constants after a guard, which is `when order = k` and `do set order k+1`. The latch is a flag.
+  The score is written 24 times and read by no condition in any of the twelve games, so it is not
+  state either. [verified] for the reads, [inference] for the mapping.
+
+  **3. Eight of the eleven are a tally, and a tally is flags.** `drillon`, `engineon` and `faith`
+  each count things done in any order. What is state is which of them are done, and the count is
+  only a way of asking whether all of them are. One flag per site and an `and` say the same thing
+  in the same states. `crates/reachability/tests/sums.rs` writes three such sites and gets eight
+  states and a winnable game. [verified] `faith` is read at every count from 0 to 4, so writing it
+  exactly needs a disjunction for each value. That is longer but it is not a new construct.
+  [inference] `switch`, the fail count, is a tally of the same kind read at 2.
+
+  **4. The dial is the one shape that costs, and what it costs is a copy.** `curr` steps up and
+  down through ten stations and wraps. With no sum, each step names the value it leaves and the
+  value it reaches. Ten values and two buttons make twenty bindings that differ in two numbers.
+  The same test generates them in a loop, which the format cannot, and gets ten states. [verified]
+  So the state is not what grows. The text is, and a copy is what `AGENTS.md` and
+  [duplication](duplication.yml) say to ask about again.
+
+  **5. The decision: record, and add nothing.** The person who decides chose this over adding an
+  increment and over adding a wrapping step, on the measurement above. [verified] for the choice.
+  The dial is recorded here as a case of the duplication pressure. One dial in seven games is not
+  enough to say what the construct should be, and an increment would answer the copy by making
+  every counter unbounded at the point it is written.
+rationale: |
+  **Why a construct is not owed.** A primitive earns its place by being something the vocabulary
+  cannot say. Every one of the eleven can be said, and ten of them are said at no extra length.
+  The eleventh is said at twenty times the length, and the remedy for that is not yet clear. An
+  increment, `+1` with a wrap, and a selector class over a declared list would all remove the
+  copy. Each would also be a construct built for one game. [inference]
+
+  **Why Cart Life is apart.** It writes 1,485 such statements and 649 are on its economy. It is a
+  retail simulation: the arithmetic is what the player does, not what a puzzle reads.
+  [verified] for the counts. A format for point-and-click adventures is not asked to carry it, in
+  the same way [script-boundary](script-boundary.yml) leaves `repeatedly_execute` to the script.
+  [inference]
+
+  **What this does not settle.** Seven small games, most of them made in a month, are not the
+  catalogue. A longer commercial adventure may write dials and tallies more often. The count also
+  leaves out script modules, so a sum an author imported is not in it. [verified] for the scope,
+  [inference] for what lies outside it. If a second dial turns up, the duplication question has two
+  cases to compare.
