@@ -1,7 +1,7 @@
 ---
 title: A bounded expression language for authored interaction
 status: proposal
-reconciled: 0be685d8767d4783b3fda5ec8d116a41b1cd6ca9
+reconciled: edf5af908d759ea4668a3917789fa557b9c209ec
 rests_on:
   - .yidam/corpus/actor/player-character.yml
   - .yidam/corpus/data-format/interaction-table.yml
@@ -151,6 +151,16 @@ assigns and nothing increments. Nothing counts an inventory. [verified]
 Every one of those is in the grammar in section 2, and none of them is in the table. **So the gap
 this document exists to fill is exactly one thing: composition.** Having predicates is not what
 distinguishes this proposal from what AGS shipped. Combining them is.
+
+**What authors reached past the editor for, in arithmetic, is counted now, and it is little.**
+This format writes no sum on a counter either: `set` takes a constant, and the only addition is on
+a counted item's amount. Seven released AGS games write 114 arithmetic statements in their own
+files, and 11 are a sum a puzzle reads
+([ags-game-sources](../.yidam/catalog/ags-game-sources.md)). [verified] Ten are tallies of things
+done in any order, which are flags and an `and`. The eleventh is a radio dial stepped up and down
+through ten stations, which is twenty bindings differing in two numbers
+(`crates/reachability/tests/sums.rs`). [verified] That is a copy and not a missing state, and
+[sums](../.yidam/decisions/sums.yml) records it as one rather than adding a construct for it.
 
 **Half of that sentence is measured and half is not.** What is counted is AGS. What this design
 *does* with composition was counted later and was thin: across the specimens that existed then, the
