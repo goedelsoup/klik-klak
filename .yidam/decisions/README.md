@@ -64,10 +64,6 @@ does not re-emit it.
 
 - **:134** — **What this does not decide: whether this vocabulary should pay for it.** Every cost above is measured and none of them is weighed. A minimal authoring vocabulary is allowed to refuse a feature the form has — this one refuses arithmetic, quantifiers and delegation on exactly that ground — and four o…
 
-### [conversation-reduction](conversation-reduction.yml)
-
-- **:81** — **What this does not settle.** Whether an exchange should be enterable from more than one place at all — no specimen has one, and the two-entrance case above is constructed. If exchanges are always entered from one room, the return is free and the class's last ground is a convenience rather than a n…
-
 ### [declared-reach](declared-reach.yml)
 
 - **:93** — **What this does not settle.** What the channel costs an author. This entry counted declaration sites and did not read `Note.dinky`'s logic or `takephoto`'s body, which is the longest binding in the game — so the claim that 52 declarations expand to 52 bindings is arithmetic over the declarations ra…
@@ -210,7 +206,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**50 open.**
+**49 open.**
 
 ## What nothing cites
 

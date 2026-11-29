@@ -1,6 +1,6 @@
 ---
 name: AGS game sources on GitHub
-description: The script source of twelve Adventure Game Studio games their authors published, most of them released to players. Read for what authors wrote when they made an object pickable, rather than what they asked about it, and later for the dialog options no code of theirs ever shows, and the sums they write.
+description: The script source of twelve Adventure Game Studio games their authors published, most of them released to players. Read for what authors wrote when they made an object pickable, rather than what they asked about it, and later for the dialog options no code of theirs ever shows, the sums they write, and where they start each exchange.
 type: dataset
 obtained: true
 retrieved: 2026-11-27
@@ -199,6 +199,30 @@ indices. The starter pack writes none. [verified]
 **Cart Life is a different kind of game.** It writes 1,485 such statements in 21 files, and 649
 are on variables named for money, stock, prices and wages. It is a retail simulation, and the
 arithmetic is the game. [verified] for the counts, [inference] for the reading.
+
+## The entrances, read later
+
+`ags-entrances` came back for a fourth question, left open by
+[conversation-reduction](../decisions/conversation-reduction.yml): whether an exchange is ever
+started from more than one place. A fourth scanner, kept outside the repository like the others,
+found every site that starts a dialog by name, and classed it by the file it is in. A room file is
+one room. A character's handler is the rooms that character can be in, read from `StartingRoom`
+and every `ChangeRoom` on it. A GUI handler or a module can run in any room. [verified]
+
+**One room each:** *The 4th Wall* (5 dialogs, all from `room4.asc`), *I Rented a Boat* (24, each
+from one room file), the demo game, Demo Quest, Neofeud and Cargo. [verified]
+
+**More than one:** [verified]
+
+- *10 Ways from Sunday* `dParents`, started from `gPhone_OnClick`. The phone opens from looking at
+  an inventory item, in any room. `dFirst` and `dSecond`, from `cSusan_Interact`: Susan starts in
+  room 5 and `room5.asc` moves her to room 4 and back.
+- Cart Life: 140 of 194 dialogs started from modules, mostly `speakmind` in `DialogRequesting.asc`,
+  which GUI buttons call and which checks `player.Room` 112 times.
+- *Steamed Hams*: two dialogs from `cChalmers_AnyClick`, and Chalmers is in rooms 1, 4 and 5.
+
+**Dialogs that move the player:** two of 261, `dDen4` in *The 4th Wall* and `dAurora` in *Steamed
+Hams*. Every other dialog ends with the player in the room where it began. [verified]
 
 ## What was looked for and not found
 

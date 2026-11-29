@@ -208,11 +208,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `sums` is the 114th and the 64th: `catalog/ags-game-sources` a third time, the same games'
 /// arithmetic, beside the checker test that writes the two shapes it found.
+///
+/// `entrances` is the 115th and the 65th: `catalog/ags-game-sources` a fourth time, for where each
+/// dialog is started, beside the checker test that already showed what a second entrance costs.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 114, "every record, in the order it was created");
+    assert_eq!(all.len(), 115, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -225,7 +228,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (64, 63, 45),
+        (65, 64, 45),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -560,12 +563,14 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 ///
 /// `sums` pushes `pq-stops` out and re-reads the AGS clones a third time, for their arithmetic. A
 /// re-reading replaces a re-reading: five re-readings, one retrieval, two needing no document.
+///
+/// `entrances` pushes `larry-rooms` out and re-reads the AGS clones a fourth time, for where each
+/// exchange starts. A re-reading replaces a re-reading, and the tally does not move.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("larry-rooms", Some(false)),
         ("latched-close", Some(false)),
         ("ags-pickups", Some(true)),
         ("ags-dialogs", Some(false)),
@@ -573,6 +578,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("revised-specimen", None),
         ("one-place", None),
         ("sums", Some(false)),
+        ("entrances", Some(false)),
     ];
 
     let root = repo_root();

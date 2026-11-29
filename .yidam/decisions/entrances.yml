@@ -1,0 +1,66 @@
+id: entrances
+summary: >-
+  Shipped AGS games do start an exchange from more than one room, and almost never move the player
+  when it ends. So the return `conversation` keeps is a necessity, not a convenience, and the class
+  keeps its last ground. Nothing is added.
+context: |
+  [conversation-reduction](conversation-reduction.yml) found that an exchange reduces to a room
+  exactly, except for `leave`, which names no room. The room form can write the return only when
+  the exchange has one entrance. It left open whether a second entrance happens at all: *"no
+  specimen has one, and the two-entrance case above is constructed."* If it never happens, the
+  return is free and the class rests on a convenience.
+
+  Only game source can say where an author starts an exchange from.
+  [ags-game-sources](../catalog/ags-game-sources.md) holds the script of twelve AGS games, nine of
+  them with dialogs, and its dialogs section had already read every dialog's options and script.
+decision: |
+  **1. Where each dialog is started.** A fourth scanner, kept outside the repository like the
+  others, found every site that starts a dialog by name: `.Start()`, `StartDialog`, `RunDialog`,
+  and `goto-dialog` in another dialog's script. It classed each site by the file it is in. A room
+  file is one room. A handler in `GlobalScript.asc` named for a character is the rooms that
+  character can be in, read from its `StartingRoom` and every `ChangeRoom` on it. A GUI handler
+  or a module is any room it can run in. [verified] The figures are in the catalog.
+
+  **2. Most exchanges have one entrance.** *The 4th Wall* starts all 5 of its dialogs from
+  `room4.asc`. *I Rented a Boat* starts each of its 24 from one room file. The demo game, Demo
+  Quest, Neofeud and Cargo start each dialog from one room, or from a character who is never moved.
+  [verified]
+
+  **3. Two released games have exchanges with more than one.** In *10 Ways from Sunday*, `dParents`
+  is started from `gPhone_OnClick`. The phone opens from looking at an inventory item, so the
+  exchange can start in whatever room the player is in. [verified] `dFirst` and `dSecond` are
+  started from `cSusan_Interact`. Susan starts in room 5, and `room5.asc` moves her to room 4 and
+  back. [verified] for the moves, [inference] that she can be talked to in both. Cart Life starts
+  140 of its 194 dialogs from modules, mostly through one dispatcher, `speakmind` in
+  `DialogRequesting.asc`. GUI buttons call it, and it checks `player.Room` 112 times to choose what
+  is said. [verified] *Steamed Hams*, not known to be released, starts two dialogs from
+  `cChalmers_AnyClick`, and Chalmers is in three rooms. [verified]
+
+  **4. Almost no exchange moves the player.** Of the 261 dialogs in the twelve games, two have a
+  script that moves the player: `dDen4` in *The 4th Wall* and `dAurora` in *Steamed Hams*.
+  [verified] In every other case the exchange ends and the player is still in the room where it
+  began. AGS does this with no return address, because a dialog never left the room. That is the
+  same shape as Delores's `startYack` and `endYack`, which name no room.
+
+  **5. The decision: close the marker, and add nothing.** The constructed case is a shipped case.
+  An exchange that can start from a phone in any room, written as a room, needs an exit per room
+  and something in world state recording which room the player came from. `leave` is the format's
+  way of not needing either, and `conversation` keeps its place on that ground.
+  `crates/reachability/tests/conversation.rs` already shows that the room form with two entrances
+  loses the entrance. [verified]
+rationale: |
+  **Why this is a necessity and not a convenience.** The marker drew the line at whether an
+  exchange is ever entered from more than one place. A phone exchange is entered from every place
+  the player can stand. Writing it as a room would need the entrance recorded by hand, once per
+  room, which is the copy [duplication](duplication.yml) says to ask about again. [inference]
+
+  **Why the counts are lower bounds.** A dialog started through a helper that takes its name as a
+  value is counted where its name is written, not where the helper runs. Cart Life does this most.
+  A character's rooms are read from `ChangeRoom` calls, and a holding room an author parks a
+  character in counts as a room. Neither changes the finding, because the phone case needs neither.
+  [verified] for the method, [inference] for its effect.
+
+  **What this does not settle.** Whether a format should let an exchange move the player when it
+  ends. Two dialogs in twelve games do. Cart Life's dispatcher moves the player 65 times, but it is
+  script and not dialog, and it is the game whose arithmetic was also set apart in
+  [sums](sums.yml). [verified] for the counts.
