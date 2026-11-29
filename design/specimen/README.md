@@ -1,7 +1,7 @@
 ---
 title: what the specimens found
 status: proposal
-reconciled: a575b56d77d54a0541c45d24dfeaf6286607600a
+reconciled: 2057534dbfc125a094bce3594fca56d6cc9ca807
 rests_on:
   - design/bounded-expression-language.md
   - .yidam/corpus/actor/player-character.yml
