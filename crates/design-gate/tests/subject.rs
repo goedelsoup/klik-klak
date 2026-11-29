@@ -214,11 +214,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `twp-dialog-pages` is the 116th and the 66th: `catalog/twp-dev-diary`, five more of its posts,
 /// read for how the dialogue was authored.
+///
+/// `story-logic` is the 117th and the 67th: `catalog/delores-source`, the photo-story code its
+/// unread-list had named.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 116, "every record, in the order it was created");
+    assert_eq!(all.len(), 117, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -231,7 +234,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (66, 64, 45),
+        (67, 64, 45),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -570,22 +573,28 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `entrances` pushes `larry-rooms` out and re-reads the AGS clones a fourth time, for where each
 /// exchange starts. A re-reading replaces a re-reading, and the tally does not move.
 ///
-/// `twp-dialog-pages` pushes `latched-close` out and re-reads Thimbleweed Park's diary, five posts
-/// nobody here had read, under an entry the catalog already held. A re-reading replaces a
-/// re-reading, and the tally does not move.
+/// `twp-dialog-pages` pushes `latched-close` out and fetches five of Thimbleweed Park's diary posts
+/// for the first time, under an entry the catalog already held. By `forum-witnesses`'s reading of
+/// this column that is a retrieval, though it was first written down here as a re-reading. A
+/// retrieval replaces a re-reading: five re-readings, two retrievals, one needing no document.
+///
+/// `story-logic` pushes `ags-pickups` out and re-reads the Delores source for its photo stories.
+/// Every file it read was in the house and unopened, as `puzzle-width`'s hint book was, so it is a
+/// re-reading. A re-reading replaces a retrieval: five re-readings, one retrieval, two needing no
+/// document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("ags-pickups", Some(true)),
         ("ags-dialogs", Some(false)),
         ("forced-order", Some(false)),
         ("revised-specimen", None),
         ("one-place", None),
         ("sums", Some(false)),
         ("entrances", Some(false)),
-        ("twp-dialog-pages", Some(false)),
+        ("twp-dialog-pages", Some(true)),
+        ("story-logic", Some(false)),
     ];
 
     let root = repo_root();

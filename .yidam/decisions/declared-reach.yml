@@ -90,4 +90,8 @@ rationale: |
   declarations rather than a reading of what the subsystem does with them. If `isActiveStory`
   carries ordering, or a photo can be retaken, or a story can be failed, the expansion is not
   linear and the case for a construct is stronger than this record credits.
-  [delores-source](../catalog/delores-source.md) records that half as unread. `[open]`
+  [delores-source](../catalog/delores-source.md) records that half as unread. `[open]` — *quoted; answered by [story-logic](story-logic.yml).*
+
+  *Since closed.* The subsystem was read. `isActiveStory` is set membership with no order, a
+  repeat photo is refused without spending film, and film is refilled without limit, so no story
+  can be failed. The expansion is linear and the decline stands.

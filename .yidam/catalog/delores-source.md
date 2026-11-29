@@ -977,6 +977,37 @@ So an object in this game participates by *declaring a property another subsyste
 that channel is comparable in size to the whole binding surface. It is not a verb, not a binding
 and not a cell of any interaction table.
 
+## The photo stories, read — 2026-11-29
+
+`Scripts/Rooms/Note.dinky` (275 lines), the camera's `takePhoto` in `Inventory.dinky`, and the
+places that call into them: `Boot.dinky`, `Nickel.dinky`, `DefineActors.dinky` and three yacks.
+They were read from the same commit. [verified] for every figure below.
+
+**What `isActiveStory` is.** It is set membership. `story_master_list` holds **30** stories.
+`createStories`, called once from `Boot.dinky`, shuffles them, drops the ones the player completed
+in **earlier play-throughs**, keeps five, and shuffles again. The completed list is kept in a
+private preference, outside the save game, and is reset once it reaches 30. `isActiveStory` asks
+whether any of the comma-separated stories named is among the five. Nothing orders them.
+
+**What a photo does.** `takePhoto(subject)` refuses, and spends no film, when there is none left,
+when the bathroom is dark, or when the same subject has been photographed before. Otherwise it
+clones `photo`, marks it good if its story is active, tells `Note.takePhoto` about each story it
+names, and spends one shot. `Note.takePhoto` adds the story to the photographed set and is
+idempotent. `bad_story` lines are said only when the photo was not good and the named story is
+active and not yet photographed.
+
+**Film, and why no story can be failed.** The camera starts with **10** shots for **5** stories.
+Natalie's `film` node in `Natalie.yack` adds three whenever fewer than three are left, with no
+limit. When the photos are turned in, `Nickel.dinky` throws away every photo that is not for an
+active story unless it declares `keep_photo`, which one subject on Main Street does for a later
+puzzle. `isDone` is five photographed stories, and `saveGame` writes the completed list.
+
+**Where the declarations are computed.** Six `for_story` declarations, in six files, are
+computed from world state when the photo is taken: whether the glass holds water, whether a thing
+is broken or exploded, an object's state, or which room the player is in. Two declarations name
+two stories each. The story state is read by dialogue too: `Sheriff.yack` exits on it, and
+`Lenore.yack` gates options on whether a sign was photographed.
+
 ## What this artifact holds that nobody here has looked at
 
 The `.wimpy` files have since been read in full — see "The room geometry" above — and what they
@@ -992,8 +1023,6 @@ of which four pages were read.
 reached*, above. It was on this list as read *"for binding counts and for its one delegation
 site, and not otherwise"*.
 
-What that reading opened and did not close is the **photojournalism subsystem itself**: `Note.dinky`
-keeps `active_stories`, `isActiveStory` and `takePhoto`, and the camera's `takephoto` in
-`Inventory.dinky` is the longest binding body in the game. This entry counts its declaration sites
-and has not read its logic, which is the half that would say what a subsystem reading declarations
-actually costs an author.
+The **photojournalism subsystem** that reading opened, `Note.dinky` and the camera's `takephoto`,
+has since been read in full. See *The photo stories, read* above, and
+`.yidam/decisions/story-logic.yml`.

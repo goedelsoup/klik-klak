@@ -64,10 +64,6 @@ does not re-emit it.
 
 - **:134** — **What this does not decide: whether this vocabulary should pay for it.** Every cost above is measured and none of them is weighed. A minimal authoring vocabulary is allowed to refuse a feature the form has — this one refuses arithmetic, quantifiers and delegation on exactly that ground — and four o…
 
-### [declared-reach](declared-reach.yml)
-
-- **:93** — **What this does not settle.** What the channel costs an author. This entry counted declaration sites and did not read `Note.dinky`'s logic or `takephoto`'s body, which is the longest binding in the game — so the claim that 52 declarations expand to 52 bindings is arithmetic over the declarations ra…
-
 ### [delegation](delegation.yml)
 
 - **:100** — Not decided here, because one game is one game and because the four rows want three different relations — part-of, same-as, and says-the-same — and a design that collapsed them would be choosing by convenience.
@@ -158,6 +154,10 @@ does not re-emit it.
 
 - **:95** — **What this does not settle.** Whether an unsettled list should be a list at all. Three items here are struck through and kept, which makes the section a record of what was asked as well as what is open — good for a reader who wants the history and bad for one who wants the current state, since eigh…
 
+### [story-logic](story-logic.yml)
+
+- **:56** — **What this does not settle.** Whether this corpus should describe state kept across play-throughs at all. One shipped game keeps some, for one subsystem, and it is the game the corpus reads most.
+
 ### [testimony](testimony.yml)
 
 - **:79** — **What this does not settle.** Whether testimony and artifact should carry different evidence standing. The prelude is explicit that `[verified]` is about provenance rather than confidence, and a diary entry is a committed source in exactly the way a header file is; `measured-width` quotes Gilbert's…
@@ -203,7 +203,6 @@ word on something nothing else has needed — but it is the shape `orphan-in` re
 nodes, at four times the rate, and it had never been looked at.
 
 - [binding-axes](binding-axes.yml)
-- [declared-reach](declared-reach.yml)
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
 - [name-scoping](name-scoping.yml)

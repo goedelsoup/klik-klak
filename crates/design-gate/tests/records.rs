@@ -303,6 +303,9 @@ fn summary(src: &str) -> String {
 ///
 /// `twp-dialog-pages` moved it to 921: four paths of its own, to `unread-list`, the diary's
 /// catalog entry and the two conversation instances, and one from the marker it closed.
+///
+/// `story-logic` moved it to 926: `declared-reach`, `delores-source`, `thimbleweed-park` and
+/// `save-boundary`, and one from the marker it closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -326,7 +329,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (921, 148, 92));
+    assert_eq!((total, mentions, tests.len()), (926, 148, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -342,6 +345,9 @@ fn every_path_written_in_a_record_resolves() {
 /// It is not the same defect. A node with no incoming edge is cut out of the graph; a record with
 /// no incoming citation may simply be the last word on something nothing else has needed. What it
 /// cannot be is *unnoticed*, which is what it has been.
+///
+/// `story-logic` took `declared-reach` off the list. It answered that record's last marker, and
+/// the marker cites it back.
 #[test]
 fn a_record_nothing_cites_is_named() {
     let root = repo_root();
@@ -353,7 +359,6 @@ fn a_record_nothing_cites_is_named() {
         alone,
         [
             "binding-axes",
-            "declared-reach",
             "domain-computer",
             "edge-policy",
             "name-scoping",
@@ -454,7 +459,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `twp-dialog-pages` is the 116th and adds two: it cites `unread-list`, and the marker it
     // closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (116, 473));
+    //
+    // `story-logic` is the 117th and adds three: it cites `declared-reach` and `save-boundary`,
+    // and the marker it closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (117, 476));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -769,9 +777,13 @@ fn no_record_has_changed_what_it_decided() {
     // The sixty-seventh is `unread-list`, edited for the first time: it left whether to read the
     // diary's dialogue posts to the next reader, and `twp-dialog-pages` read all five and closed
     // the marker on the same line. The summary did not move.
+    //
+    // The sixty-eighth is `declared-reach`, edited for the first time: it said the expansion was
+    // linear without reading the code that reads the declarations, and `story-logic` read it,
+    // found it linear, and closed the marker on the same line. The summary did not move.
     assert_eq!(
         edited,
-        67,
+        68,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
