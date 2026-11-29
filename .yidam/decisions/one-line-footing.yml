@@ -1,0 +1,35 @@
+id: one-line-footing
+summary: >-
+  A node whose whole evidence base is one catalog line is not required to say so in its own prose.
+  The check that finds such nodes is where a reader learns it, and nine nodes repeating one
+  paragraph would be boilerplate standing in for that check.
+context: |
+  [carried-claims](carried-claims.yml) built the count of nodes resting on a single citation and
+  left open whether such a node should say so itself. Three nodes had written it as a finding about
+  themselves. Requiring it of all would make the same paragraph appear in every one of them, and
+  without it a reader of one such node cannot tell from the node that everything it asserts hangs
+  on one line.
+
+  The owner chose to leave this to the check.
+decision: |
+  **1. The figures now.** Of 42 nodes with a verified claim, 14 rest on one catalog entry and 9 of
+  those on a single line. The set was twelve when the question was asked. [verified] —
+  `crates/design-gate/tests/footing.rs`, which holds the figures and names each node.
+
+  **2. The decision: no prose is required.** A node may say that its evidence is one line, as
+  `world-flag/boolean-flag` discusses its own footing, and nothing requires it. `footing.rs` remains the place that
+  names these nodes, and the marker closes.
+rationale: |
+  **Why the check and not the prose.** The set moves. It has gone from twelve to nine, and
+  `walkbox/scaled-polygon` left it by citing its one source in a second place, with no change to
+  the evidence. [verified] — `footing.rs`. A sentence in each node would need writing when a node
+  enters the set and removing when it leaves. Nothing would notice either step, and that kind of
+  stale figure is what this repository's pins exist to catch. The check recomputes the set on
+  every run. [inference]
+
+  **What the reader loses.** A reader who opens one of the nine and reads only that node still
+  cannot tell its footing is one line. That is the cost [carried-claims](carried-claims.yml)
+  named, and the owner accepted it. `yidam neighbors` on the node shows its one catalog edge,
+  which is the same fact read from the graph rather than from the prose. [inference]
+
+  **What this does not settle.** Nothing new.

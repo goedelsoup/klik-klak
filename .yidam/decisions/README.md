@@ -44,10 +44,6 @@ does not re-emit it.
 
 - **:87** — **What this does not settle.** Whether the three remaining role-named instances declare a shape they have or a shape they had in mind. `acquisition-binding` says `unary` and the corpus's own `is` sites hand an item over from a hotspot, which is how a *binary* use-with can acquire; `default-binding` …
 
-### [carried-claims](carried-claims.yml)
-
-- **:81** — **What this does not settle.** Whether a node should say when its evidence base is one line. The three that do wrote it as a finding about themselves and it reads well; twelve nodes writing the same paragraph would read as boilerplate, and boilerplate is what a check exists to replace. The check nam…
-
 ### [class-evidence](class-evidence.yml)
 
 - **:86** — **What this does not settle.** Whether class prose should state propositions at all. The prelude stops short of forbidding it and this record follows, because the six statements in question are load-bearing: `interaction.ont.yml`'s one-property-not-two decision is unintelligible without the sentence…
@@ -182,7 +178,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**43 open.**
+**42 open.**
 
 ## What nothing cites
 
@@ -216,6 +212,7 @@ list is the one that record holds as a tripwire.
 - [inert-reports](inert-reports.yml)
 - [inward-turn](inward-turn.yml)
 - [marker-count](marker-count.yml)
+- [one-line-footing](one-line-footing.yml)
 - [priority-edge](priority-edge.yml)
 - [prose-edges](prose-edges.yml)
 - [record-layer](record-layer.yml)
