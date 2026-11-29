@@ -309,6 +309,9 @@ fn summary(src: &str) -> String {
 ///
 /// `marker-origin` moved it to 932: three paths of its own, to the three records whose question it
 /// answers, and one from each marker it closed.
+///
+/// `index-install` moved it to 935: the config, the CI workflow and the record its marker closed,
+/// one of them a test that mentions it.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -332,7 +335,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (932, 148, 92));
+    assert_eq!((total, mentions, tests.len()), (935, 149, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -468,7 +471,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `marker-origin` is the 118th and adds six: it cites `marker-count`, `schema-deferral` and
     // `unread-clock`, and the three markers it closed cite it back on the day it lands.
-    assert_eq!((c.len(), edges), (118, 482));
+    //
+    // `index-install` is the 119th and adds two: it cites `inert-reports`, and the marker it
+    // closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (119, 484));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**

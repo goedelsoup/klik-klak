@@ -9,8 +9,13 @@
 //! and the pinned build's features are `reports, export-graph, tonpa, serve-http, vault-s3,
 //! catalog-fetch`. The prelude's own kuten already knew: *"`due.index_after` — nobody holds one;
 //! one corpus declined it in writing, because no released binary can build the index the clock
-//! measures."* This repository is the second to decline it, which under that file's
+//! measures."* This repository was the second to decline it, which under that file's
 //! pre-registration is data rather than an omission.
+//!
+//! **And it no longer declines it.** `.yidam/decisions/index-install.yml` declared the `index`
+//! feature in `.yidam.toml`, so the pinned build compiles one that can build the index, and the
+//! clock is declared. The index itself is local and git-ignored, so a clone sees none until it
+//! builds one, and CI's light binary sees none at all.
 //!
 //! The other two clocks are answered for reasons of their own and the fourth is declared.
 //! `.yidam/decisions/inert-reports.yml` carries all four.
@@ -67,9 +72,11 @@ fn owed(root: &Path) -> (usize, usize) {
 ///
 /// `due` reported three clocks with *"no interval declared and can never come due"* for 350
 /// commits, and the report is right in a way that reads as an oversight and is not one: two of the
-/// three cannot mean anything here, and the third is worth having.
+/// three could not mean anything here, and the third is worth having. One of the two can now.
 ///
-/// * `index_after` — **declined.** No released binary can build the index it measures.
+/// * `index_after` — **declared**, at the kuten's proposed 25, in corpus files changed since the
+///   build. It was declined while no pinned binary could build an index, and
+///   `.yidam/decisions/index-install.yml` declared the `index` feature in `.yidam.toml`.
 /// * `phases_after` — **declined on the unit.** It counts in days and a phase here lives minutes,
 ///   so declared at the kuten's 60 it reports a green light for a condition that cannot arise.
 /// * `questions_after` — **declared**, at the `inquiry` kuten's proposed 100, in commits.
@@ -95,7 +102,11 @@ fn every_due_clock_is_declared_or_declined_in_writing() {
     }
     assert!(
         cfg.contains("questions_after = 100"),
-        "the one clock that is declared, at the inquiry kuten's proposed value"
+        "the questions clock, declared at the inquiry kuten's proposed value"
+    );
+    assert!(
+        cfg.contains("index_after = 25"),
+        "the index clock, declared at the inquiry kuten's proposed value once the pin could build one"
     );
 }
 

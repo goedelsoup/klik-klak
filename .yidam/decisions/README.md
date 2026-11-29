@@ -98,9 +98,9 @@ does not re-emit it.
 
 - **:77** — **What this does not decide.** Whether a design that did include geometry should have one relation or three. That design exists now, as a scene layer beside `.game`, and it has none of the three: every target is one rectangle and no two overlap. [verified] — `engine/play/tests/screen.rs`, where a sc…
 
-### [inert-reports](inert-reports.yml)
+### [index-install](index-install.yml)
 
-- **:109** — **What this does not settle.** Whether the corpus should have an index at all. Three reports nagging about its absence is not evidence that it is wanted — `yidam query` answers structural questions and `pack` answers retrieval ones, both without embeddings, and no phase in this repository's life has…
+- **:46** — **What this does not settle.** Whether any phase reads the index differently from how it reads the graph. If after the next several phases no record cites a `retrieve` result, the [inert-reports](inert-reports.yml) ratio has its answer from the other side.
 
 ### [inward-turn](inward-turn.yml)
 
@@ -212,6 +212,7 @@ list is the one that record holds as a tripwire.
 - [declared-edge](declared-edge.yml)
 - [drawn-boundary](drawn-boundary.yml)
 - [engine-directory](engine-directory.yml)
+- [index-install](index-install.yml)
 - [inert-reports](inert-reports.yml)
 - [inward-turn](inward-turn.yml)
 - [marker-count](marker-count.yml)

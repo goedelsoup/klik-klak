@@ -106,4 +106,7 @@ rationale: |
   questions and `pack` answers retrieval ones, both without embeddings, and no phase in this
   repository's life has been blocked on semantic search. The absence has been reported 350 times
   and requested zero, which is a ratio worth noticing before anybody reinstalls a binary with
-  `--features index` to make a warning go away. `[open]`
+  `--features index` to make a warning go away. `[open]` — *quoted; answered by [index-install](index-install.yml).*
+
+  *Since closed.* The owner chose to install it. The index is local and git-ignored, and the
+  question of whether anyone reads it moved to [index-install](index-install.yml).
