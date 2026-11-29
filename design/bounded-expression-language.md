@@ -526,6 +526,12 @@ anyway. It is settled in
 
 `say` is presentation, not an effect. It is not in this table and never was.
 
+**Presentation is outside this vocabulary by declaration.** A binding's response is where an
+author's presentation goes, and the response presenter plays it. The checker never reads it, and
+no presentation action joins the effect list. `say` is the only presentation this document
+specifies. [`.yidam/decisions/presentation-outside.yml`](../.yidam/decisions/presentation-outside.yml)
+says why, and how wide a response needs to be.
+
 **Duration is a mode in the state, not a pause in a transition.** The vocabulary already works
 this way once: `opens → conversation` enters a mode and `returns-control-to → actor` leaves it,
 both instantaneously, while the mode itself persists in the state vector and the checker sees it

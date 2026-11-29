@@ -1,0 +1,46 @@
+id: presentation-outside
+summary: >-
+  Presentation stays outside the bounded vocabulary, by declaration and not by omission. An
+  author's presentation goes in a binding's response, which the response presenter plays and the
+  checker never reads. The design says so where it sets `say` apart from the effects.
+context: |
+  [forty-eight](forty-eight.yml) found that twenty-three actions of a shipped authoring surface do
+  nothing but play, show, animate and wait, and that this design can write none of them.
+  [effect-half](effect-half.yml) had treated that as the boundary drawn correctly. Neither said
+  what an author who needs presentation is supposed to do, and forty-eight left open whether
+  presentation belongs in the vocabulary at all.
+
+  The owner chose to keep it outside and say so.
+decision: |
+  **1. The declaration.** The bounded vocabulary is the state half: predicates, effects and the
+  modes the checker searches. Presentation is not in it. No presentation effect joins the closed
+  effect list, and nothing a binding presents is part of the state vector. The marker closes.
+
+  **2. Where an author's presentation goes.** In the binding's response. The design already writes
+  `say` there and calls it presentation, not an effect. [verified] —
+  [`bounded-expression-language.md`](../../design/bounded-expression-language.md). The component
+  that plays a response is [response-presenter](../corpus/subsystem/response-presenter.yml), the
+  one whose output is not state. [presentation-layer](presentation-layer.yml) measured how wide a
+  binding's response needs to be: say, sound and animation are 92.1% of a shipped game's binding
+  sites, and camera and walkbox are zero. [verified] — that record's table.
+
+  **3. The design names it.** A paragraph after the `say` line in the design document points here,
+  so the boundary is written where an author meets it.
+rationale: |
+  **Why outside.** The checker's guarantees are about state: what is reachable, what is
+  unwinnable. A presentation action changes nothing the checker can read, so putting it in the
+  effect list would make the list larger without letting the checker say more. That is
+  [effect-half](effect-half.yml)'s boundary, and the owner kept it. [inference]
+
+  **Why say so.** The marker's complaint was not the boundary. It was that an author meeting the
+  boundary found no answer. A declared channel with a named player and a measured width is an
+  answer, even though the channel's syntax beyond `say` is not specified. [inference]
+
+  **What it costs.** Sound and animation have no syntax in the design yet, so a specimen that wants
+  them cannot write them. Specifying them is work for the response channel and does not reopen
+  this record, because it adds nothing to the state.
+
+  **What this does not settle.** Whether a response may block the next binding until it finishes,
+  which the response presenter's description says it does. A wait that holds the game is
+  presentation timing, and [refused-duration](refused-duration.yml) only refused waits inside
+  effects. `[open]`
