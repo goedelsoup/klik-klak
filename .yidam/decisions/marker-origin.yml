@@ -1,0 +1,54 @@
+id: marker-origin
+summary: >-
+  An open marker will not carry the record, phase or date that opened it. Its location already
+  names its origin, the close convention already links forward to the answer, and a written date
+  would be a figure that goes stale. Three records asked this one question, and all three close.
+context: |
+  Three records left the same question open, from three directions:
+
+  - [marker-count](marker-count.yml) asked whether a marker should carry the phase that opened it,
+    so that *"has this been answered since?"* would have a cheap form.
+  - [schema-deferral](schema-deferral.yml) asked whether deferrals should be counted at all. It
+    named a marker that pointed at the record it was deferred from as the thing that would make
+    the count a query.
+  - [unread-clock](unread-clock.yml) asked whether a question's age should be a fact the node
+    carries, for example as a `since:` field.
+
+  All three are one decision about whether markers get provenance fields. The owner chose to keep
+  markers as prose.
+decision: |
+  **1. Where the live markers are.** 48 live markers: 46 in `.yidam/decisions/`, one in `design/`,
+  and one in the vendored prelude. [verified] Each of the 46 is written in the record that raises
+  it, usually under *What this does not settle*. The generated index groups each one under that
+  record, with its line. So the record that opened a marker is the file it is in. A back-link
+  field would repeat the file name. [verified] for the count and the index,
+  [inference] that the location is always the origin, since nothing checks it.
+
+  **2. What closes a marker now.** A marker is closed on its own line, with a link to the record
+  that answered it, followed by a *Since closed.* paragraph. 12 closed markers carry this form.
+  11 name the record that answered or retired them, and one quotes the token without naming one.
+  [verified] That is the link [marker-count](marker-count.yml) wanted, pointing the other way:
+  from the question to its answer, written when the answer exists. Nobody has to fill it in
+  ahead of time.
+
+  **3. The decision: no field, and all three markers close.** No `opened-by`, `phase` or `since:`
+  is added. The age of a question stays a lower bound read from `git blame` on its line, and a
+  reword resets it.
+rationale: |
+  **Why not a date.** [unread-clock](unread-clock.yml) argued against its own proposal, and its
+  argument holds. A date written into a node is a figure no assertion holds. It goes stale when the
+  question is reworded, moved or split, and nothing notices. This repository's pins exist because
+  figures in prose went stale. A blame lower bound is weaker, but it cannot be wrong in that way.
+  [inference]
+
+  **Why not a back-link.** The marker's location already does that job (decision 1), and the
+  close link answers *"has this been answered since?"* once someone answers it (decision 2). What
+  neither gives is a list of questions that were answered and never closed. A back-link would not
+  give that either, because the answering phase is the one that has to notice. [inference]
+
+  **What schema-deferral's count loses.** Deferrals are still found by matching a phrase. The
+  owner accepted that cost: the next recurrence is found by somebody noticing, as
+  [schema-deferral](schema-deferral.yml) said it would be.
+
+  **What this does not settle.** Nothing new. If a marker is ever found far from the record
+  that raised it, decision 1's inference fails and this question reopens.

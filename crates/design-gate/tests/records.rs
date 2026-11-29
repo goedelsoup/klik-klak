@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 46, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 43, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -306,6 +306,9 @@ fn summary(src: &str) -> String {
 ///
 /// `story-logic` moved it to 926: `declared-reach`, `delores-source`, `thimbleweed-park` and
 /// `save-boundary`, and one from the marker it closed.
+///
+/// `marker-origin` moved it to 932: three paths of its own, to the three records whose question it
+/// answers, and one from each marker it closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -329,7 +332,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (926, 148, 92));
+    assert_eq!((total, mentions, tests.len()), (932, 148, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -462,7 +465,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `story-logic` is the 117th and adds three: it cites `declared-reach` and `save-boundary`,
     // and the marker it closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (117, 476));
+    //
+    // `marker-origin` is the 118th and adds six: it cites `marker-count`, `schema-deferral` and
+    // `unread-clock`, and the three markers it closed cite it back on the day it lands.
+    assert_eq!((c.len(), edges), (118, 482));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -580,7 +586,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 46, "live open questions in this directory");
+    assert_eq!(total, 43, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -781,9 +787,13 @@ fn no_record_has_changed_what_it_decided() {
     // The sixty-eighth is `declared-reach`, edited for the first time: it said the expansion was
     // linear without reading the code that reads the declarations, and `story-logic` read it,
     // found it linear, and closed the marker on the same line. The summary did not move.
+    //
+    // The sixty-ninth is `schema-deferral`, edited for the first time: it asked whether the corpus
+    // should count deferrals, and `marker-origin` declined the field that would have made the
+    // count a query and closed the marker on the same line. The summary did not move.
     assert_eq!(
         edited,
-        68,
+        69,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()

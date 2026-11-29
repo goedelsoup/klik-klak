@@ -88,4 +88,6 @@ rationale: |
   of the five stale markers could have been caught by re-reading a record from the phase that
   followed, and nothing connects the two — a marker names no date, no phase and no record, so
   "has this been answered since?" has no cheap form. A back-link would give it one and would be a
-  schema change to prose that has none. `[open]`
+  schema change to prose that has none. `[open]` — *quoted; answered by [marker-origin](marker-origin.yml).*
+
+  *Since closed.* The location already names the origin, and the close convention links forward to the answer. No field was added.
