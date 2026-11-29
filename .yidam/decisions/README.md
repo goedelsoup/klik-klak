@@ -138,10 +138,6 @@ does not re-emit it.
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
 
-### [settled-surface](settled-surface.yml)
-
-- **:95** — **What this does not settle.** Whether an unsettled list should be a list at all. Three items here are struck through and kept, which makes the section a record of what was asked as well as what is open — good for a reader who wants the history and bad for one who wants the current state, since eigh…
-
 ### [story-logic](story-logic.yml)
 
 - **:56** — **What this does not settle.** Whether this corpus should describe state kept across play-throughs at all. One shipped game keeps some, for one subsystem, and it is the game the corpus reads most.
@@ -178,7 +174,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**42 open.**
+**41 open.**
 
 ## What nothing cites
 
@@ -190,7 +186,6 @@ nodes, at four times the rate, and it had never been looked at.
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
 - [name-scoping](name-scoping.yml)
-- [settled-surface](settled-surface.yml)
 
 ## What each record rests on
 
@@ -239,3 +234,4 @@ list is the one that record holds as a tripwire.
 - [seed-scope](seed-scope.yml)
 - [specimen-placement](specimen-placement.yml)
 - [stale-markers](stale-markers.yml)
+- [struck-items](struck-items.yml)
