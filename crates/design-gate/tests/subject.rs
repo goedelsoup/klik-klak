@@ -241,11 +241,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 /// `presentation-outside` is the 125th and rests on no document: it read the design and
 /// `presentation-layer`'s table, both already in the house. It cites no gate path either, so it is
 /// the eighteenth to rest on no evidence path at all.
+///
+/// `new-record-rule` is the 126th and rests on the gate alone: its evidence was this repository's
+/// history, read by the test it added.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 125, "every record, in the order it was created");
+    assert_eq!(all.len(), 126, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -258,12 +261,12 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 64, 47),
+        (67, 64, 48),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
         (alone, neither),
-        (18, 18),
+        (19, 18),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -509,6 +512,9 @@ fn the_evidence_each_record_rests_on() {
 /// `one-play-through` makes it seven.
 ///
 /// `presentation-outside` makes it eight, the whole window.
+///
+/// `new-record-rule` makes it nine, and starts a gate-alone run of one: its evidence was a test it
+/// added over this repository's history.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -524,7 +530,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (8, 0),
+        (9, 1),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -654,12 +660,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `presentation-outside` pushes `story-logic` out, the window's last re-reading. All eight of
 /// the last eight phases needed no document: they answered questions this repository asked about
 /// itself, which is what working through a backlog of policy markers looks like.
+///
+/// `new-record-rule` pushes `marker-origin` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("marker-origin", None),
         ("index-install", None),
         ("one-line-footing", None),
         ("struck-items", None),
@@ -667,6 +674,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("dated-figures", None),
         ("one-play-through", None),
         ("presentation-outside", None),
+        ("new-record-rule", None),
     ];
 
     let root = repo_root();
