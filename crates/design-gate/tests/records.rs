@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 38, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 37, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -328,6 +328,8 @@ fn summary(src: &str) -> String {
 ///
 /// `presentation-outside` moved it to 960: five records, a corpus node and the design document,
 /// and its pointer from the design document back to it.
+///
+/// `new-record-rule` moved it to 969: eight records and the gate test it added.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -351,7 +353,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (960, 154, 92));
+    assert_eq!((total, mentions, tests.len()), (969, 154, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -511,7 +513,10 @@ fn a_record_nothing_cites_is_named() {
     // `presentation-outside` is the 125th and adds five: it cites `forty-eight`, `effect-half`,
     // `presentation-layer` and `refused-duration`, and the marker it closed cites it back on the day
     // it lands.
-    assert_eq!((c.len(), edges), (125, 505));
+    //
+    // `new-record-rule` is the 126th and adds eight: it cites `record-lifecycle`, the four records
+    // the question named and the two that answered them by name, and the marker it closed cites it back.
+    assert_eq!((c.len(), edges), (126, 513));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -629,7 +634,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 38, "live open questions in this directory");
+    assert_eq!(total, 37, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -865,5 +870,83 @@ fn no_record_has_changed_what_it_decided() {
          moved a figure and none moved a decision — the third went stale without the record being \
          touched, because what changed was the thing it described, and the fourth held a \
          prediction, which is a figure that has not happened yet"
+    );
+}
+
+/// **A later decision goes in a file of its own, and every one so far has.**
+///
+/// The prelude's lifecycle has two halves: a record is not updated when its decision is
+/// superseded, and *"a new decision may reference a prior one by `id`."* `record-lifecycle`
+/// measured the first half and left the second open: four `decide:` commits had edited a record
+/// they did not write, and only a decision announced inside an old file would want a file of its
+/// own.
+///
+/// Read, none had done that. **Every `decide:` commit that edits an existing record also adds a
+/// new one**: nine commits, twelve edits. The new file holds the decision, and the old one was given
+/// only the close of its question or the correction the new one found. The account is live and the
+/// decision is new, which is the line `record-lifecycle` drew. `.yidam/decisions/new-record-rule.yml`
+/// made it a check rather than a reading.
+///
+/// What it cannot see is a decision written into an old record under another verb. A `revise:` is
+/// an account by its verb, and reading every one is not what a test is for.
+#[test]
+fn a_later_decision_is_a_new_record() {
+    let root = repo_root();
+    let log = std::process::Command::new("git")
+        .args([
+            "log",
+            "--no-merges",
+            "--no-renames",
+            "--format=@%h %s",
+            "--name-status",
+            "--",
+            ".yidam/decisions/",
+        ])
+        .current_dir(&root)
+        .output()
+        .expect("git");
+    let log = String::from_utf8(log.stdout).expect("utf-8");
+    let (mut commits, mut edits, mut bare) = (0, 0, Vec::new());
+    for block in log.split('@').filter(|b| !b.trim().is_empty()) {
+        let mut lines = block.lines();
+        let head = lines.next().unwrap_or_default();
+        if !head
+            .split_once(' ')
+            .is_some_and(|(_, s)| s.starts_with("decide:"))
+        {
+            continue;
+        }
+        let (mut added, mut modified) = (0, 0);
+        for l in lines {
+            let Some((status, path)) = l.split_once('\t') else {
+                continue;
+            };
+            if !path.ends_with(".yml") || path.matches('/').count() != 2 {
+                continue;
+            }
+            match status {
+                "A" => added += 1,
+                "M" => modified += 1,
+                _ => {}
+            }
+        }
+        if modified == 0 {
+            continue;
+        }
+        commits += 1;
+        edits += modified;
+        if added == 0 {
+            bare.push(head.to_string());
+        }
+    }
+    assert!(
+        bare.is_empty(),
+        "a `decide:` commit edited an existing record and wrote no new one, so its decision lives \
+         in a file that was about something else: {bare:?}"
+    );
+    assert_eq!(
+        (commits, edits),
+        (9, 12),
+        "`decide:` commits that edited an existing record, and the edits"
     );
 }
