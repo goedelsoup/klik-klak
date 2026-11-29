@@ -1,7 +1,7 @@
 ---
 title: what the specimens found
 status: proposal
-reconciled: de94d9b05a108cca359e161728b72df1a7f7005b
+reconciled: a575b56d77d54a0541c45d24dfeaf6286607600a
 rests_on:
   - design/bounded-expression-language.md
   - .yidam/corpus/actor/player-character.yml
@@ -647,6 +647,11 @@ So the `acts × width` shape in the table above is the shape a full-length game 
 the part still unsettled: 3 to 35 units between gates, at most 17 of the designer's scored steps.
 That sits between the table's middle rows and past its last one, and units over-count puzzles.
 See `.yidam/decisions/second-game-width.yml`. [inference]
+
+**And `w` is settled by a different cut.** Every Sierra game measured splits by act, incident or
+room into parts no wider than 7 scored steps, and checked part by part costs 2^8 to 2^17.5 rather
+than 2^37 or more. See `.yidam/decisions/latched-close.yml`. [verified] So the table's last rows
+are the cost of checking a game whole, not of checking it at all. [inference]
 
 ## What these specimens are not
 

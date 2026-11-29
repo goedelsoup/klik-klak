@@ -1,7 +1,7 @@
 ---
 title: A bounded expression language for authored interaction
 status: proposal
-reconciled: edf5af908d759ea4668a3917789fa557b9c209ec
+reconciled: 5be6a9e4f4481209cf2cfefc11e0bcc361de0c64
 rests_on:
   - .yidam/corpus/actor/player-character.yml
   - .yidam/corpus/data-format/interaction-table.yml
@@ -922,6 +922,14 @@ or that anybody would enjoy writing in it.
   figure: between gates the width is 3 to 35 units and up to 17 of the designer's scored steps,
   against the prescribed two or three. The cost is a sum over acts of something exponential in
   each act's width, and how wide an act is in puzzles is now the whole of the question. [inference]
+
+  **That has been measured, and an act does not need to be narrow.** Every Sierra game whose source
+  this repository holds splits into parts no wider than 7 scored steps, at a cut the source names:
+  an act, an incident or a room. A check composed by part costs 2^8 to 2^17.5, against 2^37 to
+  2^111 for the same state checked whole
+  ([latched-close](../.yidam/decisions/latched-close.yml)). [verified] The figure of two or three is
+  not a design constant, and this document does not rest on it. What costs at the joins is a shared
+  position or counter, and in this design those are a region and a declared counter. [inference]
 - **Nothing here is implemented as an engine**, and there is now somewhere for one to be. No
   engine reads this. It is exercised by five specimens and analysed by `crates/reachability`,
   which is a checker rather than a runtime — the analysis says a game *can* be finished, and
