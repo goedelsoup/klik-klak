@@ -130,10 +130,6 @@ does not re-emit it.
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
 
-### [story-logic](story-logic.yml)
-
-- **:56** — **What this does not settle.** Whether this corpus should describe state kept across play-throughs at all. One shipped game keeps some, for one subsystem, and it is the game the corpus reads most.
-
 ### [testimony](testimony.yml)
 
 - **:79** — **What this does not settle.** Whether testimony and artifact should carry different evidence standing. The prelude is explicit that `[verified]` is about provenance rather than confidence, and a diary entry is a committed source in exactly the way a header file is; `measured-width` quotes Gilbert's…
@@ -166,7 +162,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**39 open.**
+**38 open.**
 
 ## What nothing cites
 
@@ -222,6 +218,7 @@ list is the one that record holds as a tripwire.
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
 - [one-gate](one-gate.yml)
+- [one-play-through](one-play-through.yml)
 - [ontology](ontology.yml)
 - [proposals](proposals.yml)
 - [runtime-boundaries](runtime-boundaries.yml)

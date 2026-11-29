@@ -1,0 +1,37 @@
+id: one-play-through
+summary: >-
+  The corpus describes the state of one play-through, and a save file holds all of it. State that
+  outlives a play-through is outside this vocabulary by declaration. The one shipped instance is
+  recorded as where the boundary lies, not as a node that is missing.
+context: |
+  [story-logic](story-logic.yml) found that the Delores photo-story code keeps a completed list.
+  The list is written when photos are turned in, read at the next boot, and survives starting a
+  new game. [save-boundary](save-boundary.yml) treats a save file as the whole state vector, and
+  this list is not in the save. No node describes state that outlives a play-through, and
+  story-logic left open whether one should.
+
+  The owner chose to keep it out of scope.
+decision: |
+  **1. The boundary.** The vocabulary's subject is one play-through: what an author declares, and
+  what a player's actions change from a new game to the end. Everything in that state is in the
+  save, which is [save-boundary](save-boundary.yml)'s rule, and this record does not change it.
+
+  **2. What is outside it.** State an engine keeps across new games, such as unlocks, completed
+  lists and preferences, belongs to the program around the game and not to the game the author
+  writes. The corpus does not add a class or a node for it. The marker closes.
+
+  **3. What the one instance is.** The Delores completed list is the evidence for where the
+  boundary lies. It is cited by [story-logic](story-logic.yml) and stays there. A second shipped
+  game whose puzzles read state from an earlier play-through would put the boundary in question,
+  because then the author would be writing against it. [inference]
+rationale: |
+  **Why out.** The central question is the smallest authoring vocabulary for a classic adventure.
+  A list that changes which story the next new game deals is a decision of the program that
+  shuffles stories, which [story-logic](story-logic.yml) already placed outside a bounded format.
+  The author of any one story writes nothing that reads the list. [inference]
+
+  **What it costs.** A game built on this vocabulary that wants cross-play unlocks has to do it
+  outside the format. That puts it beside the shuffle, which is where the one known instance
+  already put it.
+
+  **What this does not settle.** Nothing new.
