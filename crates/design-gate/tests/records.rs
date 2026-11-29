@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 36, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 35, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -332,6 +332,9 @@ fn summary(src: &str) -> String {
 /// `new-record-rule` moved it to 969: eight records and the gate test it added.
 ///
 /// `fold-by-claim` moved it to 975: four records and two corpus nodes.
+///
+/// `one-proposal` moved it to 981: three records, both proposals in `design/` and the watermark
+/// test, three of them paths no record had written before.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -355,7 +358,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (975, 154, 92));
+    assert_eq!((total, mentions, tests.len()), (981, 157, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -521,7 +524,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `fold-by-claim` is the 127th and adds four: it cites `record-layer`, `found-in` and
     // `verb-menu`, and the marker it closed cites it back.
-    assert_eq!((c.len(), edges), (127, 517));
+    //
+    // `one-proposal` is the 128th and adds three: it cites `moved-ground` and `second-document`, and
+    // the marker it closed cites it back.
+    assert_eq!((c.len(), edges), (128, 520));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -639,7 +645,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 36, "live open questions in this directory");
+    assert_eq!(total, 35, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -856,9 +862,13 @@ fn no_record_has_changed_what_it_decided() {
     // The seventy-second is `story-logic`, edited for the first time: it asked whether the corpus
     // should describe state kept across play-throughs, and `one-play-through` declared it out of
     // scope and closed the marker on the same line. The summary did not move.
+    //
+    // The seventy-third is `moved-ground`, edited for the first time: it asked whether `design/`
+    // should hold a proposal that long, and `one-proposal` kept one document and closed the marker on
+    // the same line. The summary did not move.
     assert_eq!(
         edited,
-        72,
+        73,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
