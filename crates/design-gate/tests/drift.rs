@@ -312,12 +312,16 @@ const STALE: &[(Behind, &str, &str, &str)] = &[
 ///
 /// `revised-specimen`, the 91st, adds one, to `world-flag/latched-flag`, whose count of the
 /// specimens' lines its revision of `nightwatch` moved from 1,108 to 1,115.
+///
+/// `twp-dialog-pages`, the 92nd, adds two, to `conversation/topic-list` and
+/// `conversation/branching-tree`, the instances its reading was meant to test. It left both as
+/// they were, because the diary posts held nothing on how a conversation was structured.
 #[test]
 fn the_reading_covered_every_linked_pair() {
     let p = pairs(&repo_root());
     let records: BTreeSet<_> = p.iter().map(|(r, _)| r).collect();
     let nodes: BTreeSet<_> = p.iter().map(|(_, n)| n).collect();
-    assert_eq!((p.len(), records.len(), nodes.len()), (263, 91, 46));
+    assert_eq!((p.len(), records.len(), nodes.len()), (265, 92, 47));
 }
 
 /// **The pairs were not the whole of it.** The same stale fact written a second time, in a node no

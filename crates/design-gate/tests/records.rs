@@ -300,6 +300,9 @@ fn summary(src: &str) -> String {
 /// `width-closes` moved it from 913 to 916 with no record of its own: two markers closed by the
 /// records that had answered them, `second-game-width` citing `house-width` and `latched-close`,
 /// and `measured-width` citing `latched-close`.
+///
+/// `twp-dialog-pages` moved it to 921: four paths of its own, to `unread-list`, the diary's
+/// catalog entry and the two conversation instances, and one from the marker it closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -323,7 +326,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (916, 147, 92));
+    assert_eq!((total, mentions, tests.len()), (921, 148, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -448,7 +451,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `width-closes` adds three and no record: two stale markers closed by citing the records that
     // had answered them, one and two phases after they did.
-    assert_eq!((c.len(), edges), (115, 471));
+    //
+    // `twp-dialog-pages` is the 116th and adds two: it cites `unread-list`, and the marker it
+    // closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (116, 473));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -566,7 +572,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 47, "live open questions in this directory");
+    assert_eq!(total, 46, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -759,9 +765,13 @@ fn no_record_has_changed_what_it_decided() {
     // The sixty-sixth is `conversation-reduction`, edited for the first time: it asked whether an
     // exchange is ever entered from more than one place, and `entrances` found shipped games that
     // do and closed the marker on the same line. The summary did not move.
+    //
+    // The sixty-seventh is `unread-list`, edited for the first time: it left whether to read the
+    // diary's dialogue posts to the next reader, and `twp-dialog-pages` read all five and closed
+    // the marker on the same line. The summary did not move.
     assert_eq!(
         edited,
-        66,
+        67,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
