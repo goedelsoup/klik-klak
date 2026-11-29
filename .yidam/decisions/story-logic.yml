@@ -1,0 +1,56 @@
+id: story-logic
+summary: >-
+  Delores's photo-story subsystem was read. It has no ordering, no retaking and no way to fail, so
+  each declaration still becomes one binding and the decline stands. What the declarations reach
+  is five stories drawn at random from thirty, minus those finished in earlier play-throughs. That
+  is outside this language for a reason a construct would not fix.
+context: |
+  [declared-reach](declared-reach.yml) declined a construct for objects that join a puzzle by
+  declaring `for_story`, `bad_story` or `photo_name`. It argued that 52 declarations become 52
+  bindings, so the cost is linear. It left its own ground open: *"If `isActiveStory` carries
+  ordering, or a photo can be retaken, or a story can be failed, the expansion is not linear"*.
+  It had counted the declarations and not read the code that reads them.
+
+  [delores-source](../catalog/delores-source.md) listed that code as unread: `Note.dinky`, and the
+  camera's `takephoto` in `Inventory.dinky`.
+decision: |
+  **1. The three conditions, checked.** The reading is in the catalog under *The photo stories,
+  read*. [verified] for each:
+
+  - **No ordering.** `isActiveStory` is membership in a set of five. Nothing reads which story
+    came first.
+  - **No retaking.** A second photo of the same subject is refused before any film is spent. A
+    repeat call to `Note.takePhoto` changes nothing.
+  - **No failing.** The camera holds ten shots for five stories. Natalie adds three whenever
+    fewer than three are left, with no limit, and a wasted shot is thrown away at turn-in.
+
+  So each declaration is still one binding: a guard on whether the story is active, and a write
+  to the photographed set. The cost is linear, as the record said.
+
+  **2. What the record did not ask.** Which five stories are active is chosen when the game
+  boots. `createStories` shuffles thirty stories, removes those completed in earlier
+  play-throughs, and keeps five. The completed list lives in a private preference outside the
+  save game. [verified] So every play-through reaches a different sixth of the declarations.
+
+  **3. The decision: close the marker, and the decline stands.** The three conditions that would
+  have made the expansion grow faster than linear are all absent. The random draw is a
+  randomised initial state, which [thimbleweed-park](../corpus/prior-art/thimbleweed-park.yml)'s
+  table already lists as one of the things this vocabulary cannot say. A construct for declared
+  reach would not change that, because the draw happens before any object is reached.
+rationale: |
+  **Why the draw does not strengthen the case for a construct.** The construct
+  [declared-reach](declared-reach.yml) declined would let an object say *"I am for story X"*
+  instead of carrying a binding. Either form needs the set of active stories, and that set comes
+  from a shuffle and a preference outside the game. A bounded format can hold the thirty
+  declarations. It cannot hold the shuffle, with or without the construct. [inference]
+
+  **Why the state crossing play-throughs matters more than the shuffle.** Six declarations
+  compute their story from world state, and that is ordinary: a guard. The completed list is
+  something else. It is written only when photos are turned in, read at the next boot, and
+  survives starting a new game. [save-boundary](save-boundary.yml) treats a save file as the whole
+  state vector, and this state is not in the save. No node here describes state that outlives a
+  play-through. [verified] for where it is written and read, [inference] that no node covers it.
+
+  **What this does not settle.** Whether this corpus should describe state kept across
+  play-throughs at all. One shipped game keeps some, for one subsystem, and it is the game the
+  corpus reads most. `[open]`
