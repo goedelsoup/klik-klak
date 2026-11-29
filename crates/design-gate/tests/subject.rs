@@ -217,11 +217,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `story-logic` is the 117th and the 67th: `catalog/delores-source`, the photo-story code its
 /// unread-list had named.
+///
+/// `marker-origin` is the 118th and rests on no document: whether a marker should carry its own
+/// origin is a question about this repository's prose, and the evidence was the markers.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 117, "every record, in the order it was created");
+    assert_eq!(all.len(), 118, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -239,7 +242,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (16, 12),
+        (16, 13),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -465,6 +468,10 @@ fn the_evidence_each_record_rests_on() {
 /// **`sums` clears it, by going back to a document already in the house.** Its question was how
 /// often a shipped AGS game writes a sum, which only game source can answer, and it rests on
 /// `.yidam/catalog/ags-game-sources.md` read a third time. Both runs are zero.
+///
+/// `marker-origin` makes it one. Its question was whether this repository's own markers should
+/// carry their origin, which no source about adventure games can answer, and the evidence was the
+/// markers and the index. It reads as neither gate nor engine, so the gate-alone run stays zero.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -480,7 +487,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (0, 0),
+        (1, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -582,12 +589,15 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// Every file it read was in the house and unopened, as `puzzle-width`'s hint book was, so it is a
 /// re-reading. A re-reading replaces a retrieval: five re-readings, one retrieval, two needing no
 /// document.
+///
+/// `marker-origin` pushes `ags-dialogs` out and rests on no document: it counted this repository's
+/// own markers. A no-document record replaces a re-reading: four re-readings, one retrieval, three
+/// needing no document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("ags-dialogs", Some(false)),
         ("forced-order", Some(false)),
         ("revised-specimen", None),
         ("one-place", None),
@@ -595,6 +605,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("entrances", Some(false)),
         ("twp-dialog-pages", Some(true)),
         ("story-logic", Some(false)),
+        ("marker-origin", None),
     ];
 
     let root = repo_root();
@@ -635,7 +646,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (6, 1, 5),
+        (5, 1, 4),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }
