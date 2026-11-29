@@ -1,0 +1,37 @@
+id: one-gate
+summary: >-
+  A binding keeps one gate. The design will not add a second gate that withholds a verb silently
+  beside the one that refuses it, until a specimen needs both on one binding. The evidence for two
+  is one arrangement in one shipped game.
+context: |
+  [availability](availability.yml) found that a shipped game splits one verb slot three ways:
+  two conditions withhold the verb silently and a third offers it and refuses out loud. That
+  record named the gap as *a binding has one gate* and left open whether a binding should carry
+  two. Its evidence is the Delores bathroom sink, and the faucet beside it repeats the
+  arrangement.
+
+  The owner chose one gate.
+decision: |
+  **1. The evidence now.** One arrangement, on two objects in one room of one game. No specimen in
+  `design/specimen/` has a binding that wants a silent condition and a spoken one together. All
+  seventeen of the specimens' gated bindings refuse out loud. [verified] — counted by
+  [availability](availability.yml), which this record does not re-count.
+
+  **2. The decision: one gate.** `when` stays one predicate with one treatment. No withhold form
+  is added to the language or the checker. The marker closes.
+
+  **3. What would reopen it.** A specimen binding that needs to stay silent for one condition and
+  speak for another, where writing it as two bindings loses something. That is a site, and a
+  primitive with a site is what this corpus admits. [inference]
+rationale: |
+  **Why not now.** This corpus has refused a primitive with no site six times, and the rule is the
+  same here: the second gate would be a construct that no specimen uses. The shipped game shows
+  that an author may want it. It does not show that this vocabulary needs it, because the design
+  has no interface that would make a withheld verb visible, as
+  [availability](availability.yml) says. [inference]
+
+  **What it costs.** An author who wants the sink's arrangement writes it as two bindings, or
+  accepts a refusal where the original stayed silent. That is the price of one gate, and the
+  record names it so the next specimen to pay it can say so.
+
+  **What this does not settle.** Nothing new.

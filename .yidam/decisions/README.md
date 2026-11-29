@@ -32,10 +32,6 @@ does not re-emit it.
 
 - **:110** — **What this does not settle.** The answer is conditional on two refusals holding, and this is the first place they combine. A design that stored presentation, or that stored affordance instead of computing it, gets the fourth component back — and nothing in this corpus records that choosing to store…
 
-### [availability](availability.yml)
-
-- **:107** — **What this does not settle.** Whether a binding should be able to carry two gates — one withholding, one refusing — as that game's verb slots do. Nothing here has wanted it, and the evidence for it is a single object in a bathroom.
-
 ### [binary-dimension](binary-dimension.yml)
 
 - **:79** — **What stays open.** The reduction being free to the analysis is a fact about *this* checker, and this checker treats inventory as a count per item with a declared ceiling. A checker that modelled the item's identity — which of two crowbars — might not be indifferent, and nothing here has one.
@@ -174,7 +170,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**41 open.**
+**40 open.**
 
 ## What nothing cites
 
@@ -228,6 +224,7 @@ list is the one that record holds as a tripwire.
 - [effect-vocabulary](effect-vocabulary.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
+- [one-gate](one-gate.yml)
 - [ontology](ontology.yml)
 - [proposals](proposals.yml)
 - [runtime-boundaries](runtime-boundaries.yml)
