@@ -220,11 +220,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `marker-origin` is the 118th and rests on no document: whether a marker should carry its own
 /// origin is a question about this repository's prose, and the evidence was the markers.
+///
+/// `index-install` is the 119th and rests on no document: the evidence was the build, the
+/// index it wrote and the reports that read it.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 118, "every record, in the order it was created");
+    assert_eq!(all.len(), 119, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -237,12 +240,12 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 64, 45),
+        (67, 64, 46),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
         (alone, neither),
-        (16, 13),
+        (17, 13),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -472,6 +475,9 @@ fn the_evidence_each_record_rests_on() {
 /// `marker-origin` makes it one. Its question was whether this repository's own markers should
 /// carry their origin, which no source about adventure games can answer, and the evidence was the
 /// markers and the index. It reads as neither gate nor engine, so the gate-alone run stays zero.
+///
+/// `index-install` makes it two, and starts a gate-alone run of one: it installed a build
+/// feature and pinned the clock it enabled in a gate test.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -487,7 +493,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (1, 0),
+        (2, 1),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -593,12 +599,15 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `marker-origin` pushes `ags-dialogs` out and rests on no document: it counted this repository's
 /// own markers. A no-document record replaces a re-reading: four re-readings, one retrieval, three
 /// needing no document.
+///
+/// `index-install` pushes `forced-order` out and rests on no document. A no-document record
+/// replaces a re-reading: three re-readings, one retrieval, four needing no document. Half of the
+/// last eight now needed no document, so *mostly re-read* holds only among the half that did.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("forced-order", Some(false)),
         ("revised-specimen", None),
         ("one-place", None),
         ("sums", Some(false)),
@@ -606,6 +615,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("twp-dialog-pages", Some(true)),
         ("story-logic", Some(false)),
         ("marker-origin", None),
+        ("index-install", None),
     ];
 
     let root = repo_root();
@@ -646,7 +656,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (5, 1, 4),
+        (4, 1, 3),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }
