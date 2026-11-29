@@ -648,6 +648,11 @@ the part still unsettled: 3 to 35 units between gates, at most 17 of the designe
 That sits between the table's middle rows and past its last one, and units over-count puzzles.
 See `.yidam/decisions/second-game-width.yml`. [inference]
 
+**And `w` is settled by a different cut.** Every Sierra game measured splits by act, incident or
+room into parts no wider than 7 scored steps, and checked part by part costs 2^8 to 2^17.5 rather
+than 2^37 or more. See `.yidam/decisions/latched-close.yml`. [verified] So the table's last rows
+are the cost of checking a game whole, not of checking it at all. [inference]
+
 ## What these specimens are not
 
 - **Not evidence the language is pleasant to write.** All three were written by the party that
