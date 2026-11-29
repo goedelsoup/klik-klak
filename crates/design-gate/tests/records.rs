@@ -296,6 +296,10 @@ fn summary(src: &str) -> String {
 /// `entrances` moved it from 907 to 913: its citations of the record it answers, the catalog entry
 /// it read, two records its grounds are and the test that already shows the room form losing the
 /// entrance, and the one `conversation-reduction` gained pointing back. The test was cited before.
+///
+/// `width-closes` moved it from 913 to 916 with no record of its own: two markers closed by the
+/// records that had answered them, `second-game-width` citing `house-width` and `latched-close`,
+/// and `measured-width` citing `latched-close`.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -319,7 +323,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (913, 147, 92));
+    assert_eq!((total, mentions, tests.len()), (916, 147, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -441,7 +445,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `entrances` is the 115th and adds four: it cites `conversation-reduction`, `duplication` and
     // `sums`, and the marker it closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (115, 468));
+    //
+    // `width-closes` adds three and no record: two stale markers closed by citing the records that
+    // had answered them, one and two phases after they did.
+    assert_eq!((c.len(), edges), (115, 471));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -559,7 +566,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 49, "live open questions in this directory");
+    assert_eq!(total, 47, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
