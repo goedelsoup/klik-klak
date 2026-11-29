@@ -1,0 +1,29 @@
+id: struck-items
+summary: >-
+  The design document's unsettled list keeps its answered items struck through in place. The list
+  records what was asked as well as what is open, which is how a closed marker is kept too. Five
+  of its nine items are live.
+context: |
+  [settled-surface](settled-surface.yml) struck the first item of section 5 of
+  [`bounded-expression-language.md`](../../design/bounded-expression-language.md) and left open
+  whether such a list should keep struck items at all. Keeping them makes the section a history
+  of what was asked. Moving them into the body where they were answered leaves the list showing
+  only live questions, and loses the record of having asked.
+
+  The owner chose to keep struck items.
+decision: |
+  **1. The list now.** Section 5 has nine items. Four are struck through and marked *Settled* or
+  *Answered*, and five are live. [verified]
+
+  **2. The decision: struck items stay.** An answered item is struck through where it stands,
+  followed by what settled it, and is not moved. The marker closes.
+rationale: |
+  **Why keep them.** A closed `[open]` marker in a record stays on its line, quoted, with a link to
+  what answered it. A struck item is the same convention applied to a list in `design/`, so a
+  reader meets one rule for closed questions in both places. [inference]
+
+  **What it costs.** A reader who wants only the current state has to skip four items to find five.
+  The struck items are marked in bold at their start, so the cost is a glance and not a reading.
+  [inference]
+
+  **What this does not settle.** Nothing new.
