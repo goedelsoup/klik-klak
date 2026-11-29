@@ -231,11 +231,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `one-gate` is the 122nd and rests on no document: it decided on `availability`'s reading
 /// rather than re-reading the source.
+///
+/// `dated-figures` is the 123rd and rests on no document: its question was about this
+/// directory's own prose.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 122, "every record, in the order it was created");
+    assert_eq!(all.len(), 123, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -253,7 +256,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (18, 15),
+        (18, 16),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -493,6 +496,8 @@ fn the_evidence_each_record_rests_on() {
 /// cites no test.
 ///
 /// `one-gate` makes it five.
+///
+/// `dated-figures` makes it six.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -508,7 +513,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (5, 0),
+        (6, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -627,12 +632,15 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 ///
 /// `one-gate` pushes `sums` out and rests on no document. A no-document record replaces a
 /// re-reading: two re-readings, one retrieval, five needing no document.
+///
+/// `dated-figures` pushes `entrances` out and rests on no document: one re-reading, one
+/// retrieval, six needing no document. The name no longer describes the window, and is kept
+/// because it describes the window it was written for.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("entrances", Some(false)),
         ("twp-dialog-pages", Some(true)),
         ("story-logic", Some(false)),
         ("marker-origin", None),
@@ -640,6 +648,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("one-line-footing", None),
         ("struck-items", None),
         ("one-gate", None),
+        ("dated-figures", None),
     ];
 
     let root = repo_root();
@@ -680,7 +689,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (3, 1, 2),
+        (2, 1, 1),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }

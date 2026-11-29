@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 40, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 39, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -320,6 +320,9 @@ fn summary(src: &str) -> String {
 /// record its marker closed.
 ///
 /// `one-gate` moved it to 943: the specimen directory and the record its marker closed.
+///
+/// `dated-figures` moved it to 950: six records it cites by link, one of them through a test it
+/// names, and the record its marker closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -343,7 +346,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (943, 152, 92));
+    assert_eq!((total, mentions, tests.len()), (950, 153, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -492,7 +495,11 @@ fn a_record_nothing_cites_is_named() {
     //
     // `one-gate` is the 122nd and adds two: it cites `availability`, and the marker it closed
     // cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (122, 490));
+    //
+    // `dated-figures` is the 123rd and adds seven: it cites `collected-verdict`, `duplication`,
+    // `measured-width`, `effect-half`, `marker-origin` and `record-lifecycle`, and the marker it
+    // closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (123, 497));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -610,7 +617,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 40, "live open questions in this directory");
+    assert_eq!(total, 39, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -819,9 +826,13 @@ fn no_record_has_changed_what_it_decided() {
     // The seventieth is `carried-claims`, edited for the first time: it asked whether a node
     // resting on one line should say so, and `one-line-footing` left that to `footing.rs` and
     // closed the marker on the same line. The summary did not move.
+    //
+    // The seventy-first is `collected-verdict`, edited for the first time: it asked whether a record
+    // should carry figures at all, and `dated-figures` allowed them as readings and closed the marker
+    // on the same line. The summary did not move.
     assert_eq!(
         edited,
-        70,
+        71,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
