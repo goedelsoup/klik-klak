@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 42, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 41, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -315,6 +315,9 @@ fn summary(src: &str) -> String {
 ///
 /// `one-line-footing` moved it to 938: `footing.rs` twice, which two mentions count, and the
 /// record its marker closed.
+///
+/// `struck-items` moved it to 941: the design document twice, which one mention counts, and the
+/// record its marker closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -338,7 +341,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (938, 151, 92));
+    assert_eq!((total, mentions, tests.len()), (941, 152, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -357,6 +360,8 @@ fn every_path_written_in_a_record_resolves() {
 ///
 /// `story-logic` took `declared-reach` off the list. It answered that record's last marker, and
 /// the marker cites it back.
+///
+/// `struck-items` took `settled-surface` off it the same way.
 #[test]
 fn a_record_nothing_cites_is_named() {
     let root = repo_root();
@@ -371,7 +376,6 @@ fn a_record_nothing_cites_is_named() {
             "domain-computer",
             "edge-policy",
             "name-scoping",
-            "settled-surface",
         ],
         "seven, and `normal-form` is not here because the record it answers cites it back. \
          A phase that retracts an earlier `[open]` writes into the record that raised it, so \
@@ -480,7 +484,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `one-line-footing` is the 120th and adds two: it cites `carried-claims`, and the marker it
     // closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (120, 486));
+    //
+    // `struck-items` is the 121st and adds two: it cites `settled-surface`, and the marker it
+    // closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (121, 488));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -598,7 +605,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 42, "live open questions in this directory");
+    assert_eq!(total, 41, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
