@@ -867,3 +867,81 @@ fn no_record_has_changed_what_it_decided() {
          prediction, which is a figure that has not happened yet"
     );
 }
+
+/// **A later decision goes in a file of its own, and every one so far has.**
+///
+/// The prelude's lifecycle has two halves: a record is not updated when its decision is
+/// superseded, and *"a new decision may reference a prior one by `id`."* `record-lifecycle`
+/// measured the first half and left the second open: four `decide:` commits had edited a record
+/// they did not write, and only a decision announced inside an old file would want a file of its
+/// own.
+///
+/// Read, none had done that. **Every `decide:` commit that edits an existing record also adds a
+/// new one**: nine commits, twelve edits. The new file holds the decision, and the old one was given
+/// only the close of its question or the correction the new one found. The account is live and the
+/// decision is new, which is the line `record-lifecycle` drew. `.yidam/decisions/new-record-rule.yml`
+/// made it a check rather than a reading.
+///
+/// What it cannot see is a decision written into an old record under another verb. A `revise:` is
+/// an account by its verb, and reading every one is not what a test is for.
+#[test]
+fn a_later_decision_is_a_new_record() {
+    let root = repo_root();
+    let log = std::process::Command::new("git")
+        .args([
+            "log",
+            "--no-merges",
+            "--no-renames",
+            "--format=@%h %s",
+            "--name-status",
+            "--",
+            ".yidam/decisions/",
+        ])
+        .current_dir(&root)
+        .output()
+        .expect("git");
+    let log = String::from_utf8(log.stdout).expect("utf-8");
+    let (mut commits, mut edits, mut bare) = (0, 0, Vec::new());
+    for block in log.split('@').filter(|b| !b.trim().is_empty()) {
+        let mut lines = block.lines();
+        let head = lines.next().unwrap_or_default();
+        if !head
+            .split_once(' ')
+            .is_some_and(|(_, s)| s.starts_with("decide:"))
+        {
+            continue;
+        }
+        let (mut added, mut modified) = (0, 0);
+        for l in lines {
+            let Some((status, path)) = l.split_once('\t') else {
+                continue;
+            };
+            if !path.ends_with(".yml") || path.matches('/').count() != 2 {
+                continue;
+            }
+            match status {
+                "A" => added += 1,
+                "M" => modified += 1,
+                _ => {}
+            }
+        }
+        if modified == 0 {
+            continue;
+        }
+        commits += 1;
+        edits += modified;
+        if added == 0 {
+            bare.push(head.to_string());
+        }
+    }
+    assert!(
+        bare.is_empty(),
+        "a `decide:` commit edited an existing record and wrote no new one, so its decision lives \
+         in a file that was about something else: {bare:?}"
+    );
+    assert_eq!(
+        (commits, edits),
+        (9, 12),
+        "`decide:` commits that edited an existing record, and the edits"
+    );
+}

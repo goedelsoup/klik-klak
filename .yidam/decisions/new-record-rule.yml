@@ -1,0 +1,37 @@
+id: new-record-rule
+summary: >-
+  A later phase's decision goes in a record of its own, and the record it answers is given only the
+  close or the correction. Every decision commit that has edited an older record already did this,
+  so the rule describes the practice. The gate now checks it.
+context: |
+  [record-lifecycle](record-lifecycle.yml) found that this repository edits its records, that the
+  edits keep the account and not the decision, and that `summary:` is the half that stays. It left
+  open the other half of the prelude's sentence: whether the `decide:` commits that edited a record
+  they did not write should have been new records, which turns on whether each amended an account
+  or announced a decision.
+
+  The owner chose to make the answer a check.
+decision: |
+  **1. The reading.** Nine `decide:` commits have edited an existing record, twelve edits in all,
+  and every one of the nine also added a record. [verified] —
+  `crates/design-gate/tests/records.rs`, `a_later_decision_is_a_new_record`. The four the question
+  named are among them: [actor-position](actor-position.yml)'s edit came with
+  [found-in](found-in.yml), [availability](availability.yml)'s and
+  [default-binding](default-binding.yml)'s with [verb-menu](verb-menu.yml), and
+  [observed-state](observed-state.yml)'s two with `runtime-boundaries` and `unread-state`. In each,
+  the old record got the close of its question or a pointer to a correction, and the decision is
+  in the new file.
+
+  **2. The decision: a check.** A `decide:` commit that edits an existing record and adds none
+  fails the gate. The marker closes: none of the four should have been a new record, because each
+  already was one.
+rationale: |
+  **Why a check.** The practice has held nine times without anybody stating it, which is how
+  [record-lifecycle](record-lifecycle.yml) found the summary rule too. A convention that holds by
+  accident stops holding the first time a phase is in a hurry, and a decision written into an old
+  file is invisible to `yidam decisions-log`, which lists one summary per file. [inference]
+
+  **What it cannot see.** A decision written into an old record under another verb. A `revise:` is
+  an account by its verb, and the check trusts it. [inference]
+
+  **What this does not settle.** Nothing new.
