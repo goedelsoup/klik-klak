@@ -74,4 +74,7 @@ rationale: |
   decision may reference a prior one by `id`."* Four instances is twice this corpus's own threshold
   for looking again, and the reason to leave it is that reading them is a phase rather than a
   paragraph: the question is whether each amended an account or announced a decision, and only the
-  second kind wants its own file. `[open]`
+  second kind wants its own file. `[open]` — *quoted; answered by [new-record-rule](new-record-rule.yml).*
+
+  *Since closed.* Each was the first kind. Every one came with a new record, and the gate now
+  checks that a later decision always does.
