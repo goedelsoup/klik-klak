@@ -1,0 +1,55 @@
+id: twp-dialog-pages
+summary: >-
+  The five diary posts at the top of the Thimbleweed Park unread-list were read. They cover how
+  text was keyed, extracted and locked, and say nothing about how a conversation was structured.
+  So the two conversation instances keep resting on the Delores source, which is the stronger
+  evidence anyway, and the unread-list now records the five as read.
+context: |
+  [unread-list](unread-list.yml) left one question for the next reader: whether to read
+  `hints_and_dialogs.html`, `text_lock.html` and `translations.html`, the items at the top of
+  [twp-dev-diary](../catalog/twp-dev-diary.md)'s unread-list. The case for reading them was that
+  [topic-list](../corpus/conversation/topic-list.yml) and
+  [branching-tree](../corpus/conversation/branching-tree.yml) are argued from Delores alone. The
+  case against was that Delores **is** the engine, and a diary about an engine is weaker evidence
+  than its source.
+
+  The entry put `debugger.html` and `text_tron_3000.html` beside the three. The posts are short, so
+  all five were read and not just the three.
+decision: |
+  **1. What the five say.** All five are by Ron Gilbert, from March 2015 to June 2017. The catalog
+  has a summary of each under *A third reading*. [verified] In short:
+
+  - Lines are written inline in Squirrel, as `sayLine` calls inside verb functions, with each
+    string wrapped in a speaker macro.
+  - A Python tool extracts them into a TSV keyed by number, and a shipped build keeps only the
+    number.
+  - Text lock froze the text so translation and recording could start.
+  - The hint line is a phone with its own hint tree.
+
+  **2. What none of them says.** How a choice is declared, whether it can be conditioned or shown
+  once, how a conversation returns to its menu or ends, whether conversations are hubs or trees,
+  or what the yack format could not do. The closest any comes is the pattern names
+  `re_yackOption`, `re_yackSayLineCond` and `re_yackSayLine` in `text_tron_3000.html`. They show
+  that yack files had options and conditional lines by February 2016, and the Delores source
+  already shows both. [verified]
+
+  **3. The decision: close the marker, and change nothing in the corpus.** The case for reading
+  the posts rested on their holding structure that the source does not show. They hold none, so
+  `topic-list` and `branching-tree` keep the ground they had. The unread-list says the five were
+  read and names where the reading went, as `catalog/README.md` asks.
+rationale: |
+  **Why read all five and not three.** The entry listed the five as one group, and a list that
+  marks three of five as read leaves the reader to work out whether the other two hold the
+  missing half. Two more posts cost one fetch, and the answer is now recorded instead of left to
+  guess. [inference]
+
+  **One finding that is not about conversations.** The text pipeline is a declared layer pulled
+  out of general script by a tool, and the tool missed about one line in a hundred, which then
+  needed a macro by hand. That is a measured escape rate from a shipped project, though the
+  escape is for keying text and not for expressing behaviour. It is recorded in the catalog and
+  not added to the corpus, because no node here is about how text is keyed. [verified] for the
+  figure, [inference] that no node needs it.
+
+  **What this does not settle.** The diary's other 231 posts are unread, and so are its podcast
+  transcripts. If any of them describes the yack format, it is still weaker evidence than the
+  Delores source, which shows the format in use.

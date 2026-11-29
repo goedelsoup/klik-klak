@@ -182,10 +182,6 @@ does not re-emit it.
 
 - **:128** — **What this does not settle.** Whether a question's age should be a fact the node carries. Blame is a lower bound and resets on a reword, and the only reason it reads correctly today is that nine phases revised `player-character` around line 14 without touching it — luck rather than design. A `since…
 
-### [unread-list](unread-list.yml)
-
-- **:96** — **What this does not settle.** Whether the two live items under the spent one are worth taking. `hints_and_dialogs.html`, `text_lock.html` and `translations.html` cover how the dialogue and text were authored, which the diary retrieval explicitly did not ask about and which [conversation](../corpus/…
-
 ### [unwritten](unwritten.yml)
 
 - **:96** — **What this does not settle.** Whether the two withdrawn constructs were withdrawn for this reason or in spite of it. `escape-hatch` records two withdrawals and the coverage of the surface at the time is not recoverable — `coverage.rs` reads the specimens as they stand, and a construct's history of …
@@ -198,7 +194,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**47 open.**
+**46 open.**
 
 ## What nothing cites
 

@@ -166,6 +166,43 @@ nodes.**"
 `cutting.html` (20 Jul 2015) records the scale the design was cut *to*: "We had over 100 rooms,
 far more then either of the Monkey Island games", and twenty-five were cut in one week.
 
+## A third reading — 2026-11-29, five posts on text and dialogue
+
+The five posts the unread-list put at its top were read because
+[topic-list](../corpus/conversation/topic-list.yml) and
+[branching-tree](../corpus/conversation/branching-tree.yml) are argued from the Delores source
+alone, and a diary might have said how the shipped conversations were structured. **None of the
+five does.** [verified]
+
+- **`translations.html`** (Ron Gilbert, 26 Oct 2015). A proof of concept: text is still in the
+  code, and the plan is a preprocessor that reads spreadsheets of text keyed by dialog id. The
+  language can be switched while the game runs. Ron says in the comments that the file is TSV so it
+  merges in git. [verified]
+- **`text_tron_3000.html`** (Ron Gilbert, 9 Feb 2016). Lines are written inline in Squirrel, as
+  `sayLine` calls inside verb functions, with each string wrapped in a speaker macro: `TEXT`,
+  `PLAYER`, and one per character. A Python tool extracts them into a TSV keyed by number, and a
+  shipped build keeps only the number. The macros are home-made because Squirrel has no
+  preprocessor. The extractor gets about 99% of the text, and the rest needs a macro added by hand.
+  Its pattern list names `re_yackOption`, `re_yackSayLineCond` and `re_yackSayLine`, so yack files
+  with options and conditional lines existed by then. The post does not show their syntax.
+  [verified]
+- **`text_lock.html`** (Ron Gilbert, 27 Oct 2016). Text lock means the text is final, after
+  content complete, so translation and voice recording can start. After lock a typo may be fixed,
+  but a change of meaning marks the line and resets its id so it is extracted and translated
+  again. About 11,000 lines. [verified]
+- **`hints_and_dialogs.html`** (Ron Gilbert, 20 Jun 2017). The four player characters can now talk
+  to one another, and keys 1–6 pick a dialog choice. The hint line is a phone. Jenn Sandercock
+  wrote its hint tree from an existing fan hint set, with permission. It needed new game-state
+  variables, which old saves lack, so her code guesses them. Hints are not described as dialogue.
+  [verified]
+- **`debugger.html`** (Ron Gilbert, 20 Mar 2015). A debug console that runs any Squirrel. Nothing
+  on dialogue. [verified]
+
+**What none of them says**: how a choice is declared, whether it can be conditioned or shown once,
+how a conversation returns to its menu or ends, whether conversations are hubs or trees, or what
+the yack format could not do. The diary covers the text pipeline and not the conversation format.
+`.yidam/decisions/twp-dialog-pages.yml` records what follows.
+
 ## What was looked for and not found — read this before citing
 
 **Still no measured chart width, and now there is a reason rather than an absence.** The charts
@@ -201,14 +238,13 @@ nobody here had read it; it was retrieved the next day, and it did what this par
 cited source in this catalog. The sentence stood for 272 commits after it stopped being true,
 which is what `.yidam/decisions/unread-list.yml` is about.
 
-**What is genuinely unread here.** 236 of 258 posts, including sixty-eight podcast episodes with
+**What is genuinely unread here.** 231 of 258 posts, including sixty-eight podcast episodes with
 transcripts nobody has read, the whole of David Fox's and Gary Winnick's contributions beyond one
 post, and the entire art, audio, translation and testing story.
 
-**The top of the list, now that the spent item is off it**: `hints_and_dialogs.html`,
-`text_lock.html` and `translations.html`, with `debugger.html` and `text_tron_3000.html` beside
-them — between them how the dialogue and text were authored, which is the half of the authoring
-surface this retrieval did not ask about. [conversation](../corpus/conversation.ont.yml)'s two
-instances are argued from the shipped source alone, and a diary about an engine is weaker evidence
-than the engine; that is the case against reading them, and it is in
-`.yidam/decisions/unread-list.yml` with the case for.
+**The five posts that were at the top of this list have since been read**: `hints_and_dialogs.html`,
+`text_lock.html`, `translations.html`, `debugger.html` and `text_tron_3000.html`. See *A third
+reading* above. They hold how text was keyed and extracted, and nothing on how a conversation was
+structured, so [conversation](../corpus/conversation.ont.yml)'s two instances are still argued
+from the shipped source. That is the stronger evidence in any case.
+`.yidam/decisions/twp-dialog-pages.yml`.
