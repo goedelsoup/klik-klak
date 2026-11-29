@@ -118,10 +118,6 @@ does not re-emit it.
 
 - **:131** — **What this does not settle.** Whether the second graph should have a form. Every citation in it resolves, so the four spellings and three bases cost nothing today; what they cost is every tool that was never written, and this phase wrote one of them and found the count had drifted in a document nob…
 
-### [record-layer](record-layer.yml)
-
-- **:123** — **What this does not settle.** Whether the migration should be reversed rather than gated. Every phase for six phases has answered a corpus question in a record, and the corpus node it answers now often carries a pointer where it used to carry the argument — which is legible to a reader following li…
-
 ### [resolver-kind](resolver-kind.yml)
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
@@ -158,7 +154,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**37 open.**
+**36 open.**
 
 ## What nothing cites
 
@@ -212,6 +208,7 @@ list is the one that record holds as a tripwire.
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
 - [effect-vocabulary](effect-vocabulary.yml)
+- [fold-by-claim](fold-by-claim.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
 - [one-gate](one-gate.yml)
