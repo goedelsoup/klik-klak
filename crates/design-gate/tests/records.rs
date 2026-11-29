@@ -325,6 +325,9 @@ fn summary(src: &str) -> String {
 /// names, and the record its marker closed.
 ///
 /// `one-play-through` moved it to 953: the two records it cites and the one its marker closed.
+///
+/// `presentation-outside` moved it to 960: five records, a corpus node and the design document,
+/// and its pointer from the design document back to it.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -348,7 +351,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (953, 153, 92));
+    assert_eq!((total, mentions, tests.len()), (960, 154, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -504,7 +507,11 @@ fn a_record_nothing_cites_is_named() {
     //
     // `one-play-through` is the 124th and adds three: it cites `story-logic` and `save-boundary`,
     // and the marker it closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (124, 500));
+    //
+    // `presentation-outside` is the 125th and adds five: it cites `forty-eight`, `effect-half`,
+    // `presentation-layer` and `refused-duration`, and the marker it closed cites it back on the day
+    // it lands.
+    assert_eq!((c.len(), edges), (125, 505));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**

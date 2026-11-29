@@ -237,11 +237,15 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `one-play-through` is the 124th and rests on no document: it drew a boundary on
 /// `story-logic`'s reading.
+///
+/// `presentation-outside` is the 125th and rests on no document: it read the design and
+/// `presentation-layer`'s table, both already in the house. It cites no gate path either, so it is
+/// the eighteenth to rest on no evidence path at all.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 124, "every record, in the order it was created");
+    assert_eq!(all.len(), 125, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -259,7 +263,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (18, 17),
+        (18, 18),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -503,6 +507,8 @@ fn the_evidence_each_record_rests_on() {
 /// `dated-figures` makes it six.
 ///
 /// `one-play-through` makes it seven.
+///
+/// `presentation-outside` makes it eight, the whole window.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -518,7 +524,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (7, 0),
+        (8, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -644,12 +650,15 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 ///
 /// `one-play-through` pushes `twp-dialog-pages` out, the window's one retrieval: one re-reading,
 /// no retrieval, seven needing no document.
+///
+/// `presentation-outside` pushes `story-logic` out, the window's last re-reading. All eight of
+/// the last eight phases needed no document: they answered questions this repository asked about
+/// itself, which is what working through a backlog of policy markers looks like.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("story-logic", Some(false)),
         ("marker-origin", None),
         ("index-install", None),
         ("one-line-footing", None),
@@ -657,6 +666,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("one-gate", None),
         ("dated-figures", None),
         ("one-play-through", None),
+        ("presentation-outside", None),
     ];
 
     let root = repo_root();
@@ -697,7 +707,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (1, 0, 1),
+        (0, 0, 0),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }
