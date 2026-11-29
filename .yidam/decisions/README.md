@@ -110,10 +110,6 @@ does not re-emit it.
 
 - **:101** — **What this does not do: derive the reader from the table.** The forms are *held against* the match arms, not generating them — a construct's arity is checked by a row and its meaning is still an arm, which is the same boundary `parser-silence` drew one level in. Deriving a reader from a table means…
 
-### [marker-count](marker-count.yml)
-
-- **:91** — **What this does not settle.** Whether a marker should carry the phase that opened it. Every one of the five stale markers could have been caught by re-reading a record from the phase that followed, and nothing connects the two — a marker names no date, no phase and no record, so "has this been answ…
-
 ### [moved-ground](moved-ground.yml)
 
 - **:84** — **What this does not settle.** Whether `design/` should hold a proposal this long at all. Seven hundred lines resting on fourteen premises is a document that can only be reconciled in one sitting by somebody who has the whole corpus in mind, and the reconciliation above took a phase. A shorter propo…
@@ -146,10 +142,6 @@ does not re-emit it.
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
 
-### [schema-deferral](schema-deferral.yml)
-
-- **:90** — **What this does not settle.** Whether the corpus should count deferrals at all. This record found four instances of one question by matching a phrase, which worked because the four happened to reach for the same words — and `marker-count`'s question, the one still refused, is exactly the machinery …
-
 ### [settled-surface](settled-surface.yml)
 
 - **:95** — **What this does not settle.** Whether an unsettled list should be a list at all. Three items here are struck through and kept, which makes the section a record of what was asked as well as what is open — good for a reader who wants the history and bad for one who wants the current state, since eigh…
@@ -178,10 +170,6 @@ does not re-emit it.
 
 - **:131** — **And whether one crate per subsystem survives a component with parts.** Two crates of one file each is not evidence that the mapping scales, and the first component that wants three modules will make every one of them declare the same `realizes:` line. That is either the rule working or ceremony, a…
 
-### [unread-clock](unread-clock.yml)
-
-- **:128** — **What this does not settle.** Whether a question's age should be a fact the node carries. Blame is a lower bound and resets on a reword, and the only reason it reads correctly today is that nine phases revised `player-character` around line 14 without touching it — luck rather than design. A `since…
-
 ### [unwritten](unwritten.yml)
 
 - **:96** — **What this does not settle.** Whether the two withdrawn constructs were withdrawn for this reason or in spite of it. `escape-hatch` records two withdrawals and the coverage of the surface at the time is not recoverable — `coverage.rs` reads the specimens as they stand, and a construct's history of …
@@ -194,7 +182,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**46 open.**
+**43 open.**
 
 ## What nothing cites
 
@@ -245,6 +233,7 @@ list is the one that record holds as a tripwire.
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
 - [effect-vocabulary](effect-vocabulary.yml)
+- [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
 - [ontology](ontology.yml)
 - [proposals](proposals.yml)
