@@ -85,7 +85,13 @@ rationale: |
   width* — there is one now — but whether a whole-game antichain can stand in for the width of an
   act when the game has no acts, and what a second, larger game would say. Thimbleweed Park's source
   is not public; its chart is blurred; and the one thing that would settle it is a full-length
-  adventure whose source can be read. `[open]`
+  adventure whose source can be read. `[open]` — *quoted; answered by
+  [latched-close](latched-close.yml).* It cannot stand in, and the larger games have said why.
+  Larry's 1987 game has no acts and splits by room into parts none wider than 6, and there, as in
+  LSL5, the parts' widths add up to more than the whole game's antichain. [verified] So a
+  whole-game antichain is not an act's width. It is a lower bound on the sum of the parts, and the
+  cut that makes the game cheap to check is a room, an incident or an act, which the source names.
+  [inference]
 
   *Since corrected.* A full-length adventure's source has been measured
   ([second-game-width](second-game-width.yml), [lsl5-source](../catalog/lsl5-source.md)), and it
