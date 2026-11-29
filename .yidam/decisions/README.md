@@ -118,10 +118,6 @@ does not re-emit it.
 
 - **:91** — **What this does not settle.** Whether a marker should carry the phase that opened it. Every one of the five stale markers could have been caught by re-reading a record from the phase that followed, and nothing connects the two — a marker names no date, no phase and no record, so "has this been answ…
 
-### [measured-width](measured-width.yml)
-
-- **:88** — **The `[open]` that remains is narrower and no longer about retrieval.** Not *is there a measured width* — there is one now — but whether a whole-game antichain can stand in for the width of an act when the game has no acts, and what a second, larger game would say. Thimbleweed Park's source is not …
-
 ### [moved-ground](moved-ground.yml)
 
 - **:84** — **What this does not settle.** Whether `design/` should hold a proposal this long at all. Seven hundred lines resting on fourteen premises is a document that can only be reconciled in one sitting by somebody who has the whole corpus in mind, and the reconciliation above took a phase. A shorter propo…
@@ -157,10 +153,6 @@ does not re-emit it.
 ### [schema-deferral](schema-deferral.yml)
 
 - **:90** — **What this does not settle.** Whether the corpus should count deferrals at all. This record found four instances of one question by matching a phrase, which worked because the four happened to reach for the same words — and `marker-count`'s question, the one still refused, is exactly the machinery …
-
-### [second-game-width](second-game-width.yml)
-
-- **:96** — **The question that remains is narrower again.** Not whether games have acts. This one does, and they are enforced. The question is whether an act's width *in puzzles* is small enough for the sum to stay cheap. The next reading is this game's hint book. The next measurement is the other Sierra sourc…
 
 ### [settled-surface](settled-surface.yml)
 
@@ -206,7 +198,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**49 open.**
+**47 open.**
 
 ## What nothing cites
 
