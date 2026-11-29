@@ -19,3 +19,7 @@ template  = "v0.17.0+4"
 committed = "2026-11-26"
 release   = "cli/v0.27.0+4"
 cli       = "0.27.0 (b99f5603)"
+
+[build]
+# The index feature: `.yidam/decisions/index-install.yml`.
+features = ["index"]

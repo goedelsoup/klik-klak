@@ -1,0 +1,46 @@
+id: index-install
+summary: >-
+  The pinned build now carries the `index` feature, so this machine has an embedding index over
+  the corpus and the `index_after` clock is declared at 25. The index is local: it is git-ignored,
+  no vault holds it, and CI's light binary never sees one.
+context: |
+  [inert-reports](inert-reports.yml) left open whether the corpus should have an index at all. It
+  pointed out that the absence had been reported 350 times and requested zero, and it warned
+  against reinstalling a binary with `--features index` just to silence a warning. The owner
+  chose to install the index, to download the three things the build fetches, and to keep the
+  index local: no vault push and no workflow change.
+decision: |
+  **1. The build.** `.yidam.toml` declares `[build] features = ["index"]`, so
+  `mise run yidam-build` compiles a binary with the index feature. lancedb needs `protoc`, which
+  came from Homebrew (36.2). The embedding runtime and model are downloaded on first use into
+  `.fastembed_cache/`, which git ignores. [verified]
+
+  **2. The index.** `yidam index-build` wrote `.yidam/index/`, which git ignores. It holds 60
+  nodes and 535 passages embedded with `Xenova/all-MiniLM-L6-v2`. `yidam status` reports it
+  built, and `yidam retrieve` answers over it. [verified]
+
+  **3. The clock.** `.yidam/config.toml` declares `index_after = 25`, the `inquiry` kuten's
+  proposed value, counted in corpus files changed since the build. `yidam due` reports the index
+  clock ok at 0 changed. [verified] — `crates/design-gate/tests/reports.rs` pins the value.
+
+  **4. What stays as it was.** CI installs the released light binary and does not read
+  `[build] features`, so the gate runs without an index, as before. [verified] — the
+  `.github/workflows/ci.yml` install step. A fresh clone has no index until somebody builds one,
+  and its index clock then reports none built, which is true. `yidam policy gate
+  disclose/derived --kind index` allowed the build. [verified]
+rationale: |
+  **Why install it against the ratio.** [inert-reports](inert-reports.yml) was right that the
+  warnings were not evidence of demand. The owner's choice is that evidence, and it outranks the
+  ratio. Once retrieval is available, the prelude's *Reading the corpus* names it as the half of
+  the loop that `grep` cannot do, and `pack` and `query` do not rank by meaning. [inference]
+
+  **Why local.** A vault push would make the index a published artifact with its own lock and
+  freshness claims, which no phase here needs. A local index is rebuilt by one command, and when
+  it goes stale only this machine is affected. [inference]
+
+  **What it costs.** The pinned build now needs `protoc` and network access the first time, and
+  a machine without them must drop the feature to build. [inference]
+
+  **What this does not settle.** Whether any phase reads the index differently from how it reads
+  the graph. If after the next several phases no record cites a `retrieve` result, the
+  [inert-reports](inert-reports.yml) ratio has its answer from the other side. `[open]`

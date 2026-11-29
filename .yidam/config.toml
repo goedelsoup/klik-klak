@@ -141,15 +141,16 @@
 # is named from here.
 questions_after = 100
 
-# index_after — DECLINED.
+# How many corpus files may change after the index was built before `due` says to
+# rebuild it, **in files changed** — the unit `due` prints back once a value is set.
 #
-# No released binary can build the index this clock measures. `yidam index-build` in the
-# pinned build answers "needs the `index` feature", and the build's features are
-# reports, export-graph, tonpa, serve-http, vault-s3, catalog-fetch. The prelude's
-# `inquiry` kuten records the same across the population: "Nobody holds one; one corpus
-# declined it in writing, because no released binary can build the index the clock
-# measures." This is the second decline, and that file pre-registers what a second
-# means, so declining in writing is a datum rather than an absence.
+# Declined until `.yidam/decisions/index-install.yml`, because the pinned binary could not
+# build the index this clock measures. `.yidam.toml`'s `[build] features` now asks for
+# `index`, so `mise run yidam-build` compiles one that can, and `yidam index-build` writes
+# `.yidam/index/`, which git ignores: the index is local to the machine that built it.
+# The value is the `inquiry` kuten's proposed 25. A clone without an index sees this
+# clock report that none is built, which is true.
+index_after = 25
 
 # phases_after — DECLINED, on the unit.
 #
