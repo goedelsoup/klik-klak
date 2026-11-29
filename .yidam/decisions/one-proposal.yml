@@ -1,0 +1,35 @@
+id: one-proposal
+summary: >-
+  The bounded expression language stays one proposal in one document. Its reconciliation is the
+  gate's job now, not one sitting's, and a new concern gets its own document when it arrives, as
+  the graphical client did.
+context: |
+  [moved-ground](moved-ground.yml) reconciled
+  [`bounded-expression-language.md`](../../design/bounded-expression-language.md) against
+  fourteen premises, nine of which had moved, and left open whether `design/` should hold a
+  proposal that long. Its worry was that only somebody with the whole corpus in mind could
+  reconcile it in one sitting, and that one shorter proposal per layer would drift
+  independently.
+
+  The owner chose to keep one document.
+decision: |
+  **1. The figures now.** The document is 951 lines and declares 17 `rests_on` premises.
+  [verified] — its front matter. It was about seven hundred lines and fourteen premises when the
+  question was asked.
+
+  **2. The decision: one document.** The language is not split into per-layer proposals. A
+  concern that is not the language goes in its own document, which is what
+  [`graphical-client.md`](../../design/graphical-client.md) is. The marker closes.
+rationale: |
+  **Why the length no longer costs what it did.** The reconciliation moved-ground did by reading
+  is now a check. Every design document must carry a `reconciled:` watermark, and the gate fails
+  when a premise changes past it, so a reader learns which premise moved rather than having to
+  hold all of them. [verified] — `crates/design-gate/tests/watermark.rs`, and
+  [second-document](second-document.yml), which made the watermark required.
+
+  **Why not split.** The layers share their premises. Predicates, effects and conversation all
+  rest on the same interaction table and flag nodes, so a split would copy most of the
+  `rests_on` list into each part, and each copy would need its own watermark kept in step. That
+  is the duplication the rule in `AGENTS.md` says to ask about. [inference]
+
+  **What this does not settle.** Nothing new.

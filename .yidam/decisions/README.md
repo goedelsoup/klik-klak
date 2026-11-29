@@ -94,10 +94,6 @@ does not re-emit it.
 
 - **:101** — **What this does not do: derive the reader from the table.** The forms are *held against* the match arms, not generating them — a construct's arity is checked by a row and its meaning is still an arm, which is the same boundary `parser-silence` drew one level in. Deriving a reader from a table means…
 
-### [moved-ground](moved-ground.yml)
-
-- **:84** — **What this does not settle.** Whether `design/` should hold a proposal this long at all. Seven hundred lines resting on fourteen premises is a document that can only be reconciled in one sitting by somebody who has the whole corpus in mind, and the reconciliation above took a phase. A shorter propo…
-
 ### [orphaned-lines](orphaned-lines.yml)
 
 - **:99** — **Not proposed here, and this is the third time the same shape has been declined.** A `once` modifier is a 51st construct, and `latch-default` already weighed declaring a property whose truth the checker can compute — *"a declaration that is true and absent costs nothing to make and buys the guarant…
@@ -154,7 +150,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**36 open.**
+**35 open.**
 
 ## What nothing cites
 
@@ -189,6 +185,7 @@ list is the one that record holds as a tripwire.
 - [marker-count](marker-count.yml)
 - [new-record-rule](new-record-rule.yml)
 - [one-line-footing](one-line-footing.yml)
+- [one-proposal](one-proposal.yml)
 - [priority-edge](priority-edge.yml)
 - [prose-edges](prose-edges.yml)
 - [record-layer](record-layer.yml)
