@@ -48,10 +48,6 @@ does not re-emit it.
 
 - **:126** — **What this leaves: a third state the catalog has no spelling for.** An unread-list item is on the list or it came off and the list says where the reading went. *Retrieved, opened, and unreadable here* is neither, and it matters because the next reader would otherwise repeat the attempt. The entry s…
 
-### [collected-verdict](collected-verdict.yml)
-
-- **:89** — **What this does not settle.** Whether a record should carry figures at all. The convention says keep them out of the summary and this record moves two out of one; what neither says is where they should go instead, and the answer here was available only because `surface.rs` existed to point at. Reco…
-
 ### [control-transfer](control-transfer.yml)
 
 - **:134** — **What this does not decide: whether this vocabulary should pay for it.** Every cost above is measured and none of them is weighed. A minimal authoring vocabulary is allowed to refuse a feature the form has — this one refuses arithmetic, quantifiers and delegation on exactly that ground — and four o…
@@ -170,7 +166,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**40 open.**
+**39 open.**
 
 ## What nothing cites
 
@@ -218,6 +214,7 @@ list is the one that record holds as a tripwire.
 
 - [arrival-trigger](arrival-trigger.yml)
 - [conversation-boundary](conversation-boundary.yml)
+- [dated-figures](dated-figures.yml)
 - [design-directory](design-directory.yml)
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
