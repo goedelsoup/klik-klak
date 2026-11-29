@@ -122,10 +122,6 @@ does not re-emit it.
 
 - **:123** — **What this does not settle.** Whether the migration should be reversed rather than gated. Every phase for six phases has answered a corpus question in a record, and the corpus node it answers now often carries a pointer where it used to carry the argument — which is legible to a reader following li…
 
-### [record-lifecycle](record-lifecycle.yml)
-
-- **:77** — **What this does not settle.** Whether the four post-creation `decide:` commits should have been new records. Each is a later phase's decision editing a record it did not write — `actor-position`, `availability`, `default-binding`, `observed-state` — and the prelude's remedy for exactly that case is…
-
 ### [resolver-kind](resolver-kind.yml)
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
@@ -162,7 +158,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**38 open.**
+**37 open.**
 
 ## What nothing cites
 
@@ -195,6 +191,7 @@ list is the one that record holds as a tripwire.
 - [inert-reports](inert-reports.yml)
 - [inward-turn](inward-turn.yml)
 - [marker-count](marker-count.yml)
+- [new-record-rule](new-record-rule.yml)
 - [one-line-footing](one-line-footing.yml)
 - [priority-edge](priority-edge.yml)
 - [prose-edges](prose-edges.yml)
