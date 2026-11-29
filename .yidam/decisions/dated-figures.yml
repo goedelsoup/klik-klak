@@ -1,0 +1,45 @@
+id: dated-figures
+summary: >-
+  A record may state a measured figure in its body. When no test holds it, the figure is a reading
+  as of the commit that wrote it, not a claim kept current, and the commit is its date. A figure
+  some test holds is named by that test.
+context: |
+  [collected-verdict](collected-verdict.yml) moved two figures out of a summary and into a test,
+  which worked because `surface.rs` existed to point at. It left open whether a record should
+  carry figures at all. Some records state figures that no assertion holds, such as
+  [duplication](duplication.yml)'s tractability numbers, [measured-width](measured-width.yml)'s
+  antichain and [effect-half](effect-half.yml)'s 12.7%. For those, the convention had no answer,
+  because there was no test to name instead.
+
+  The owner chose to allow figures, read as of a date.
+decision: |
+  **1. The rule.** A record may state a figure in its body, tagged `[verified]` with what measured
+  it: a test, a command or a source. A summary still carries none.
+
+  **2. Two kinds of figure.** A figure some test holds is current: the test fails when it moves,
+  and the record names the test, as [collected-verdict](collected-verdict.yml) did. A figure no
+  test holds is a reading. It was true at the commit that wrote it, and `git blame` on its line
+  gives that date. No date is written into the prose, for the reason
+  [marker-origin](marker-origin.yml) gave: a written date is one more figure that goes stale.
+
+  **3. What a reading is not.** It is not a claim about now. A later phase that measures the same
+  thing writes the new figure in its own record and links the old one, and does not edit the
+  reading. The old figure stays as a record of what was measured then. [inference] that this
+  matches how this directory already treats its records, since
+  [record-lifecycle](record-lifecycle.yml) counted later edits as the exception.
+
+  **4. What this does not require.** No existing figure is pinned or rewritten. This record does
+  not audit which figures in the directory name their measurement. The marker closes.
+rationale: |
+  **Why not pin every figure.** Some figures measure games this repository cannot hold, such as
+  the tractability numbers taken from released sources under the licence rule. A test can hold a
+  figure only when the thing it measures is in the repository. Requiring a pin would forbid
+  those figures, and they are among the corpus's best evidence. [inference]
+
+  **Why not forbid figures.** A record that says *see the test* has nothing to say where there is
+  no test, and the measurement is the finding. [inference]
+
+  **What it costs.** A reader who meets a figure no test holds has to check its commit before
+  relying on it now. The tag says what measured it, so the check is a rerun and not a search.
+
+  **What this does not settle.** Nothing new.
