@@ -120,4 +120,7 @@ rationale: |
   that. The alternative nobody has costed is that a settled record should be **folded back**: its
   conclusion written into the node it settles, leaving the record as the provenance rather than
   the content. That is what `found-in` and `verb-menu` already did by hand, in two nodes, without
-  anybody naming it as a policy. `[open]`
+  anybody naming it as a policy. `[open]` — *quoted; answered by [fold-by-claim](fold-by-claim.yml).*
+
+  *Since closed.* Case by case. A record is folded into a node when the node's claim changes, and
+  otherwise stays where it is.

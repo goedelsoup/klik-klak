@@ -1,0 +1,36 @@
+id: fold-by-claim
+summary: >-
+  A settled record is folded back into a corpus node only when the node's own claim changes. A
+  record that answers a node without changing what the node asserts stays where it is, and the
+  node keeps its pointer.
+context: |
+  [record-layer](record-layer.yml) gated the decisions directory and left open whether the
+  migration of arguments into records should be reversed instead: a settled record's conclusion
+  written back into the node it settles, with the record kept as provenance. Two records had
+  done that by hand. [found-in](found-in.yml)'s conclusion is stated as a claim in
+  [portable-object](../corpus/inventory-item/portable-object.yml), *a binding on the hotspot must
+  give the item it stands for*, with the record named after it. [verb-menu](verb-menu.yml)'s is
+  the description of [subsystem/verb-menu](../corpus/subsystem/verb-menu.yml). [verified]
+
+  The owner chose case by case.
+decision: |
+  **1. The rule.** When a phase settles a question and the answer changes what a corpus node
+  asserts, the node's claim is revised in the node, and the record is cited as where the argument
+  is. When the answer leaves the node's assertions as they were, the record stays the only home
+  of the argument, and the node carries a pointer if it carries anything.
+
+  **2. No sweep.** Records already settled are not re-read for folding. A node is revised when a
+  phase finds its claim wrong or incomplete, which is how the two folds so far happened. The
+  marker closes.
+rationale: |
+  **Why not a policy of folding.** Most records answer a question about this repository, not
+  about adventure games: what to count, where a figure lives, what a gate checks. Folding those
+  into a node would put claims about this project into a corpus of claims about engines, which is
+  the boundary [record-layer](record-layer.yml) refused to cross when it kept the records out of
+  `graph-check`. [inference]
+
+  **What the graph loses.** A node whose argument lives in a record still reads as a pointer to
+  anything that walks the graph and not the prose. That cost stays where record-layer left it, for
+  the records that do not change a node's claim. [inference]
+
+  **What this does not settle.** Nothing new.

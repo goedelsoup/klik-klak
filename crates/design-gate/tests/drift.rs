@@ -322,12 +322,16 @@ const STALE: &[(Behind, &str, &str, &str)] = &[
 ///
 /// `presentation-outside`, the 94th, adds one, to `subsystem/response-presenter`, the component it
 /// names as where an author's presentation is played. It left the node as it was.
+///
+/// `fold-by-claim`, the 95th, adds two, to `inventory-item/portable-object` and
+/// `subsystem/verb-menu`, the two nodes it names as already carrying a record's conclusion. It left
+/// both as they were.
 #[test]
 fn the_reading_covered_every_linked_pair() {
     let p = pairs(&repo_root());
     let records: BTreeSet<_> = p.iter().map(|(r, _)| r).collect();
     let nodes: BTreeSet<_> = p.iter().map(|(_, n)| n).collect();
-    assert_eq!((p.len(), records.len(), nodes.len()), (267, 94, 47));
+    assert_eq!((p.len(), records.len(), nodes.len()), (269, 95, 47));
 }
 
 /// **The pairs were not the whole of it.** The same stale fact written a second time, in a node no
