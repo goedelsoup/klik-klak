@@ -223,11 +223,13 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `index-install` is the 119th and rests on no document: the evidence was the build, the
 /// index it wrote and the reports that read it.
+///
+/// `one-line-footing` is the 120th and rests on no document: the evidence was `footing.rs`.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 119, "every record, in the order it was created");
+    assert_eq!(all.len(), 120, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -240,12 +242,12 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 64, 46),
+        (67, 64, 47),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
         (alone, neither),
-        (17, 13),
+        (18, 13),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -478,6 +480,8 @@ fn the_evidence_each_record_rests_on() {
 ///
 /// `index-install` makes it two, and starts a gate-alone run of one: it installed a build
 /// feature and pinned the clock it enabled in a gate test.
+///
+/// `one-line-footing` makes them three and two: its evidence was a gate test's census.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -493,7 +497,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (2, 1),
+        (3, 2),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -603,12 +607,14 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `index-install` pushes `forced-order` out and rests on no document. A no-document record
 /// replaces a re-reading: three re-readings, one retrieval, four needing no document. Half of the
 /// last eight now needed no document, so *mostly re-read* holds only among the half that did.
+///
+/// `one-line-footing` pushes `revised-specimen` out and rests on no document either, so the
+/// counts do not move.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("revised-specimen", None),
         ("one-place", None),
         ("sums", Some(false)),
         ("entrances", Some(false)),
@@ -616,6 +622,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("story-logic", Some(false)),
         ("marker-origin", None),
         ("index-install", None),
+        ("one-line-footing", None),
     ];
 
     let root = repo_root();

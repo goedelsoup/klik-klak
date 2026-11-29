@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 43, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 42, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -312,6 +312,9 @@ fn summary(src: &str) -> String {
 ///
 /// `index-install` moved it to 935: the config, the CI workflow and the record its marker closed,
 /// one of them a test that mentions it.
+///
+/// `one-line-footing` moved it to 938: `footing.rs` twice, which two mentions count, and the
+/// record its marker closed.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -335,7 +338,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (935, 149, 92));
+    assert_eq!((total, mentions, tests.len()), (938, 151, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -474,7 +477,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `index-install` is the 119th and adds two: it cites `inert-reports`, and the marker it
     // closed cites it back on the day it lands.
-    assert_eq!((c.len(), edges), (119, 484));
+    //
+    // `one-line-footing` is the 120th and adds two: it cites `carried-claims`, and the marker it
+    // closed cites it back on the day it lands.
+    assert_eq!((c.len(), edges), (120, 486));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -592,7 +598,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 43, "live open questions in this directory");
+    assert_eq!(total, 42, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -797,9 +803,13 @@ fn no_record_has_changed_what_it_decided() {
     // The sixty-ninth is `schema-deferral`, edited for the first time: it asked whether the corpus
     // should count deferrals, and `marker-origin` declined the field that would have made the
     // count a query and closed the marker on the same line. The summary did not move.
+    //
+    // The seventieth is `carried-claims`, edited for the first time: it asked whether a node
+    // resting on one line should say so, and `one-line-footing` left that to `footing.rs` and
+    // closed the marker on the same line. The summary did not move.
     assert_eq!(
         edited,
-        69,
+        70,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
