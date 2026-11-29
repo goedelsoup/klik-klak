@@ -69,10 +69,6 @@ does not re-emit it.
 
 - **:79** — **What this does not settle.** It is one archetype, for one shape, chosen because two bodies of work exhibit it. `definePseudoRoom` built 110 hotel rooms and that is a **room** template; nothing here generalises to it, and an archetype per shape does not scale to shapes nobody anticipated — which wa…
 
-### [forty-eight](forty-eight.yml)
-
-- **:106** — **What this does not settle.** Whether presentation belongs in this vocabulary at all. Twenty- three actions of a shipped authoring surface do nothing but play, show, animate and wait, and this design has no way to write any of them — which [effect-half](effect-half.yml) treated as the boundary bein…
-
 ### [found-in](found-in.yml)
 
 - **:131** — **There are two of them now.** `interaction/binary-binding` arrived in the same position from [binary-dimension](binary-dimension.yml) — claims measured on committed tests, no catalog entry to cite. One instance was a curiosity about a lint; two is a gap in the evidence vocabulary, and this corpus's…
@@ -109,6 +105,10 @@ does not re-emit it.
 ### [parser-silence](parser-silence.yml)
 
 - **:91** — **What this does not do: give the format a grammar.** Sixteen branches each stating their own arity is better than sixteen branches stating nothing, and it is not a specification. The boundary this phase draws is that a construct must account for its line; what a construct *is* remains a match arm. …
+
+### [presentation-outside](presentation-outside.yml)
+
+- **:46** — **What this does not settle.** Whether a response may block the next binding until it finishes, which the response presenter's description says it does. A wait that holds the game is presentation timing, and [refused-duration](refused-duration.yml) only refused waits inside effects.
 
 ### [priority-edge](priority-edge.yml)
 
@@ -220,6 +220,7 @@ list is the one that record holds as a tripwire.
 - [one-gate](one-gate.yml)
 - [one-play-through](one-play-through.yml)
 - [ontology](ontology.yml)
+- [presentation-outside](presentation-outside.yml)
 - [proposals](proposals.yml)
 - [runtime-boundaries](runtime-boundaries.yml)
 - [seed-scope](seed-scope.yml)
