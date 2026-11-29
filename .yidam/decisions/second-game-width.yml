@@ -93,7 +93,12 @@ rationale: |
   they are enforced. The question is whether an act's width *in puzzles* is small enough for the
   sum to stay cheap. The next reading is this game's hint book. The next measurement is the other
   Sierra source on the same account, which would say whether eight gated acts belong to this
-  designer or to the house. `[open]`
+  designer or to the house. `[open]` — *quoted; answered by [house-width](house-width.yml) and
+  [latched-close](latched-close.yml).* Neither. Three AGI games by three lead designers are as wide
+  and shallow in scored steps as LSL5, and acts belong to no one: Al Lowe's 1987 game has no act
+  counter, and Jim Walls's Police Quest has one. [verified] An act's width in puzzles is not small
+  everywhere, but every Sierra game measured splits by act, incident or room into parts no wider
+  than 7, and a check composed by part costs 2^8 to 2^17.5. [verified]
 
   *Since narrowed.* `phase/puzzle-width` took the next reading and measured the width another way
   ([puzzle-width](puzzle-width.yml)). The hint book is 131 questions under eleven places and orders
