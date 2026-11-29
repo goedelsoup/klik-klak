@@ -125,4 +125,6 @@ rationale: |
   that the prelude accepts new fields, so the change is available in a way four earlier records
   believed it was not. The argument against is this record's own subject: a date written into a
   node is a figure that goes stale silently, and this phase exists because three figures went stale
-  or arrived wrong in four sentences of one comment. `[open]`
+  or arrived wrong in four sentences of one comment. `[open]` — *quoted; answered by [marker-origin](marker-origin.yml).*
+
+  *Since closed.* No `since:` field was added. A question's age stays a blame lower bound, for the reason this paragraph gives.
