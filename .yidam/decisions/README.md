@@ -98,10 +98,6 @@ does not re-emit it.
 
 - **:76** — **What this does not settle.** Whether the comparative tier wants a relationship of its own. The argument for one is in this record: `originated-in` cannot reach a 2017 engine, and the tier's whole purpose is comparison across time. The argument against is that nothing in the corpus has needed the e…
 
-### [prose-edges](prose-edges.yml)
-
-- **:131** — **What this does not settle.** Whether the second graph should have a form. Every citation in it resolves, so the four spellings and three bases cost nothing today; what they cost is every tool that was never written, and this phase wrote one of them and found the count had drifted in a document nob…
-
 ### [resolver-kind](resolver-kind.yml)
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
@@ -126,7 +122,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**29 open.**
+**28 open.**
 
 ## What nothing cites
 
@@ -170,6 +166,7 @@ list is the one that record holds as a tripwire.
 - [resolver-kind](resolver-kind.yml)
 - [retraction-reach](retraction-reach.yml)
 - [schema-deferral](schema-deferral.yml)
+- [unformed-citations](unformed-citations.yml)
 - [unread-clock](unread-clock.yml)
 - [unread-spelling](unread-spelling.yml)
 
