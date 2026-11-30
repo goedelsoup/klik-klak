@@ -20,10 +20,6 @@ does not re-emit it.
 
 - **:101** — **What the geometry cannot say is intent, and that is a different question.** Six of the fifteen rooms are in more than one piece with every region present, across gaps of 3 to 16 pixels in rooms 320 to 600 wide, and **nothing distinguishes a gap that means *you may not go there* from one left by a …
 
-### [ags-testimony](ags-testimony.yml)
-
-- **:61** — **What testimony bought is a reason, and it does not pretend to be a census.** One maker's post closes a question about that maker's decision. It is the weakest kind of evidence for questions about what authors in general experienced, and two of the three questions are that kind. That is the one par…
-
 ### [binary-dimension](binary-dimension.yml)
 
 - **:79** — **What stays open.** The reduction being free to the analysis is a fact about *this* checker, and this checker treats inventory as a count per item with a declared ceiling. A checker that modelled the item's identity — which of two crowbars — might not be indifferent, and nothing here has one.
@@ -52,7 +48,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**9 open.**
+**8 open.**
 
 ## What nothing cites
 
@@ -134,6 +130,7 @@ list is the one that record holds as a tripwire.
 - [specimen-placement](specimen-placement.yml)
 - [stale-markers](stale-markers.yml)
 - [struck-items](struck-items.yml)
+- [testimony-kind-named](testimony-kind-named.yml)
 - [threshold-outside](threshold-outside.yml)
 - [verbatim-labels](verbatim-labels.yml)
 - [withdrawal-grounds](withdrawal-grounds.yml)
