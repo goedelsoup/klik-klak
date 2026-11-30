@@ -1,0 +1,26 @@
+id: second-character
+summary: >-
+  The vocabulary does not pay for a second playable character. It reopens when a specimen cannot
+  be written without one.
+context: |
+  [control-transfer](control-transfer.yml) measured what switching between two characters costs
+  when a flag stands in for control, and left open whether the vocabulary should pay for real
+  control transfer. It noted that the other specimens never wanted a second character.
+
+  The owner chose to decline it until a specimen needs it.
+decision: |
+  **1. The decision: declined.** The player is not an actor and gets no inventory of its own, and
+  no construct transfers control. The marker closes.
+
+  **2. What would reopen it.** A specimen that cannot be written at all with a flag naming the
+  controlled character. Costs alone do not reopen it.
+rationale: |
+  **Why decline on costs that are measured.** This vocabulary refuses features the form has on
+  the ground that a minimal set may, as it refuses arithmetic and quantifiers. The costs
+  [control-transfer](control-transfer.yml) measured are real, and they make the game longer
+  rather than impossible to write. [inference]
+
+  **What it costs.** A game with two characters writes its switch sites by hand, and an item
+  cannot change hands. [inference]
+
+  **What this does not settle.** Nothing new.

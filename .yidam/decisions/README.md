@@ -44,10 +44,6 @@ does not re-emit it.
 
 - **:126** — **What this leaves: a third state the catalog has no spelling for.** An unread-list item is on the list or it came off and the list says where the reading went. *Retrieved, opened, and unreadable here* is neither, and it matters because the next reader would otherwise repeat the attempt. The entry s…
 
-### [control-transfer](control-transfer.yml)
-
-- **:134** — **What this does not decide: whether this vocabulary should pay for it.** Every cost above is measured and none of them is weighed. A minimal authoring vocabulary is allowed to refuse a feature the form has — this one refuses arithmetic, quantifiers and delegation on exactly that ground — and four o…
-
 ### [delegation](delegation.yml)
 
 - **:100** — Not decided here, because one game is one game and because the four rows want three different relations — part-of, same-as, and says-the-same — and a design that collapsed them would be choosing by convenience.
@@ -89,7 +85,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**19 open.**
+**18 open.**
 
 ## What nothing cites
 
@@ -161,6 +157,7 @@ list is the one that record holds as a tripwire.
 - [presentation-outside](presentation-outside.yml)
 - [proposals](proposals.yml)
 - [runtime-boundaries](runtime-boundaries.yml)
+- [second-character](second-character.yml)
 - [seed-scope](seed-scope.yml)
 - [specimen-placement](specimen-placement.yml)
 - [stale-markers](stale-markers.yml)

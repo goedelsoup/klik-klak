@@ -221,7 +221,7 @@ fn the_corpus_carries_no_question_and_the_count_is_the_token_count() {
 /// waited on testimony and closed when `forum-witnesses` read it. A
 /// fifth was declined too, until re-reading it showed that `drawn-boundary` and the scene layer
 /// had already overtaken its condition. That is how a declined question closes: someone re-reads it.
-/// The decision records hold **19 across 18 files**, and they are counted as zero — by
+/// The decision records hold **18 across 17 files**, and they are counted as zero — by
 /// `status`, by `due`, by the index, by everything. There was a third place and this file could
 /// not see it either: twelve more sat on the class pages in a spelling nothing reads, which
 /// `crates/design-gate/tests/pages.rs` now holds at zero. The migration happened quietly: as questions
@@ -242,7 +242,7 @@ fn most_of_the_open_questions_are_where_nothing_looks() {
         decisions += live;
         records += usize::from(live > 0);
     }
-    assert_eq!((corpus, decisions, records), (0, 19, 18));
+    assert_eq!((corpus, decisions, records), (0, 18, 17));
     assert_eq!(
         corpus * 100 / (corpus + decisions),
         0,
@@ -312,16 +312,10 @@ fn a_question_closing_a_block_is_counted() {
     // By record rather than by line, so an edit above a question does not move it. Nine at first;
     // `orphaned-lines` came off by being closed, and
     // `retraction-reach` by being counted; `line-format` and `parser-silence` by being closed, both by
-    // `table-not-grammar`.
+    // `table-not-grammar`; and `control-transfer` by `second-character`.
     assert_eq!(
         hidden,
-        [
-            "adjacency",
-            "class-library",
-            "control-transfer",
-            "resolver-kind",
-            "two-bars",
-        ],
+        ["adjacency", "class-library", "resolver-kind", "two-bars",],
         "the questions the old rule could not see"
     );
 }

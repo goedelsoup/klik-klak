@@ -131,7 +131,9 @@ decision: |
   the test every primitive here gets and half of which is now done: **what it costs is measured;
   what cannot be said without it is not.** A design that gave `actor` an inventory and made the
   player one would have to be written down before anybody could tell whether it is smaller than
-  six switch sites. `[open]`
+  six switch sites. `[open]` — *quoted; answered by [second-character](second-character.yml).*
+
+  *Since closed.* Declined until a specimen cannot be written without it.
 rationale: |
   **The finding is one line up in the model, and the line was already written.** `Effect::Move`
   carries a doc comment explaining why its actor operand is optional, and that comment is correct,
