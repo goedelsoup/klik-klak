@@ -98,10 +98,6 @@ does not re-emit it.
 
 - **:91** — **What this does not do: give the format a grammar.** Sixteen branches each stating their own arity is better than sixteen branches stating nothing, and it is not a specification. The boundary this phase draws is that a construct must account for its line; what a construct *is* remains a match arm. …
 
-### [presentation-outside](presentation-outside.yml)
-
-- **:46** — **What this does not settle.** Whether a response may block the next binding until it finishes, which the response presenter's description says it does. A wait that holds the game is presentation timing, and [refused-duration](refused-duration.yml) only refused waits inside effects.
-
 ### [priority-edge](priority-edge.yml)
 
 - **:76** — **What this does not settle.** Whether the comparative tier wants a relationship of its own. The argument for one is in this record: `originated-in` cannot reach a 2017 engine, and the tier's whole purpose is comparison across time. The argument against is that nothing in the corpus has needed the e…
@@ -142,7 +138,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**33 open.**
+**32 open.**
 
 ## What nothing cites
 
@@ -198,6 +194,7 @@ list is the one that record holds as a tripwire.
 - [edge-policy](edge-policy.yml)
 - [effect-vocabulary](effect-vocabulary.yml)
 - [fold-by-claim](fold-by-claim.yml)
+- [held-response](held-response.yml)
 - [index-unread](index-unread.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
