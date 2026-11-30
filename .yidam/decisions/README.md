@@ -138,10 +138,6 @@ does not re-emit it.
 
 - **:131** — **And whether one crate per subsystem survives a component with parts.** Two crates of one file each is not evidence that the mapping scales, and the first component that wants three modules will make every one of them declare the same `realizes:` line. That is either the rule working or ceremony, a…
 
-### [unwritten](unwritten.yml)
-
-- **:96** — **What this does not settle.** Whether the two withdrawn constructs were withdrawn for this reason or in spite of it. `escape-hatch` records two withdrawals and the coverage of the surface at the time is not recoverable — `coverage.rs` reads the specimens as they stand, and a construct's history of …
-
 ### [verb-menu](verb-menu.yml)
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
@@ -150,7 +146,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**35 open.**
+**34 open.**
 
 ## What nothing cites
 
@@ -218,3 +214,4 @@ list is the one that record holds as a tripwire.
 - [specimen-placement](specimen-placement.yml)
 - [stale-markers](stale-markers.yml)
 - [struck-items](struck-items.yml)
+- [withdrawal-grounds](withdrawal-grounds.yml)
