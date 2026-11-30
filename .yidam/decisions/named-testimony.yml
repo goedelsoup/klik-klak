@@ -1,0 +1,37 @@
+id: named-testimony
+summary: >-
+  Testimony and artifact carry the same tag. `[verified]` stays a statement about provenance, and
+  a claim resting on testimony says so in its own words: it states what someone wrote, not what
+  their game did. No new tag.
+context: |
+  [testimony](testimony.yml) found that the corpus held AGS artifacts and no AGS testimony, and
+  left open whether the two kinds should carry different evidence standing. Its case was
+  [measured-width](measured-width.yml), which quoted a designer's estimate at `[verified]`, measured
+  the code, and found the practice was different.
+
+  The owner chose to keep one tag and name the kind in the claim.
+decision: |
+  **1. The decision: one tag.** A diary entry or an interview is a committed source in the same
+  way a header file is, and either may support `[verified]`. No fourth tag is added and the
+  prelude is not asked for one. The marker closes.
+
+  **2. The claim names its kind.** A claim resting on testimony is written as what the source
+  says: *"the designer wrote that…"*, not *"the game does…"*. Written that way, a quote that the
+  code later contradicts is still true, and the contradiction is a second claim beside it. That is
+  how measured-width already reads.
+rationale: |
+  **Why the tag cannot carry it.** The prelude defines `[verified]` as support by a committed
+  primary source, and asks that anything else go beside the tag rather than inside it. [verified] —
+  `.yidam/.vendor/prelude/guidelines/agent-conduct.md`. A testimony tag would be a second axis
+  of evidence inside a vocabulary that has one, and the prelude is not this repository's to
+  change. [inference]
+
+  **What measured-width shows.** The estimate and the measurement did not conflict as evidence.
+  They were evidence for different claims: one about what a designer remembered, one about what
+  the code held. Testimony lost only when it was read as a claim about the code. Naming the kind
+  in the sentence keeps it from being read that way. [inference]
+
+  **What it costs.** Nothing checks the wording. A claim that quotes testimony and states it as a
+  fact about the game will pass the gate. [inference]
+
+  **What this does not settle.** Nothing new.
