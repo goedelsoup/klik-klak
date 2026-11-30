@@ -1,0 +1,26 @@
+id: unreadable-in-prose
+summary: >-
+  "Retrieved, opened, and unreadable here" stays prose in the catalog entry. The registry gains no
+  column for it and the convention gains no rule.
+context: |
+  [class-library](class-library.yml) found a third state the catalog had no spelling for: an item
+  that was retrieved and opened and cannot be read here. It wrote that state into the entry and
+  left open whether the convention should carry it formally, as a registry column or a rule.
+
+  The owner chose prose in the entry.
+decision: |
+  **1. Where it is written now.** The entry describes the source as a scan with no text layer,
+  and its list says the manual is retrieved, opened, and not readable here. [verified] —
+  `../catalog/sci-inhouse-docs.md`.
+
+  **2. The decision: prose.** No column and no rule. An entry that holds an unreadable item says
+  so in its own words, beside the item. The marker closes.
+rationale: |
+  **Why prose.** The state has occurred once. A column would be empty in every other row, and a
+  rule would govern one case. The reader who needs it is the one about to retry the retrieval,
+  and that reader is already reading the entry. [inference]
+
+  **What it costs.** No check can list unreadable items, and a second one would be found by
+  reading. [inference]
+
+  **What this does not settle.** Nothing new.
