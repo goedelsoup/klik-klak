@@ -1,0 +1,29 @@
+id: measured-shapes
+summary: >-
+  The tractability figures stand as measured. They are measurements of generated games of named
+  shapes, and their caveat, that no author wrote those games, stays where it is.
+context: |
+  [duplication](duplication.yml) left open whether the tractability figures should be re-earned
+  on a game that can be written in this language. They are correct for the games measured, which
+  are generated rather than authored, so they cannot show that an author would produce those
+  shapes. [frame-width](frame-width.yml) carried the same reservation.
+
+  The owner chose to let the figures stand as measured.
+decision: |
+  **1. Where the figures and the caveat are.** The scale section of
+  `design/specimen/README.md` says the large games are generated, and that this costs realism and
+  buys a curve. The same document says the specimens are the weakest possible authoring trial.
+  [verified] — `design/specimen/README.md`, `crates/reachability/tests/scaling.rs`.
+
+  **2. The decision: no re-earning.** No authored game is written to repeat the measurement. The
+  figures keep their present wording, which claims growth on named shapes and not authoring
+  practice. The marker closes.
+rationale: |
+  **Why stand.** The figures answer a question about growth, and a generated family is the only
+  way to get more than one point. An authored game would be one point at one size. What they
+  cannot show is already stated beside them. [inference]
+
+  **What it costs.** Nothing here says how often authors write the hub shape, which is the
+  expensive one. [inference]
+
+  **What this does not settle.** Nothing new.
