@@ -16,10 +16,6 @@ counted by `status` only when they sit in a corpus node. The convention is
 [marker-count](marker-count.yml)'s — the token names a live question and a retraction
 does not re-emit it.
 
-### [action-pages](action-pages.yml)
-
-- **:136** — The corpus has a de facto home for these already — [ontology](ontology.yml) holds both live class collapses and has since genesis — and what it does not have is any way to count what is in it. That is [marker-count](marker-count.yml)'s threshold again, reached from a third side: a typed `claim_tag` …
-
 ### [adjacency](adjacency.yml)
 
 - **:101** — **What the geometry cannot say is intent, and that is a different question.** Six of the fifteen rooms are in more than one piece with every region present, across gaps of 3 to 16 pixels in rooms 320 to 600 wide, and **nothing distinguishes a gap that means *you may not go there* from one left by a …
@@ -56,7 +52,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**10 open.**
+**9 open.**
 
 ## What nothing cites
 
@@ -82,6 +78,7 @@ list is the one that record holds as a tripwire.
 - [action-pages](action-pages.yml)
 - [carried-claims](carried-claims.yml)
 - [class-evidence](class-evidence.yml)
+- [class-questions-home](class-questions-home.yml)
 - [declared-edge](declared-edge.yml)
 - [drawn-boundary](drawn-boundary.yml)
 - [engine-directory](engine-directory.yml)
