@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 28, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 27, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -356,6 +356,9 @@ fn summary(src: &str) -> String {
 ///
 /// `unformed-citations` moved it to 1008: four, none of them a path no record had written
 /// before.
+///
+/// `no-comparative-edge` moved it to 1011: three, corpus paths no record
+/// had written before.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -379,7 +382,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (1008, 161, 92));
+    assert_eq!((total, mentions, tests.len()), (1011, 162, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -569,7 +572,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `unformed-citations` is the 135th and adds three: it cites `prose-edges` and
     // `marker-count`, and the marker it closed cites it back.
-    assert_eq!((c.len(), edges), (135, 544));
+    //
+    // `no-comparative-edge` is the 136th and adds three: it cites `priority-edge` and
+    // `prose-edges`, and the marker it closed cites it back.
+    assert_eq!((c.len(), edges), (136, 547));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -687,7 +693,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 28, "live open questions in this directory");
+    assert_eq!(total, 27, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -924,9 +930,13 @@ fn no_record_has_changed_what_it_decided() {
     // The seventy-seventh is `verb-names`, edited for the first time: it asked which side bends
     // where a template meets a label, and `verbatim-labels` closed the marker on the same line. The
     // summary did not move.
+    //
+    // The seventy-eighth is `priority-edge`, edited for the first time: it asked whether the
+    // comparative tier wants a relationship, and `no-comparative-edge` closed the marker on the same
+    // line. The summary did not move.
     assert_eq!(
         edited,
-        77,
+        78,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
