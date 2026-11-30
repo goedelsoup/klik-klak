@@ -1,0 +1,30 @@
+id: kept-realizes
+summary: >-
+  One crate per subsystem stays, and a component that grows modules declares `realizes:` in each
+  source file. That is the rule working: every file says what it is part of.
+context: |
+  [two-components](two-components.yml) built the first two engine components as one crate each
+  and left open whether that mapping survives a component with parts. The first component wanting
+  three modules would make each of them carry the same `realizes:` line, which is either the rule
+  working or ceremony.
+
+  The owner chose to treat it as the rule working.
+decision: |
+  **1. The figures now.** Four component crates, `interaction-resolver`, `path-solver`,
+  `response-presenter` and `verb-menu`, each still have one source file, `src/lib.rs`, and one
+  test file. Only the client, `engine/play`, has more, and it declares `composes:`. [verified] —
+  `engine/verb-menu/src/lib.rs`, `engine/interaction-resolver/src/lib.rs`.
+
+  **2. The decision: the mapping stands.** A component crate realizes one subsystem. When it
+  grows a second module, that module repeats the `realizes:` line, and the repeat is not a copy to
+  be factored out. The marker closes.
+rationale: |
+  **Why the repeat is not ceremony.** The line is the gate's unit: it is checked per source file,
+  so a module without one is a file that names no subsystem, and the gate cannot tell a part of a
+  component from a file that invented one. Saying it once per crate would move the claim from the
+  file a reader opens to a manifest the reader does not. [inference]
+
+  **What it costs.** One line per module. None has been paid yet, since no component has a second
+  module. [inference]
+
+  **What this does not settle.** Nothing new.

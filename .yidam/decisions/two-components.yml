@@ -128,4 +128,6 @@ rationale: |
   **And whether one crate per subsystem survives a component with parts.** Two crates of one file
   each is not evidence that the mapping scales, and the first component that wants three modules
   will make every one of them declare the same `realizes:` line. That is either the rule working
-  or ceremony, and nothing here can tell which. `[open]`
+  or ceremony, and nothing here can tell which. `[open]` — *quoted; answered by [kept-realizes](kept-realizes.yml).*
+
+  *Since closed.* The rule working: a component's modules each declare `realizes:`.

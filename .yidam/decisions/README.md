@@ -77,15 +77,11 @@ does not re-emit it.
 
 - **:95** — **What the record leaves open is a different thing: what a declaration buys, measured.** Sierra's menu is declared and its icon bar is not, in one engine, by one set of people, at the same time. That is a natural experiment nothing here has run — the obvious candidate is *enumerability*, and whether…
 
-### [two-components](two-components.yml)
-
-- **:131** — **And whether one crate per subsystem survives a component with parts.** Two crates of one file each is not evidence that the mapping scales, and the first component that wants three modules will make every one of them declare the same `realizes:` line. That is either the rule working or ceremony, a…
-
 ### [verb-menu](verb-menu.yml)
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**18 open.**
+**17 open.**
 
 ## What nothing cites
 
@@ -146,6 +142,7 @@ list is the one that record holds as a tripwire.
 - [fold-by-claim](fold-by-claim.yml)
 - [held-response](held-response.yml)
 - [index-unread](index-unread.yml)
+- [kept-realizes](kept-realizes.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
 - [named-assertion](named-assertion.yml)
