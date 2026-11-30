@@ -46,8 +46,12 @@ description: |
   used to display a default 'I can't do that' type response in-order to avoid having to add unique
   messages for all in-game interactions". [verified] The default exists because the table cannot
   be filled.
+  **And the default is not unary.** The same table gives use-inventory, a two-object verb, a row
+  against all five entity kinds, and the editor's converter appended the default after inventory
+  checks ([ags-source](../../catalog/ags-source.md)). [verified] A default stands wherever a pair
+  was not authored, of whatever shape, so the shape is `any`. `.yidam/decisions/role-shapes-any.yml`.
 properties:
-  shape: unary
+  shape: any
   response: |
     The verb's own default text, unless something narrower is in scope. What "narrower" can mean is
     settled above and is **entity kind × verb** — the taxonomy the engine has, not one an author
