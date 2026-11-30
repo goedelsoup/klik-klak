@@ -40,10 +40,6 @@ does not re-emit it.
 
 - **:126** — **What this leaves: a third state the catalog has no spelling for.** An unread-list item is on the list or it came off and the list says where the reading went. *Retrieved, opened, and unreadable here* is neither, and it matters because the next reader would otherwise repeat the attempt. The entry s…
 
-### [evidence-kinds](evidence-kinds.yml)
-
-- **:105** — **What this does not settle.** The 150 that name nothing. They are continuations — a node establishes a source once and argues from it for several paragraphs, which is how anyone writes and is the reason the census is a lower bound rather than a measurement. But it means a claim's footing is a fact …
-
 ### [frame-width](frame-width.yml)
 
 - **:107** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
@@ -64,7 +60,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**12 open.**
+**11 open.**
 
 ## What nothing cites
 
@@ -98,6 +94,7 @@ list is the one that record holds as a tripwire.
 - [inward-turn](inward-turn.yml)
 - [marker-count](marker-count.yml)
 - [new-record-rule](new-record-rule.yml)
+- [node-footing](node-footing.yml)
 - [one-kind](one-kind.yml)
 - [one-line-footing](one-line-footing.yml)
 - [one-proposal](one-proposal.yml)
