@@ -306,11 +306,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 /// evidence.
 ///
 /// `node-footing` is the 148th and rests on the gate alone: the footing check is its evidence.
+///
+/// `unreadable-in-prose` is the 149th and rests on a document: the catalog entry that already
+/// spells the state.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 148, "every record, in the order it was created");
+    assert_eq!(all.len(), 149, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -323,7 +326,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 72, 52),
+        (68, 72, 52),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -625,6 +628,9 @@ fn the_evidence_each_record_rests_on() {
 ///
 /// `node-footing` makes it thirty-one, and the first in the run to rest on the gate alone: it
 /// cites the footing check and no document.
+///
+/// `unreadable-in-prose` breaks it, and the gate-alone run with it: it cites a catalog entry, the
+/// first record in thirty-two to rest on a document.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -640,7 +646,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (31, 1),
+        (0, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -816,12 +822,14 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `no-identity-relation` pushes `once-declined` out, and neither rests on a document.
 ///
 /// `node-footing` pushes `threshold-outside` out, and neither rests on a document.
+///
+/// `unreadable-in-prose` pushes `archetype-on-evidence` out and re-reads a document already in the
+/// house: one re-reading, seven needing no document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("archetype-on-evidence", None),
         ("table-not-grammar", None),
         ("second-character", None),
         ("kept-realizes", None),
@@ -829,6 +837,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("measured-shapes", None),
         ("no-identity-relation", None),
         ("node-footing", None),
+        ("unreadable-in-prose", Some(false)),
     ];
 
     let root = repo_root();
@@ -869,7 +878,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (0, 0, 0),
+        (1, 0, 1),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }
