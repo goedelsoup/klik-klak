@@ -1,0 +1,33 @@
+id: index-unread
+summary: >-
+  No phase since the index was installed has cited a retrieval result. Phases here read the graph,
+  so the index is a facility nobody has used. It stays installed, and this record says plainly that
+  it is unused.
+context: |
+  [index-install](index-install.yml) declared the `index` feature so the pinned build could build a
+  local index and `yidam retrieve` could answer over it. It left open whether any phase would read
+  the index differently from how it reads the graph, and named the test: if after several phases
+  no record cites a `retrieve` result, [inert-reports](inert-reports.yml)'s ratio has its answer
+  from the other side.
+
+  The owner chose to keep the feature and record that it is unused.
+decision: |
+  **1. The figures now.** Ten records were added after index-install, and none of them cites a
+  `retrieve` result. [verified] — the `.yidam/decisions/` history; the only record that mentions
+  `retrieve` as something that ran is index-install itself.
+
+  **2. The decision: keep it, unused.** The `index` feature stays in `.yidam.toml` and the index
+  clock stays declared. No phase is required to retrieve. The marker closes on the measurement.
+rationale: |
+  **What the ratio said, from the other side.** inert-reports observed that the index warnings
+  had been ignored and that nobody had asked for retrieval. Installing it was the owner's choice,
+  and it outranked the ratio. Ten phases later the ratio holds from the other side too: with
+  retrieval available, the phases still navigated by `query`, `neighbors` and the records' own
+  links. Each of those phases asked a question that had a node or a marker as its starting point,
+  and none had a phrase to search for. [inference]
+
+  **Why keep it.** It costs a build dependency and nothing at run time. A corpus that grows past
+  what a phase can hold in view is the case the prelude's *Reading the corpus* names, and this one
+  has not reached it. [inference]
+
+  **What this does not settle.** Nothing new.
