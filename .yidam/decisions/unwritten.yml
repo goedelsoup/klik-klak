@@ -93,4 +93,7 @@ rationale: |
   at the time is not recoverable — `coverage.rs` reads the specimens as they stand, and a
   construct's history of use is a thing this repository can compute and has never kept. A
   withdrawal justified by *"nothing needed it"* and a withdrawal justified by argument are
-  different events, and from here they look the same. `[open]`
+  different events, and from here they look the same. `[open]` — *quoted; answered by [withdrawal-grounds](withdrawal-grounds.yml).*
+
+  *Since closed.* They do not look the same. `give-to` had no uses when it went, and `holds <item>`
+  had three that a measurement showed carried nothing. Each withdrawing record counted first.
