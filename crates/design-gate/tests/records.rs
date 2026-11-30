@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 32, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 31, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -344,6 +344,9 @@ fn summary(src: &str) -> String {
 ///
 /// `held-response` moved it to 994: five records, one of them the presenter's source,
 /// which no record had written before.
+///
+/// `verbatim-labels` moved it to 996: `verb-names` and the menu's source, which no record had
+/// written before.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -367,7 +370,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (994, 159, 92));
+    assert_eq!((total, mentions, tests.len()), (996, 160, 92));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -545,7 +548,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `held-response` is the 131st and adds five: it cites `presentation-outside`,
     // `refused-duration`, `held` and `dismissed-hold`, and the marker it closed cites it back.
-    assert_eq!((c.len(), edges), (131, 533));
+    //
+    // `verbatim-labels` is the 132nd and adds two: it cites `verb-names`, and the marker it closed
+    // cites it back.
+    assert_eq!((c.len(), edges), (132, 535));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -663,7 +669,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 32, "live open questions in this directory");
+    assert_eq!(total, 31, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -896,9 +902,13 @@ fn no_record_has_changed_what_it_decided() {
     // The seventy-sixth is `presentation-outside`, edited for the first time: it asked whether a
     // response may hold the game, and `held-response` closed the marker on the same line. The
     // summary did not move.
+    //
+    // The seventy-seventh is `verb-names`, edited for the first time: it asked which side bends
+    // where a template meets a label, and `verbatim-labels` closed the marker on the same line. The
+    // summary did not move.
     assert_eq!(
         edited,
-        76,
+        77,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
