@@ -128,7 +128,9 @@ rationale: |
   cite. One instance was a curiosity about a lint; two is a gap in the evidence vocabulary, and this
   corpus's own threshold for a schema change is a second instance. The question is no longer whether
   to record the reason but whether `[verified]` needs a way to say *by a committed assertion*.
-  `[open]`
+  `[open]` — *quoted; answered by [named-assertion](named-assertion.yml).*
+
+  *Since closed.* The plain tag, with the test named beside it. The lint warning stays as a report.
 
   Whether the check should also refuse a give of some *other* item on a hotspot that stands for
   one is untested. All eight `is` sites in the four specimens give exactly what they stand for and
