@@ -1,0 +1,28 @@
+id: class-questions-home
+summary: >-
+  Questions about a class boundary or the relationship vocabulary live in the ontology record.
+  It is already where both live class collapses are, and it stays uncounted.
+context: |
+  [action-pages](action-pages.yml) found questions that are really about a class, such as whether
+  an item with an icon is scenery, and noted that the [ontology](ontology.yml) record had been
+  their de facto home since genesis. What that record lacked was any way to count what was in it.
+  It left that open.
+
+  The owner chose the ontology record as the home.
+decision: |
+  **1. The decision: the ontology record is the home.** A question about a class boundary or a
+  relationship is written in [ontology](ontology.yml) or in a record that links to it. No new
+  record or directory is made for them. The marker closes.
+
+  **2. What is not added.** No count. The marker check already counts every live `[open]` in the
+  records, the ontology record's among them. [verified] —
+  `crates/design-gate/tests/markers.rs`.
+rationale: |
+  **Why there.** It holds both live collapses and is the record a reader opening a class question
+  is sent to. A second home would split the questions, and the count they lacked turned out to
+  exist one level up, as part of the marker total. [inference]
+
+  **What it costs.** The count is of markers in general. Nothing tells a class question from any
+  other. [inference]
+
+  **What this does not settle.** Nothing new.
