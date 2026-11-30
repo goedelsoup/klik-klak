@@ -24,10 +24,6 @@ does not re-emit it.
 
 - **:79** — **What stays open.** The reduction being free to the analysis is a fact about *this* checker, and this checker treats inventory as a count per item with a declared ceiling. A checker that modelled the item's identity — which of two crowbars — might not be indifferent, and nothing here has one.
 
-### [binding-axes](binding-axes.yml)
-
-- **:87** — **What this does not settle.** Whether the three remaining role-named instances declare a shape they have or a shape they had in mind. `acquisition-binding` says `unary` and the corpus's own `is` sites hand an item over from a hotspot, which is how a *binary* use-with can acquire; `default-binding` …
-
 ### [frame-width](frame-width.yml)
 
 - **:107** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
@@ -48,7 +44,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**8 open.**
+**7 open.**
 
 ## What nothing cites
 
@@ -56,7 +52,6 @@ Records no other record points at. Not a defect on its own — a record may be t
 word on something nothing else has needed — but it is the shape `orphan-in` reports for
 nodes, at four times the rate, and it had never been looked at.
 
-- [binding-axes](binding-axes.yml)
 - [domain-computer](domain-computer.yml)
 - [edge-policy](edge-policy.yml)
 - [name-scoping](name-scoping.yml)

@@ -260,6 +260,9 @@ fn class_of(root: &Path) -> BTreeMap<String, String> {
 ///
 /// `ags-pickups` added two, root-based and to its own record: the pointer `acquisition-binding`
 /// carries under its closed marker, and the one `pick-up` carries where it says the marker closed.
+///
+/// `role-shapes-any` added three: the pointer to its record from `acquisition-binding` and from
+/// `default-binding`, root-based, and `acquisition-binding`'s citation of `consuming-binding`, its own.
 #[test]
 fn every_path_written_in_corpus_prose_resolves() {
     let root = repo_root();
@@ -286,10 +289,10 @@ fn every_path_written_in_corpus_prose_resolves() {
     );
     assert_eq!(
         (own, repo, corpus),
-        (143, 178, 5),
+        (144, 180, 5),
         "the three bases, all load-bearing"
     );
-    assert_eq!((own + repo + corpus, decisions), (326, 203));
+    assert_eq!((own + repo + corpus, decisions), (329, 205));
 }
 
 /// **99 declared edges, 97 prose citations, and 18 pairs in both.**
@@ -309,12 +312,15 @@ fn every_path_written_in_corpus_prose_resolves() {
 /// The number is held here rather than fixed, for the reason `markers.rs` holds its own: nothing
 /// can tell that a sentence *should* have been an edge, short of reading. What a pinned count
 /// does is make the divergence move visibly when somebody adds to either side.
+///
+/// `role-shapes-any` added one sentence and no edge: `acquisition-binding` cites
+/// `consuming-binding` as the precedent for its shape.
 #[test]
 fn the_graph_the_tools_read_is_not_the_graph_the_corpus_wrote() {
     let root = repo_root();
     let (e, c) = (edges(&root), citations(&root));
     let both = e.intersection(&c).count();
-    assert_eq!((e.len(), c.len(), both), (97, 100, 18));
+    assert_eq!((e.len(), c.len(), both), (97, 101, 18));
 }
 
 /// **Three nodes have no incoming edge, and every one of them is cited in prose.**
@@ -417,6 +423,9 @@ fn the_nodes_nothing_points_at_are_pointed_at_in_prose() {
 /// occasion to notice that the pointer named a node that had stopped qualifying four phases
 /// earlier. `.yidam/decisions/evidence-kinds.yml` found that and retargeted it, which is why the
 /// availability count moved: two such citations left and one arrived.
+///
+/// `role-shapes-any` added a ninth pointer and no available relationship: `acquisition-binding`
+/// cites `consuming-binding` for the precedent its shape follows.
 #[test]
 fn the_vocabulary_had_a_relationship_available_and_was_right_twice() {
     let root = repo_root();
@@ -433,7 +442,7 @@ fn the_vocabulary_had_a_relationship_available_and_was_right_twice() {
             available += 1;
         }
     }
-    assert_eq!((c.difference(&e).count(), available), (82, 21));
+    assert_eq!((c.difference(&e).count(), available), (83, 21));
 }
 
 /// **A declared relationship no instance authors: the design document says two and there is one.**

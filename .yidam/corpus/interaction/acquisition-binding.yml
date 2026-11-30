@@ -79,8 +79,13 @@ description: |
 
   A hotspot that disappears for some reason other than being picked up is a `world-flag` gating
   its presence, and wants nothing new either. See `.yidam/decisions/effect-vocabulary.yml`.
+  **And the shape declared below is wider than the name.** An item is given under three binding
+  shapes: mostly `pick-up`, but also a conversation option and a `use-with` that hands over what a
+  container held. [verified] Acquisition is something any binding can do, as spending is, so the
+  shape is `any`, after [consuming-binding](consuming-binding.yml). The count is in
+  `.yidam/decisions/role-shapes-any.yml`.
 properties:
-  shape: unary
+  shape: any
   response: |
     The object's hotspot is removed from the room and the item is added to the inventory, as one
     change or as none. [inference] The atomicity is a requirement this node states and no seeded

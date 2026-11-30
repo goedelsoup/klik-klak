@@ -1,0 +1,33 @@
+id: role-shapes-any
+summary: >-
+  `acquisition-binding` and `default-binding` declare `shape: any`, not `unary`. Each was measured,
+  and each happens under more than one shape, as spending did.
+context: |
+  [binding-axes](binding-axes.yml) corrected `consuming-binding`'s shape to `any` and left open
+  whether the other role-named instances declare a shape they have. `acquisition-binding` and
+  `default-binding` both said `unary`, and neither was measured.
+
+  Both are measured here.
+decision: |
+  **1. Acquisition crosses three shapes.** The six specimens give an item at 17 sites. Fourteen sit
+  under `pick-up`, two under a conversation `option` and one under `use-with`, where a tool used on
+  a container hands over what is inside. [verified] — `design/specimen/lighthouse.game`, which
+  holds all three shapes.
+
+  **2. The default covers a two-object verb.** AGS's table gives use-inventory a row against all
+  five entity kinds, and its converter appends the default after a list of inventory checks.
+  [verified] — `../catalog/ags-manual.md`, `../catalog/ags-source.md`.
+
+  **3. The decision: both are `any`.** The two nodes are revised to `shape: any`, following
+  `consuming-binding`. The marker closes.
+rationale: |
+  **Why `any` and not a list.** Acquisition and the default are effects or fallbacks that a
+  binding of any shape can carry, which is what [binding-axes](binding-axes.yml) found of spending.
+  A list of three shapes would name the ones the specimens happen to use. [inference]
+
+  **What it costs.** `shape` now says less about these two nodes. It no longer tells a reader that
+  most acquisition is a pick-up, and the node's prose has to. [inference]
+
+  **What this does not settle.** This design has no default binding at all. The menu holds
+  authored bindings, so `default-binding` describes AGS and not this engine, and its shape is a
+  fact about that engine's table.
