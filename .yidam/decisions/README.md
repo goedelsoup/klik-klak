@@ -40,10 +40,6 @@ does not re-emit it.
 
 - **:126** — **What this leaves: a third state the catalog has no spelling for.** An unread-list item is on the list or it came off and the list says where the reading went. *Retrieved, opened, and unreadable here* is neither, and it matters because the next reader would otherwise repeat the attempt. The entry s…
 
-### [delegation](delegation.yml)
-
-- **:100** — Not decided here, because one game is one game and because the four rows want three different relations — part-of, same-as, and says-the-same — and a design that collapsed them would be choosing by convenience.
-
 ### [evidence-kinds](evidence-kinds.yml)
 
 - **:105** — **What this does not settle.** The 150 that name nothing. They are continuations — a node establishes a source once and argues from it for several paragraphs, which is how anyone writes and is the reason the census is a lower bound rather than a measurement. But it means a claim's footing is a fact …
@@ -52,10 +48,6 @@ does not re-emit it.
 
 - **:95** — **What this does not settle.** The identity half is untouched and stands where [hotspot-identity](hotspot-identity.yml) left it — evidenced and named as `parent`, and unadopted. The reason has moved since: `.game` still has no geometry and [drawn-boundary](drawn-boundary.yml) made that permanent, bu…
 - **:105** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
-
-### [hotspot-identity](hotspot-identity.yml)
-
-- **:77** — **What this does not decide.** Whether a design that did include geometry should have one relation or three. That design exists now, as a scene layer beside `.game`, and it has none of the three: every target is one rectangle and no two overlap. [verified] — `engine/play/tests/screen.rs`, where a sc…
 
 ### [resolver-kind](resolver-kind.yml)
 
@@ -73,7 +65,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**15 open.**
+**13 open.**
 
 ## What nothing cites
 
@@ -140,6 +132,7 @@ list is the one that record holds as a tripwire.
 - [named-assertion](named-assertion.yml)
 - [named-testimony](named-testimony.yml)
 - [no-comparative-edge](no-comparative-edge.yml)
+- [no-identity-relation](no-identity-relation.yml)
 - [one-gate](one-gate.yml)
 - [one-play-through](one-play-through.yml)
 - [ontology](ontology.yml)
