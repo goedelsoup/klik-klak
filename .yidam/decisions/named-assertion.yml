@@ -1,0 +1,34 @@
+id: named-assertion
+summary: >-
+  A claim verified by a committed test keeps the plain `[verified]` tag and names the test beside
+  it. No field is declared and no tag variant is proposed. The lint warning that cannot see a test
+  stays, as a report.
+context: |
+  [found-in](found-in.yml) found that a corpus node whose claims are measurements of committed
+  tests, and which links no catalog entry, is reported by `yidam lint` as `verified-unsourced`.
+  [binary-dimension](binary-dimension.yml) produced a second such node, and found-in left open
+  whether `[verified]` needs a way to say *by a committed assertion*, since a second instance is
+  this corpus's threshold for changing a class.
+
+  The owner chose to name the test in prose.
+decision: |
+  **1. The figures now.** `yidam lint` reports `verified-unsourced` for one node, at warning
+  severity, so it does not gate. That node carries five `[verified]` claims and names a committed
+  test or crate six times. [verified] — `yidam lint` on this commit.
+
+  **2. The decision: name the test.** A claim verified by a committed assertion writes the test's
+  path beside the tag, as corpus nodes already do. No `tested-by` field is added to any class, and
+  no tag variant goes upstream. The marker closes.
+rationale: |
+  **Why prose is enough.** The prelude's rule is to write the tag exactly and put anything else
+  beside it. A path beside the tag is something a reader can run, which is the standard
+  [found-in](found-in.yml) quoted from `world-flag/latched-flag`. [inference]
+
+  **Why the warning stays.** It is right about what it can see, and it does not gate. Silencing it
+  for test-backed nodes would need a rule about what counts as a test path, which is the field
+  this record declines, arriving as a lint exception instead. [inference]
+
+  **What it costs.** A node whose claims rest on tests keeps one warning in the lint report.
+  [inference]
+
+  **What this does not settle.** Nothing new.
