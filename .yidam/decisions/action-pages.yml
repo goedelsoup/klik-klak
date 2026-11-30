@@ -133,7 +133,9 @@ rationale: |
   The corpus has a de facto home for these already — [ontology](ontology.yml) holds both live class
   collapses and has since genesis — and what it does not have is any way to count what is in it.
   That is [marker-count](marker-count.yml)'s threshold again, reached from a third side: a typed
-  `claim_tag` would be the remedy and does not work in the pinned build. `[open]`
+  `claim_tag` would be the remedy and does not work in the pinned build. `[open]` — *quoted; answered by [class-questions-home](class-questions-home.yml).*
+
+  *Since closed.* The ontology record is the home, and the marker count already covers it.
 
   **One of the two is answered and the parking turned out not to have cost anything.**
   [adjacency](adjacency.yml) closed the walkbox question with a measurement, and the answer landed
