@@ -1,0 +1,39 @@
+id: withdrawal-grounds
+summary: >-
+  The two withdrawals escape-hatch counts can be told apart, and they are different events. One
+  construct was withdrawn because nothing used it. The other was used, and it was withdrawn
+  because changing what it said changed nothing.
+context: |
+  [unwritten](unwritten.yml) measured that the specimens compose predicates only once, and left
+  open whether the two withdrawals in [escape-hatch](escape-hatch.yml) were made for that reason or
+  in spite of it. Its worry was that the use a construct had when it was withdrawn could not be
+  recovered, because `coverage.rs` reads the specimens as they stand today.
+
+  This needed no choice from the owner. The two records that made the withdrawals measured use
+  before withdrawing, and git holds the specimens as they stood at each.
+decision: |
+  **1. `give-to` was withdrawn with no uses.** [verb-count](verb-count.yml) found no binding for
+  it in 662 authored lines. Folding the shipped game's own `giveto` into `use-with` left the cell
+  and collision counts the same. [verified] — that record, which measured it. This one is a
+  withdrawal justified by *"nothing needed it"*, backed by a measurement that the merge loses
+  nothing.
+
+  **2. `holds <item>` was withdrawn with three uses.** [found-in](found-in.yml) counted three
+  `holds <item>` lines across the four specimens, each sitting above a hotspot that already said
+  the same thing. It then wrote the line four other ways (removed, moved, naming nothing,
+  contradicting itself), and the states, transitions and report did not move. [verified] — that
+  record's table. This one is a withdrawal justified by a measurement. The construct was in use,
+  and the use carried no information.
+
+  **3. The marker closes.** The two events can be told apart, because each withdrawing record
+  wrote down what was used before it withdrew anything.
+rationale: |
+  **Neither withdrawal was made by argument alone.** unwritten's concern was that the method's
+  characteristic error sits in the tail, where arguments were most confident. Both withdrawals
+  rested on a count taken at the time, and one also rested on an experiment. [inference]
+
+  **Where the history of use lives.** It is in the withdrawing record, not in a calculator. That
+  is enough for two withdrawals. It would not be enough if a withdrawal were ever made without
+  counting first, and nothing here requires the count. [inference]
+
+  **What this does not settle.** Nothing new.
