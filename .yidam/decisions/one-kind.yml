@@ -1,0 +1,32 @@
+id: one-kind
+summary: >-
+  A record about the repository's own instruments is the same kind as any other record. It
+  claims what this project chose, which is what a record is. The directory and its gate stay
+  single, and what a record rests on stays visible where records are counted.
+context: |
+  [inward-turn](inward-turn.yml) counted eleven records that rested on the gate alone, claims
+  about the repository's own instruments rather than about adventure games or about the design.
+  [record-layer](record-layer.yml) had separated corpus nodes from records because they claim
+  different things, and inward-turn left open whether these eleven were a third kind that needed
+  the same separation.
+
+  The owner chose one kind.
+decision: |
+  **1. The figures now.** Twenty-one records, this one among them, rest on the gate and nothing
+  else. It was eleven when the question was asked. [verified] —
+  `crates/design-gate/tests/subject.rs`, which classifies every record by what it cites.
+
+  **2. The decision: one kind, one directory.** A record about an instrument is not moved, tagged
+  or gated differently. The marker closes.
+rationale: |
+  **Why they are not a third kind.** record-layer's line was between a claim about the subject
+  and a claim about a choice. A record that decides how a test counts is a choice this project
+  made. It concerns the instrument rather than the engine, and it is still a decision. The
+  difference is in what the record rests on, and the classifier already shows that. [inference]
+
+  **Why the classifier is enough.** inward-turn's worry was a run of phases spent on the
+  instrument without anyone noticing. `subject.rs` names the run and the gate-alone count every
+  time it moves, which is how a reader notices. A second directory would show the same fact in a
+  different place, at the cost of a second gate. [inference]
+
+  **What this does not settle.** Nothing new.
