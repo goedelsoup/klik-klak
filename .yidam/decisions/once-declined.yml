@@ -1,0 +1,28 @@
+id: once-declined
+summary: >-
+  No `once` modifier, now or later. The checker already computes which lines are never selected,
+  and a construct that declares the same fact would buy a better message and no new fact.
+context: |
+  [orphaned-lines](orphaned-lines.yml) counted authored lines that no reachable state selects and
+  traced them to a missing way to say a binding is spent. It declined a `once` modifier, the third
+  time this shape was declined, and left the question open.
+
+  The owner chose to decline it for good.
+decision: |
+  **1. The decision: no `once`.** The format gets no modifier for a binding taken at most once.
+  An author writes the predicate, as now. The marker closes.
+
+  **2. Where the fact lives.** `Report::orphaned` in `crates/reachability/src/lib.rs` lists the
+  lines no reachable state selects. [verified] — the field is declared there. A better message
+  for the author is a change to that report, not to the format.
+rationale: |
+  **Why not declare it.** A declaration the checker can compute is only worth having if it buys
+  something the computation does not. Here it would buy a clearer message, and the report can
+  give that without a construct. [latch-default](latch-default.yml) weighed the same trade and
+  declined it on the same ground. [inference]
+
+  **What it costs.** An author still writes `when x = 0` to mean *once*, and the gate and the
+  spend are the same line. The orphan count stays a measurement rather than a guarantee.
+  [inference]
+
+  **What this does not settle.** Nothing new.
