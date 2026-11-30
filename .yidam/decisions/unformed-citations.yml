@@ -1,0 +1,30 @@
+id: unformed-citations
+summary: >-
+  Citations written in prose get no declared syntax. The check that resolves every one of them is
+  the form they need, and a citation grammar would be a schema laid over prose that has none.
+context: |
+  [prose-edges](prose-edges.yml) found that the corpus writes a second graph in prose beside its
+  `links:` edges, in four spellings against three bases, and that every citation in it resolves.
+  It left open whether that graph should have a declared form. [marker-count](marker-count.yml)
+  had declined the same kind of change for back-links on open questions, and prose-edges
+  noted that this was the second instance, which is when this corpus looks again.
+
+  The owner chose no form.
+decision: |
+  **1. The decision: no citation syntax.** Prose may cite a node by any spelling that resolves.
+  The gate keeps checking that every path written in corpus prose resolves, and that is the only
+  rule. The marker closes.
+
+  **2. Where the check is.** `every_path_written_in_corpus_prose_resolves`, beside the tests that
+  compare the prose graph with the edges. [verified] — `crates/design-gate/tests/edges.rs`.
+rationale: |
+  **Why the second instance does not change the answer.** The rule says to look again at the
+  second instance, not to decide differently. Looked at again: the cost prose-edges named was the
+  tools nobody wrote, and the one tool that was written, the resolving check, works on all four
+  spellings. A declared syntax would buy tools that do not exist yet and would make every
+  existing sentence non-conforming on the day it was declared. [inference]
+
+  **What it costs.** A new tool that reads the prose graph must handle four spellings, as the
+  check does. [inference]
+
+  **What this does not settle.** Nothing new.
