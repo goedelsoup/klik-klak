@@ -1,0 +1,24 @@
+id: testimony-kind-named
+summary: >-
+  The question of telling a maker's testimony from an author's data point is answered by
+  `named-testimony`. A claim says in its own words whose testimony it is and what it can settle.
+context: |
+  [ags-testimony](ags-testimony.yml) found that one maker's post settles a claim about that
+  maker's decision and is one data point toward a base rate about authors. It left open that the
+  tag vocabulary could not tell those apart.
+
+  [named-testimony](named-testimony.yml) was decided after it and answers it. The owner agreed.
+decision: |
+  **1. The answer already in place.** Testimony and artifact carry the same tag, and a claim
+  resting on testimony says so in its own words. It states what someone wrote, not what their
+  game did. [verified] — [named-testimony](named-testimony.yml).
+
+  **2. The decision: closed by it.** The distinction is carried by the sentence and not by the
+  tag. A maker's testimony is written as settling a claim about the maker, and an author's as one
+  case. The marker closes.
+rationale: |
+  **Why it answers this one.** The question was whether the tags could tell the two kinds apart.
+  [named-testimony](named-testimony.yml) decided they need not, because the prose says which kind
+  it is. [inference]
+
+  **What this does not settle.** Nothing new.

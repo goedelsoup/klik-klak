@@ -312,11 +312,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `class-questions-home` is the 150th and rests on the gate alone: the marker count is its
 /// evidence.
+///
+/// `testimony-kind-named` is the 151st and rests on nothing the classifier counts: a record
+/// already decided answers it.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 150, "every record, in the order it was created");
+    assert_eq!(all.len(), 151, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -334,7 +337,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (24, 28),
+        (24, 29),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -636,6 +639,8 @@ fn the_evidence_each_record_rests_on() {
 /// first record in thirty-two to rest on a document.
 ///
 /// `class-questions-home` starts both again at one: it cites the marker count and no document.
+///
+/// `testimony-kind-named` makes it two and ends the gate-alone run: it cites no evidence path.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -651,7 +656,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (1, 1),
+        (2, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -832,12 +837,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// house: one re-reading, seven needing no document.
 ///
 /// `class-questions-home` pushes `table-not-grammar` out, and neither rests on a document.
+///
+/// `testimony-kind-named` pushes `second-character` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("second-character", None),
         ("kept-realizes", None),
         ("reconciler-noted", None),
         ("measured-shapes", None),
@@ -845,6 +851,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("node-footing", None),
         ("unreadable-in-prose", Some(false)),
         ("class-questions-home", None),
+        ("testimony-kind-named", None),
     ];
 
     let root = repo_root();
