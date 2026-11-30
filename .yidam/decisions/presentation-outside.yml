@@ -43,4 +43,6 @@ rationale: |
   **What this does not settle.** Whether a response may block the next binding until it finishes,
   which the response presenter's description says it does. A wait that holds the game is
   presentation timing, and [refused-duration](refused-duration.yml) only refused waits inside
-  effects. `[open]`
+  effects. `[open]` — *quoted; answered by [held-response](held-response.yml).*
+
+  *Since closed.* It may. The hold is presentation timing, and the presenter already holds.
