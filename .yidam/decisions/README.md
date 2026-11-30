@@ -90,10 +90,6 @@ does not re-emit it.
 
 - **:85** — **What this does not settle.** Whether `presentation-layer`'s three-verb width holds against this table. It cannot be read off directly: that record measured what a *binding* writes and found camera and walkbox appear in bindings zero times, belonging to room entry instead — and SCUMM's opcode list …
 
-### [threshold-trigger](threshold-trigger.yml)
-
-- **:113** — The question itself stays open and is narrower than it was. It is answerable only by a design that admitted duration, which is not this one; what has changed is that the trade can now be examined rather than only asserted, and fifteen is the number of arguments that would have to be re-read.
-
 ### [two-bars](two-bars.yml)
 
 - **:95** — **What the record leaves open is a different thing: what a declaration buys, measured.** Sierra's menu is declared and its icon bar is not, in one engine, by one set of people, at the same time. That is a natural experiment nothing here has run — the obvious candidate is *enumerability*, and whether…
@@ -106,7 +102,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**24 open.**
+**23 open.**
 
 ## What nothing cites
 
@@ -182,5 +178,6 @@ list is the one that record holds as a tripwire.
 - [specimen-placement](specimen-placement.yml)
 - [stale-markers](stale-markers.yml)
 - [struck-items](struck-items.yml)
+- [threshold-outside](threshold-outside.yml)
 - [verbatim-labels](verbatim-labels.yml)
 - [withdrawal-grounds](withdrawal-grounds.yml)
