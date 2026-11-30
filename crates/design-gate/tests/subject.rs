@@ -296,11 +296,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 /// the vocabulary's own grounds.
 ///
 /// `kept-realizes` is the 144th and rests on the engine: it counts the component crates' files.
+///
+/// `reconciler-noted` is the 145th and rests on nothing the classifier counts: it declines to add
+/// a node no engine here realizes.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 144, "every record, in the order it was created");
+    assert_eq!(all.len(), 145, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -318,7 +321,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (22, 27),
+        (22, 28),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -606,6 +609,8 @@ fn the_evidence_each_record_rests_on() {
 /// `second-character` makes it twenty-six: it cites no evidence path.
 ///
 /// `kept-realizes` makes it twenty-seven: it cites the engine and no document.
+///
+/// `reconciler-noted` makes it twenty-eight: it cites no evidence path.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -621,7 +626,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (27, 0),
+        (28, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -789,12 +794,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `second-character` pushes `unformed-citations` out, and neither rests on a document.
 ///
 /// `kept-realizes` pushes `no-comparative-edge` out, and neither rests on a document.
+///
+/// `reconciler-noted` pushes `named-assertion` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("named-assertion", None),
         ("class-reason", None),
         ("once-declined", None),
         ("threshold-outside", None),
@@ -802,6 +808,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("table-not-grammar", None),
         ("second-character", None),
         ("kept-realizes", None),
+        ("reconciler-noted", None),
     ];
 
     let root = repo_root();
