@@ -1,7 +1,7 @@
 ---
 title: A bounded expression language for authored interaction
 status: proposal
-reconciled: 5be6a9e4f4481209cf2cfefc11e0bcc361de0c64
+reconciled: f4f07a39315ab17eba7317272da77d9bda96d954
 rests_on:
   - .yidam/corpus/actor/player-character.yml
   - .yidam/corpus/data-format/interaction-table.yml
