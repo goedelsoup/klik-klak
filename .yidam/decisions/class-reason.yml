@@ -1,0 +1,33 @@
+id: class-reason
+summary: >-
+  A class page may state the reason for its own shape. Claims about evidence still go in nodes,
+  where a claim tag can carry them.
+context: |
+  [class-evidence](class-evidence.yml) found that a class cannot carry a claim tag, so this corpus
+  sends every class-level argument to a node. It left open whether class prose should state
+  propositions at all. Its example was `.yidam/corpus/interaction.ont.yml`, whose
+  one-property-not-two choice cannot be understood without the sentence that justifies it.
+
+  The owner chose to let class prose state a reason.
+decision: |
+  **1. The decision: a class may say why it has its shape.** A sentence that justifies a class's
+  own shape stays on the class page. A claim about what an engine did, or what a source says,
+  goes in a node and carries its tag there. The marker closes.
+
+  **2. What it changes.** Nothing is moved. The class pages that already state their reasons are
+  now within the rule rather than ahead of it.
+rationale: |
+  **Why the reason stays with the class.** Moving it out leaves the class asserting a shape with
+  no visible reason, and the reader has to follow a link to learn why a property exists. A
+  reason for a shape is a design choice about the vocabulary, not a claim about prior art, so a
+  tag would have nothing to certify. [inference]
+
+  **Why evidence still goes to nodes.** A claim about another engine needs a tag and a source.
+  A class page can hold neither, which is the finding [class-evidence](class-evidence.yml)
+  recorded, and it is unchanged. [inference]
+
+  **What it costs.** A reason on a class page has no tag, so nothing marks it as inference. The
+  rule depends on the line between a reason for a shape and a claim about the world, and only a
+  reader can apply it. [inference]
+
+  **What this does not settle.** Nothing new.
