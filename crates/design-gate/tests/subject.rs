@@ -262,11 +262,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `verbatim-labels` is the 132nd and rests on the engine: its evidence is the menu's `phrase`,
 /// which inserts a label as written.
+///
+/// `named-testimony` is the 133rd and rests on no evidence path: its one source is the
+/// prelude's definition of the tag.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 132, "every record, in the order it was created");
+    assert_eq!(all.len(), 133, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -284,7 +287,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (20, 21),
+        (20, 22),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -546,6 +549,8 @@ fn the_evidence_each_record_rests_on() {
 /// `held-response` makes it fourteen: its evidence is the engine, not a document.
 ///
 /// `verbatim-labels` makes it fifteen: its evidence is the engine, not a document.
+///
+/// `named-testimony` makes it sixteen: it cites no test either.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -561,7 +566,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (15, 0),
+        (16, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -705,12 +710,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `held-response` pushes `dated-figures` out, and neither rests on a document.
 ///
 /// `verbatim-labels` pushes `one-play-through` out, and neither rests on a document.
+///
+/// `named-testimony` pushes `presentation-outside` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("presentation-outside", None),
         ("new-record-rule", None),
         ("fold-by-claim", None),
         ("one-proposal", None),
@@ -718,6 +724,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("index-unread", None),
         ("held-response", None),
         ("verbatim-labels", None),
+        ("named-testimony", None),
     ];
 
     let root = repo_root();
