@@ -279,11 +279,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `class-reason` is the 138th and rests on nothing the classifier counts: the class page it
 /// cites is corpus, not evidence.
+///
+/// `once-declined` is the 139th and rests on the engine: the checker's report is its
+/// evidence.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 138, "every record, in the order it was created");
+    assert_eq!(all.len(), 139, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -296,7 +299,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 66, 51),
+        (67, 67, 51),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -577,6 +580,8 @@ fn the_evidence_each_record_rests_on() {
 /// `named-assertion` makes it twenty: it cites no evidence path.
 ///
 /// `class-reason` makes it twenty-one: it cites no evidence path.
+///
+/// `once-declined` makes it twenty-two: its evidence is the checker, not a document.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -592,7 +597,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (21, 0),
+        (22, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -748,12 +753,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `named-assertion` pushes `withdrawal-grounds` out, and neither rests on a document.
 ///
 /// `class-reason` pushes `index-unread` out, and neither rests on a document.
+///
+/// `once-declined` pushes `held-response` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("held-response", None),
         ("verbatim-labels", None),
         ("named-testimony", None),
         ("one-kind", None),
@@ -761,6 +767,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("no-comparative-edge", None),
         ("named-assertion", None),
         ("class-reason", None),
+        ("once-declined", None),
     ];
 
     let root = repo_root();
