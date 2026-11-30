@@ -1,0 +1,33 @@
+id: no-identity-relation
+summary: >-
+  No hotspot identity relation is adopted, neither one nor three. The question waits for a scene
+  that wants one, and none does.
+context: |
+  Three records left one question open. [delegation](delegation.yml) found eleven delegating rows
+  in one game wanting three relations: part-of, same-as and says-the-same.
+  [hotspot-identity](hotspot-identity.yml) asked whether a design that draws regions should have one
+  relation or three. [frame-width](frame-width.yml) carried the identity half forward, named as
+  `parent` and unadopted, along with the tractability reservation.
+
+  The owner chose none until a scene wants one.
+decision: |
+  **1. The figures now.** The scene layer draws regions. Every target is one rectangle and no two
+  overlap, so no region wants any of the three. [verified] — `engine/play/tests/screen.rs`.
+
+  **2. The decision: none adopted.** `.game` gains no identity relation and the scene layer gains
+  none. `parent` stays evidenced and unadopted. The tractability half of
+  [frame-width](frame-width.yml) is answered by [measured-shapes](measured-shapes.yml). All three
+  markers close.
+
+  **3. What would reopen it.** A scene whose targets overlap or nest, so that the test in
+  `screen.rs` fails on it.
+rationale: |
+  **Why none rather than one.** The three relations are different. A part is inside its whole,
+  two regions of one thing are interchangeable, and two things that read alike are not. Picking
+  one without a scene to test it against would be choosing by convenience, which is what
+  [delegation](delegation.yml) declined to do. [inference]
+
+  **What it costs.** A game like the one [delegation](delegation.yml) measured writes its eleven
+  rows by hand. [inference]
+
+  **What this does not settle.** Nothing new.
