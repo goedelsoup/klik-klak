@@ -106,12 +106,16 @@ fn talking(root: &Path) -> Vec<String> {
 /// **The twenty-fifth is `presentation-outside`, and it leaves the word where this test says it
 /// belongs.** It put presentation outside the vocabulary and left open whether a response may hold
 /// the game until it finishes, which is the presenter's timing and not the state model's.
+///
+/// **The twenty-sixth is `held-response`, and it answers that question on this test's side.** A
+/// response may hold the game. The hold is the presenter's, and the binding's effects are still
+/// one edge.
 #[test]
 fn duration_is_the_presenters_and_the_state_model_is_free_of_it() {
     let root = repo_root();
     assert_eq!(
         talking(&root).len(),
-        25,
+        26,
         "files that say the word — this record is one"
     );
 
