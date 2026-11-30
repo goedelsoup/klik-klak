@@ -315,11 +315,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `testimony-kind-named` is the 151st and rests on nothing the classifier counts: a record
 /// already decided answers it.
+///
+/// `role-shapes-any` is the 152nd and rests on a document: it cites the AGS manual and
+/// source catalog entries.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 151, "every record, in the order it was created");
+    assert_eq!(all.len(), 152, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -332,7 +335,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (68, 72, 53),
+        (69, 72, 53),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -641,6 +644,8 @@ fn the_evidence_each_record_rests_on() {
 /// `class-questions-home` starts both again at one: it cites the marker count and no document.
 ///
 /// `testimony-kind-named` makes it two and ends the gate-alone run: it cites no evidence path.
+///
+/// `role-shapes-any` ends the no-document run: it cites `catalog/`.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -656,7 +661,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (2, 0),
+        (0, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -839,12 +844,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `class-questions-home` pushes `table-not-grammar` out, and neither rests on a document.
 ///
 /// `testimony-kind-named` pushes `second-character` out, and neither rests on a document.
+///
+/// `role-shapes-any` pushes `kept-realizes` out and rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("kept-realizes", None),
         ("reconciler-noted", None),
         ("measured-shapes", None),
         ("no-identity-relation", None),
@@ -852,6 +858,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("unreadable-in-prose", Some(false)),
         ("class-questions-home", None),
         ("testimony-kind-named", None),
+        ("role-shapes-any", Some(false)),
     ];
 
     let root = repo_root();
@@ -892,7 +899,7 @@ fn the_last_eight_phases_mostly_re_read() {
     let fresh = RECENT.iter().filter(|(_, r)| *r == Some(true)).count();
     assert_eq!(
         (doc, fresh, doc - fresh),
-        (1, 0, 1),
+        (2, 0, 2),
         "phases resting on a document, on one newly retrieved, and on one already in the house"
     );
 }

@@ -136,6 +136,10 @@ fn rests(src: &str) -> Rests {
 /// three catalog-sourced claims, the orphans that shipped, the histories, and the cut that looks
 /// like one.
 ///
+/// And from 162 to 164 when `role-shapes-any` revised the shape of `acquisition-binding` and
+/// `default-binding`: two catalog-sourced claims by their nodes' footing, one on AGS's table and one
+/// on where the specimens give an item, whose count is in the record.
+///
 /// The catalog is not the remedy. An entry for `crates/` would silence `verified-unsourced` on
 /// every node at once, which is the unearned silencing the four nodes below documented, applied
 /// globally and on purpose. `.yidam/decisions/evidence-kinds.yml`.
@@ -161,7 +165,7 @@ fn the_instrument_is_a_kind_of_evidence_the_register_has_no_slot_for() {
     assert_eq!(
         total,
         Rests {
-            catalog: 162,
+            catalog: 164,
             instrument: 66,
             both: 6,
             carried: 182,

@@ -320,6 +320,9 @@ const STALE: &[(Behind, &str, &str, &str)] = &[
 /// `story-logic`, the 93rd, adds one, to `prior-art/thimbleweed-park`, whose table already says a
 /// randomised initial state cannot be written here. It left the node as it was.
 ///
+/// `role-shapes-any`, the 96th, adds two, to `acquisition-binding` and `default-binding`, whose
+/// `shape` it revised to `any` in the same phase.
+///
 /// `presentation-outside`, the 94th, adds one, to `subsystem/response-presenter`, the component it
 /// names as where an author's presentation is played. It left the node as it was.
 ///
@@ -331,7 +334,7 @@ fn the_reading_covered_every_linked_pair() {
     let p = pairs(&repo_root());
     let records: BTreeSet<_> = p.iter().map(|(r, _)| r).collect();
     let nodes: BTreeSet<_> = p.iter().map(|(_, n)| n).collect();
-    assert_eq!((p.len(), records.len(), nodes.len()), (269, 95, 47));
+    assert_eq!((p.len(), records.len(), nodes.len()), (271, 96, 47));
 }
 
 /// **The pairs were not the whole of it.** The same stale fact written a second time, in a node no
