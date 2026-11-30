@@ -1,0 +1,26 @@
+id: threshold-outside
+summary: >-
+  The trade between a timer and a state threshold is out of scope for this design. Only a design
+  whose effects can wait could answer it, and this one refused that.
+context: |
+  [threshold-trigger](threshold-trigger.yml) declined a threshold primitive because effects here
+  take no time, a choice [effect-list-semantics](effect-list-semantics.yml) made earlier. It
+  settled each of the three costs on its own and left the trade itself open, answerable only by a
+  design that let effects wait.
+
+  The owner chose to close it as out of scope.
+decision: |
+  **1. The decision: out of scope.** The question is not answered here and is no longer carried
+  as open. The marker closes.
+
+  **2. What stays.** The arguments [threshold-trigger](threshold-trigger.yml) listed stay in that
+  record. A later design that lets effects wait can start from them.
+rationale: |
+  **Why close rather than keep it open.** An open marker says that work in this repository could
+  answer it. None can, because the premise it needs is one this design refused, and reopening
+  that refusal is a different and larger question. [inference]
+
+  **What it costs.** A reader looking for open questions no longer sees this one. They find it in
+  the record that asked it, with its arguments. [inference]
+
+  **What this does not settle.** Nothing new.
