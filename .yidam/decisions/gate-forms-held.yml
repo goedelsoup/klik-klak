@@ -1,0 +1,25 @@
+id: gate-forms-held
+summary: >-
+  The question of availability against refusal is answered by `availability`. A binding's author
+  picks per binding: a `when` with nothing under it withholds the verb, and a `when` with an
+  `else` offers it and refuses out loud.
+context: |
+  [frame-width](frame-width.yml) found that a shipped game's `VERB_OK` is availability and carries
+  no prose, while this design's `when` is refusal and its failure is a line. It asked which is
+  right and sent the question to the verb menu.
+
+  [availability](availability.yml) was decided after it and answers it. The owner agreed.
+decision: |
+  **1. The answer already in place.** Both are kept, and neither needs a primitive. A bare `when`
+  means the binding is not offered, and a `when` with an `else` means it is offered and declines
+  with a line. [verified] — [availability](availability.yml). A binding carries one gate, until a
+  specimen wants two. [verified] — [one-gate](one-gate.yml). The menu that makes withholding
+  visible is derived from the bindings. [verified] — [verb-menu](verb-menu.yml).
+
+  **2. The decision: closed by them.** The question asked which of the two is right, and the answer
+  is that the author chooses for each binding. The marker closes.
+rationale: |
+  **Why it answers this one.** The question assumed one treatment had to win. `availability` found
+  the shipped game making both choices on a single verb slot, and kept both forms. [inference]
+
+  **What this does not settle.** Nothing new.
