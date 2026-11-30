@@ -72,6 +72,7 @@ const CITING: &[(&str, Line)] = &[
     ("scrolling", Line::Presentation),
     ("sums", Line::Duration),
     ("thimbleweed-park", Line::Duration),
+    ("threshold-outside", Line::Duration),
     ("threshold-trigger", Line::Duration),
     ("two-components", Line::AboutTheRecord),
     ("walked-in", Line::Duration),
@@ -120,6 +121,9 @@ fn citing(root: &Path) -> Vec<String> {
 /// time: twelve resting on the duration line alone and three more on both lines of the same
 /// record. `threshold-trigger` said *four places* and named none of them; it carries the count and
 /// points at this table now.
+///
+/// `threshold-outside` is the sixteenth on the duration line: it closed the trigger's question as
+/// out of scope because nothing here can wait, which is that line and nothing else.
 #[test]
 fn the_refusal_of_duration_is_load_bearing_in_fifteen_places() {
     let root = repo_root();
@@ -149,12 +153,12 @@ fn the_refusal_of_duration_is_load_bearing_in_fifteen_places() {
             of(Line::Both),
             of(Line::AboutTheRecord)
         ),
-        (15, 5, 3, 3),
+        (16, 5, 3, 3),
         "the duration line, the presentation line, both, and neither"
     );
     assert_eq!(
         of(Line::Duration) + of(Line::Both),
-        18,
+        19,
         "places the refusal of duration is load-bearing"
     );
 }
