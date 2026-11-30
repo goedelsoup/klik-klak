@@ -43,4 +43,6 @@ rationale: |
 
   **What this does not settle.** Whether any phase reads the index differently from how it reads
   the graph. If after the next several phases no record cites a `retrieve` result, the
-  [inert-reports](inert-reports.yml) ratio has its answer from the other side. `[open]`
+  [inert-reports](inert-reports.yml) ratio has its answer from the other side. `[open]` — *quoted; answered by [index-unread](index-unread.yml).*
+
+  *Since closed.* Ten records later none had cited one. The feature stays, recorded as unused.
