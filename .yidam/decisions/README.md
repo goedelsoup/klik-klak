@@ -82,10 +82,6 @@ does not re-emit it.
 
 - **:77** — **What this does not decide.** Whether a design that did include geometry should have one relation or three. That design exists now, as a scene layer beside `.game`, and it has none of the three: every target is one rectangle and no two overlap. [verified] — `engine/play/tests/screen.rs`, where a sc…
 
-### [index-install](index-install.yml)
-
-- **:46** — **What this does not settle.** Whether any phase reads the index differently from how it reads the graph. If after the next several phases no record cites a `retrieve` result, the [inert-reports](inert-reports.yml) ratio has its answer from the other side.
-
 ### [inward-turn](inward-turn.yml)
 
 - **:107** — **What this does not settle.** Whether a record resting on the gate alone is the same *kind* as one resting on a document. The directory holds one kind and `records.rs` gates them identically, but `record-layer` drew a line between a claim about adventure games and a claim about this project on exac…
@@ -146,7 +142,7 @@ does not re-emit it.
 
 - **:77** — **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and a template that assumed otherwise would be telling authors how to write. Delores's authors face the same seam an…
 
-**34 open.**
+**33 open.**
 
 ## What nothing cites
 
@@ -202,6 +198,7 @@ list is the one that record holds as a tripwire.
 - [edge-policy](edge-policy.yml)
 - [effect-vocabulary](effect-vocabulary.yml)
 - [fold-by-claim](fold-by-claim.yml)
+- [index-unread](index-unread.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
 - [one-gate](one-gate.yml)
