@@ -69,10 +69,6 @@ does not re-emit it.
 
 - **:79** — **What this does not settle.** It is one archetype, for one shape, chosen because two bodies of work exhibit it. `definePseudoRoom` built 110 hotel rooms and that is a **room** template; nothing here generalises to it, and an archetype per shape does not scale to shapes nobody anticipated — which wa…
 
-### [found-in](found-in.yml)
-
-- **:131** — **There are two of them now.** `interaction/binary-binding` arrived in the same position from [binary-dimension](binary-dimension.yml) — claims measured on committed tests, no catalog entry to cite. One instance was a curiosity about a lint; two is a gap in the evidence vocabulary, and this corpus's…
-
 ### [frame-width](frame-width.yml)
 
 - **:95** — **What this does not settle.** The identity half is untouched and stands where [hotspot-identity](hotspot-identity.yml) left it — evidenced and named as `parent`, and unadopted. The reason has moved since: `.game` still has no geometry and [drawn-boundary](drawn-boundary.yml) made that permanent, bu…
@@ -118,7 +114,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**27 open.**
+**26 open.**
 
 ## What nothing cites
 
@@ -180,6 +176,7 @@ list is the one that record holds as a tripwire.
 - [index-unread](index-unread.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
+- [named-assertion](named-assertion.yml)
 - [named-testimony](named-testimony.yml)
 - [no-comparative-edge](no-comparative-edge.yml)
 - [one-gate](one-gate.yml)
