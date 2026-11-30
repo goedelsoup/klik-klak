@@ -102,4 +102,6 @@ rationale: |
   and if an early citation were removed, 150 claims would silently lose the thing supporting them
   and nothing would report it. Whether a claim inherits its source from the node or carries its own
   is the same scope confusion this record just found in the lint, one level up and pointing the
-  other way. `[open]`
+  other way. `[open]` — *quoted; answered by [node-footing](node-footing.yml).*
+
+  *Since closed.* A claim inherits its source from its node.
