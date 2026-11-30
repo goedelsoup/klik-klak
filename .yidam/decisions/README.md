@@ -110,10 +110,6 @@ does not re-emit it.
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
 
-### [testimony](testimony.yml)
-
-- **:79** — **What this does not settle.** Whether testimony and artifact should carry different evidence standing. The prelude is explicit that `[verified]` is about provenance rather than confidence, and a diary entry is a committed source in exactly the way a header file is; `measured-width` quotes Gilbert's…
-
 ### [third-population](third-population.yml)
 
 - **:85** — **What this does not settle.** Whether `presentation-layer`'s three-verb width holds against this table. It cannot be read off directly: that record measured what a *binding* writes and found camera and walkbox appear in bindings zero times, belonging to room entry instead — and SCUMM's opcode list …
@@ -134,7 +130,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**31 open.**
+**30 open.**
 
 ## What nothing cites
 
@@ -194,6 +190,7 @@ list is the one that record holds as a tripwire.
 - [index-unread](index-unread.yml)
 - [marker-origin](marker-origin.yml)
 - [name-scoping](name-scoping.yml)
+- [named-testimony](named-testimony.yml)
 - [one-gate](one-gate.yml)
 - [one-play-through](one-play-through.yml)
 - [ontology](ontology.yml)
