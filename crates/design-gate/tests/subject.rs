@@ -291,11 +291,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `table-not-grammar` is the 142nd and rests on the engine: the forms table is its
 /// evidence.
+///
+/// `second-character` is the 143rd and rests on nothing the classifier counts: it declines on
+/// the vocabulary's own grounds.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 142, "every record, in the order it was created");
+    assert_eq!(all.len(), 143, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -313,7 +316,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (22, 26),
+        (22, 27),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -597,6 +600,8 @@ fn the_evidence_each_record_rests_on() {
 /// `archetype-on-evidence` makes it twenty-four: its evidence is the reader, not a document.
 ///
 /// `table-not-grammar` makes it twenty-five: its evidence is the format crate, not a document.
+///
+/// `second-character` makes it twenty-six: it cites no evidence path.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -612,7 +617,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (25, 0),
+        (26, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -776,12 +781,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `archetype-on-evidence` pushes `named-testimony` out, and neither rests on a document.
 ///
 /// `table-not-grammar` pushes `one-kind` out, and neither rests on a document.
+///
+/// `second-character` pushes `unformed-citations` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("unformed-citations", None),
         ("no-comparative-edge", None),
         ("named-assertion", None),
         ("class-reason", None),
@@ -789,6 +795,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("threshold-outside", None),
         ("archetype-on-evidence", None),
         ("table-not-grammar", None),
+        ("second-character", None),
     ];
 
     let root = repo_root();
