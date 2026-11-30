@@ -82,10 +82,6 @@ does not re-emit it.
 
 - **:77** — **What this does not decide.** Whether a design that did include geometry should have one relation or three. That design exists now, as a scene layer beside `.game`, and it has none of the three: every target is one rectangle and no two overlap. [verified] — `engine/play/tests/screen.rs`, where a sc…
 
-### [inward-turn](inward-turn.yml)
-
-- **:107** — **What this does not settle.** Whether a record resting on the gate alone is the same *kind* as one resting on a document. The directory holds one kind and `records.rs` gates them identically, but `record-layer` drew a line between a claim about adventure games and a claim about this project on exac…
-
 ### [line-format](line-format.yml)
 
 - **:101** — **What this does not do: derive the reader from the table.** The forms are *held against* the match arms, not generating them — a construct's arity is checked by a row and its meaning is still an arm, which is the same boundary `parser-silence` drew one level in. Deriving a reader from a table means…
@@ -130,7 +126,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**30 open.**
+**29 open.**
 
 ## What nothing cites
 
@@ -164,6 +160,7 @@ list is the one that record holds as a tripwire.
 - [inward-turn](inward-turn.yml)
 - [marker-count](marker-count.yml)
 - [new-record-rule](new-record-rule.yml)
+- [one-kind](one-kind.yml)
 - [one-line-footing](one-line-footing.yml)
 - [one-proposal](one-proposal.yml)
 - [priority-edge](priority-edge.yml)
