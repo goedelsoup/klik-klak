@@ -36,10 +36,6 @@ does not re-emit it.
 
 - **:87** — **What this does not settle.** Whether the three remaining role-named instances declare a shape they have or a shape they had in mind. `acquisition-binding` says `unary` and the corpus's own `is` sites hand an item over from a hotspot, which is how a *binary* use-with can acquire; `default-binding` …
 
-### [class-library](class-library.yml)
-
-- **:126** — **What this leaves: a third state the catalog has no spelling for.** An unread-list item is on the list or it came off and the list says where the reading went. *Retrieved, opened, and unreadable here* is neither, and it matters because the next reader would otherwise repeat the attempt. The entry s…
-
 ### [frame-width](frame-width.yml)
 
 - **:107** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
@@ -60,7 +56,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**11 open.**
+**10 open.**
 
 ## What nothing cites
 
