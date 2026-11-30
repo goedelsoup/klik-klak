@@ -96,7 +96,9 @@ decision: |
   truth the checker can compute — *"a declaration that is true and absent costs nothing to make and
   buys the guarantee"* — and declined to invert a schema on eight names from a blog post. The same
   objection applies with the same force: `Report::orphaned` computes the fact, so the declaration
-  would buy a better *message* rather than a fact nothing else has. `[open]`
+  would buy a better *message* rather than a fact nothing else has. `[open]` — *quoted; answered by [once-declined](once-declined.yml).*
+
+  *Since closed.* Declined for good: no `once` construct. The checker's report is the answer.
 
   **Whether (2) should be prevented: it should not, and the author is told instead.** This was left
   undecided, and the paragraph that left it argued the answer. Every repair is worse than the hole.
