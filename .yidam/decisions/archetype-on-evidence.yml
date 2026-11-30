@@ -1,0 +1,32 @@
+id: archetype-on-evidence
+summary: >-
+  One archetype, `exit`. Another is added only when two bodies of work exhibit its shape, as the
+  exit one did. There is no general template mechanism.
+context: |
+  [exit-archetype](exit-archetype.yml) built `exit <name> to <room>` because two bodies of work
+  exhibited the shape. It and [duplication](duplication.yml) both left one question open: an
+  archetype per shape cannot reach shapes nobody anticipated, such as a room template.
+
+  The owner chose to keep the one archetype and add others only on evidence.
+decision: |
+  **1. The decision: archetypes are added on evidence.** A new archetype needs two bodies of work
+  that write its shape, the bar `exit` met. No macro or template mechanism is proposed. Both
+  markers close.
+
+  **2. Where the one archetype is.** `exit` is expanded by the reader in
+  `crates/game-format/src/parse.rs`, so the checker sees ordinary bindings. [verified] — the
+  `"exit"` arm there.
+rationale: |
+  **Why not templates.** A general template is an author-defined construct, which is the escape
+  hatch this vocabulary exists to avoid. An archetype stays safe because it expands before the
+  checker reads anything, and a template written by an author could not promise that. [inference]
+
+  **Why the bar is two.** One body of work shows a shape a game used. Two show a shape authors
+  reach for. That is the bar `exit` met, and it keeps the set from growing on anticipation.
+  [inference]
+
+  **What it costs.** A shape nobody anticipated is written out once per use until a second body
+  of work shows it. That is the copy [duplication](duplication.yml) treats as a finding, and it
+  stays one. [inference]
+
+  **What this does not settle.** Nothing new.
