@@ -318,11 +318,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `role-shapes-any` is the 152nd and rests on a document: it cites the AGS manual and
 /// source catalog entries.
+///
+/// `gate-forms-held` is the 153rd and rests on nothing the classifier counts: three records
+/// already decided answer it.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 152, "every record, in the order it was created");
+    assert_eq!(all.len(), 153, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -340,7 +343,7 @@ fn the_evidence_each_record_rests_on() {
     );
     assert_eq!(
         (alone, neither),
-        (24, 29),
+        (24, 30),
         "resting on the gate and nothing else, and resting on no evidence path at all"
     );
 }
@@ -646,6 +649,8 @@ fn the_evidence_each_record_rests_on() {
 /// `testimony-kind-named` makes it two and ends the gate-alone run: it cites no evidence path.
 ///
 /// `role-shapes-any` ends the no-document run: it cites `catalog/`.
+///
+/// `gate-forms-held` starts a new one: it cites no evidence path.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -661,7 +666,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (0, 0),
+        (1, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -846,12 +851,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `testimony-kind-named` pushes `second-character` out, and neither rests on a document.
 ///
 /// `role-shapes-any` pushes `kept-realizes` out and rests on a document.
+///
+/// `gate-forms-held` pushes `reconciler-noted` out, and rests on no document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("reconciler-noted", None),
         ("measured-shapes", None),
         ("no-identity-relation", None),
         ("node-footing", None),
@@ -859,6 +865,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("class-questions-home", None),
         ("testimony-kind-named", None),
         ("role-shapes-any", Some(false)),
+        ("gate-forms-held", None),
     ];
 
     let root = repo_root();
