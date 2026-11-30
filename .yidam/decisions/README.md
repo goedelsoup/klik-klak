@@ -24,10 +24,6 @@ does not re-emit it.
 
 - **:79** — **What stays open.** The reduction being free to the analysis is a fact about *this* checker, and this checker treats inventory as a count per item with a declared ceiling. A checker that modelled the item's identity — which of two crowbars — might not be indifferent, and nothing here has one.
 
-### [frame-width](frame-width.yml)
-
-- **:107** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
-
 ### [resolver-kind](resolver-kind.yml)
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
@@ -44,7 +40,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**7 open.**
+**6 open.**
 
 ## What nothing cites
 
@@ -104,6 +100,7 @@ list is the one that record holds as a tripwire.
 - [edge-policy](edge-policy.yml)
 - [effect-vocabulary](effect-vocabulary.yml)
 - [fold-by-claim](fold-by-claim.yml)
+- [gate-forms-held](gate-forms-held.yml)
 - [held-response](held-response.yml)
 - [index-unread](index-unread.yml)
 - [kept-realizes](kept-realizes.yml)
