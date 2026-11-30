@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 10, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 9, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -397,6 +397,9 @@ fn summary(src: &str) -> String {
 ///
 /// `unreadable-in-prose` moved it to 1058: two, and one mention, none of them a path no record had
 /// written before.
+///
+/// `class-questions-home` moved it to 1062: four, none of them a path no record had written
+/// before.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -420,7 +423,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (1058, 168, 94));
+    assert_eq!((total, mentions, tests.len()), (1062, 168, 94));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -653,7 +656,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `unreadable-in-prose` is the 149th and adds two: it cites `class-library`, and the marker it
     // closed cites it back.
-    assert_eq!((c.len(), edges), (149, 587));
+    //
+    // `class-questions-home` is the 150th and adds three: it cites `action-pages` and `ontology`, and
+    // the marker it closed cites it back.
+    assert_eq!((c.len(), edges), (150, 590));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -771,7 +777,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 10, "live open questions in this directory");
+    assert_eq!(total, 9, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
