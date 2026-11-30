@@ -46,8 +46,7 @@ does not re-emit it.
 
 ### [frame-width](frame-width.yml)
 
-- **:95** — **What this does not settle.** The identity half is untouched and stands where [hotspot-identity](hotspot-identity.yml) left it — evidenced and named as `parent`, and unadopted. The reason has moved since: `.game` still has no geometry and [drawn-boundary](drawn-boundary.yml) made that permanent, bu…
-- **:105** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
+- **:107** — **One correction fell out of the measurement and is larger than the finding.** Counting frame against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had it at zero authored sites in three places. There are 62. The search was for `okverb_`, the name the macro exp…
 
 ### [resolver-kind](resolver-kind.yml)
 
@@ -65,7 +64,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**13 open.**
+**12 open.**
 
 ## What nothing cites
 
