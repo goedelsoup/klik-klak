@@ -1,0 +1,33 @@
+id: verbatim-labels
+summary: >-
+  When a menu template meets an author's label, the label wins. The template inserts the label
+  exactly as written, and the menu's slightly odd phrasing is accepted as the cost of not telling
+  authors how to write.
+context: |
+  [verb-names](verb-names.yml) gave each of the five verbs a display template with noun slots, and
+  noticed that the result reads slightly oddly, because authors write hotspot labels as noun
+  phrases with articles. It left open which side should bend, the template or the label, and found
+  no evidence either way in the corpus.
+
+  The owner chose the author's label.
+decision: |
+  **1. The decision: labels are inserted exactly as written.** The engine does not strip
+  articles, change case or otherwise edit a label to fit a template. No second, menu-only label is
+  added. The marker closes.
+
+  **2. It is what the menu already does.** `phrase` replaces each slot with the target's label,
+  or with its name when the author wrote no label, and changes nothing else. [verified] —
+  `engine/verb-menu/src/lib.rs`.
+rationale: |
+  **Why the label wins.** The label is the author's and the template is the language's. A
+  template that edited labels would be a rule about English that every author would have to learn
+  in order to predict their own menu, and it would fail on the first label it did not anticipate.
+  An author who dislikes the result can write a different label and see exactly that label.
+  [inference]
+
+  **Why not a second label.** It would be a construct whose only job is to fix how one string
+  reads, and a game would then carry two names for most hotspots with nothing keeping them in
+  step. That is the defect [verb-names](verb-names.yml) found when one string was doing two jobs,
+  arriving from the other direction. [inference]
+
+  **What this does not settle.** Nothing new.
