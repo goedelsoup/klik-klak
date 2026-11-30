@@ -285,11 +285,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 ///
 /// `threshold-outside` is the 140th and rests on nothing the classifier counts: it closes a
 /// question by the scope of the design.
+///
+/// `archetype-on-evidence` is the 141st and rests on the engine: the reader that expands the one
+/// archetype is its evidence.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 140, "every record, in the order it was created");
+    assert_eq!(all.len(), 141, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -302,7 +305,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 67, 51),
+        (67, 68, 51),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -587,6 +590,8 @@ fn the_evidence_each_record_rests_on() {
 /// `once-declined` makes it twenty-two: its evidence is the checker, not a document.
 ///
 /// `threshold-outside` makes it twenty-three: it cites no evidence path.
+///
+/// `archetype-on-evidence` makes it twenty-four: its evidence is the reader, not a document.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -602,7 +607,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (23, 0),
+        (24, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -762,12 +767,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `once-declined` pushes `held-response` out, and neither rests on a document.
 ///
 /// `threshold-outside` pushes `verbatim-labels` out, and neither rests on a document.
+///
+/// `archetype-on-evidence` pushes `named-testimony` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("named-testimony", None),
         ("one-kind", None),
         ("unformed-citations", None),
         ("no-comparative-edge", None),
@@ -775,6 +781,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("class-reason", None),
         ("once-declined", None),
         ("threshold-outside", None),
+        ("archetype-on-evidence", None),
     ];
 
     let root = repo_root();
