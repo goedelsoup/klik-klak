@@ -69,14 +69,6 @@ does not re-emit it.
 
 - **:77** — **What this does not decide.** Whether a design that did include geometry should have one relation or three. That design exists now, as a scene layer beside `.game`, and it has none of the three: every target is one rectangle and no two overlap. [verified] — `engine/play/tests/screen.rs`, where a sc…
 
-### [line-format](line-format.yml)
-
-- **:101** — **What this does not do: derive the reader from the table.** The forms are *held against* the match arms, not generating them — a construct's arity is checked by a row and its meaning is still an arm, which is the same boundary `parser-silence` drew one level in. Deriving a reader from a table means…
-
-### [parser-silence](parser-silence.yml)
-
-- **:91** — **What this does not do: give the format a grammar.** Sixteen branches each stating their own arity is better than sixteen branches stating nothing, and it is not a specification. The boundary this phase draws is that a construct must account for its line; what a construct *is* remains a match arm. …
-
 ### [resolver-kind](resolver-kind.yml)
 
 - **:100** — **And it does not retire the three.** A question nothing in reach can answer is still a live question about adventure games, and `testimony` is a standing account of why rather than a retirement. [calculators](calculators.yml) retired two skills because *the thing that wanted them went away*; nothin…
@@ -97,7 +89,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**21 open.**
+**19 open.**
 
 ## What nothing cites
 
