@@ -74,7 +74,9 @@ rationale: |
   **What the menu now reads, and why it reads slightly oddly.** *"Use a short crowbar with a
   nailed-shut crate"* — because an author writes hotspot labels as noun phrases with articles, and
   a template that assumed otherwise would be telling authors how to write. Delores's authors face
-  the same seam and the corpus has no evidence either way about which side should bend. `[open]`
+  the same seam and the corpus has no evidence either way about which side should bend. `[open]` — *quoted; answered by [verbatim-labels](verbatim-labels.yml).*
+
+  *Since closed.* The label wins. The template inserts it exactly as written.
 
   **Thimbleweed Park removed the sentence line and kept the verbs**, and Delores's popup shows
   verbs at the object with no sentence at all ([twp-dev-diary](../catalog/twp-dev-diary.md),
