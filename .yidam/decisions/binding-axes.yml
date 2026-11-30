@@ -84,4 +84,6 @@ rationale: |
   `default-binding` says `unary` and a default is whatever the menu did not cover. Neither was
   measured here, because this phase went looking for one node's tags and the class was what it
   found, and re-opening three nodes on the strength of a fourth's correction is how a phase stops
-  being about anything. `[open]`
+  being about anything. `[open]` — *quoted; answered by [role-shapes-any](role-shapes-any.yml).*
+
+  *Since closed.* Both measured: each happens under more than one shape, and both now declare `any`.
