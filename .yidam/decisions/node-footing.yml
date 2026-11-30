@@ -1,0 +1,27 @@
+id: node-footing
+summary: >-
+  A claim inherits its source from the node it sits in. A citation early in a node supports the
+  paragraphs after it, and the footing check reads nodes, not paragraphs.
+context: |
+  [evidence-kinds](evidence-kinds.yml) found that a node establishes a source once and argues from
+  it for several paragraphs, so a claim's footing is a fact about its node while any check sees its
+  paragraph. It left open whether a claim inherits its source from the node or carries its own.
+
+  The owner chose inheritance from the node.
+decision: |
+  **1. The check that exists.** The footing check counts sources per node and names nodes that
+  rest on one entry or one line. [verified] — `crates/design-gate/tests/footing.rs`.
+
+  **2. The decision: inherited.** A `[verified]` claim is supported by a source cited anywhere in
+  its node. No claim must repeat a citation already in its node, and no check is added per
+  paragraph. The marker closes.
+rationale: |
+  **Why the node.** That is how every node here is written, and requiring a citation per claim
+  would add a repeat to most paragraphs. The node is also the unit the graph sees: an edge runs
+  from a file, not from a paragraph. [inference]
+
+  **What it costs.** The risk [evidence-kinds](evidence-kinds.yml) named stays. If an early
+  citation is removed, the claims after it lose their support and nothing reports which ones.
+  [inference]
+
+  **What this does not settle.** Nothing new.
