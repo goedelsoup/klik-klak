@@ -92,7 +92,9 @@ rationale: |
   [drawn-boundary](drawn-boundary.yml) made that permanent, but the scene layer draws regions
   now, and none of its regions wants the relation. And the tractability figures are still measured on games
   no author would produce, which `design/specimen/README.md` has said since it was written and
-  which nothing here changes. `[open]`
+  which nothing here changes. `[open]` — *quoted; answered by [no-identity-relation](no-identity-relation.yml).*
+
+  *Since closed.* The identity half: none adopted. The tractability half: answered by [measured-shapes](measured-shapes.yml).
 
   **One correction fell out of the measurement and is larger than the finding.** Counting frame
   against prose across the shipped game's verb slots meant counting `VERB_OK`, and this corpus had
