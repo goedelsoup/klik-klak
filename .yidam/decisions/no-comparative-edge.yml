@@ -1,0 +1,32 @@
+id: no-comparative-edge
+summary: >-
+  The comparative tier gets no relationship of its own until a query needs one. Every node that
+  cites a later engine points at an argument in prose, and none asks the graph a question that an
+  edge would answer.
+context: |
+  [priority-edge](priority-edge.yml) found that `prior-art`'s only incoming relationship is
+  `originated-in`, which cannot reach an engine built in 2017, although the tier exists to compare
+  across time. It refused the inverse edge on precedent and left open whether the tier wants a
+  relationship of its own.
+
+  The owner chose to wait for a query that needs one.
+decision: |
+  **1. The figures now.** Three corpus nodes cite `prior-art/thimbleweed-park` in prose, and so
+  does one class page. Each sentence points the reader at an argument. [verified] — the corpus
+  prose. priority-edge counted four nodes, and these are four files, one of them a class page.
+
+  **2. The decision: no new relationship.** `prior-art.ont.yml` keeps its three outgoing
+  relationships. A comparative relationship is declared when somebody writes a `yidam query` that
+  needs it and finds that the graph cannot answer. The marker closes.
+rationale: |
+  **Why a query is the condition.** A relationship is how a reader asks the graph a question.
+  Prose already carries a pointer to an argument, and [prose-edges](prose-edges.yml) found that
+  most prose citations are pointers of exactly that kind. An edge added before anyone has a
+  question is the case priority-edge named, a relationship added because a class looks lonely.
+  [inference]
+
+  **What it costs.** The comparison is invisible to `query` and `neighbors`, so a reader who
+  starts from the graph will not find the later engine. They will find it in the prose of the
+  three nodes. [inference]
+
+  **What this does not settle.** Nothing new.
