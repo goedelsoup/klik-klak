@@ -98,7 +98,9 @@ decision: |
   match arms, not generating them — a construct's arity is checked by a row and its meaning is
   still an arm, which is the same boundary `parser-silence` drew one level in. Deriving a reader
   from a table means an interpreter for the table, and a sixteen-row table with six shapes in it
-  would need more machinery than the arms it replaced. `[open]`
+  would need more machinery than the arms it replaced. `[open]` — *quoted; answered by [table-not-grammar](table-not-grammar.yml).*
+
+  *Since closed.* The reader is not derived from the table, and the table stays a check.
 rationale: |
   **The question was posed as a choice between two spellings and the answer is that it was a
   category error.** `parser-silence` asked whether the declaration half should be described *the

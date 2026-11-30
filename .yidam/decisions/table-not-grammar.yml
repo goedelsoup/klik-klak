@@ -1,0 +1,27 @@
+id: table-not-grammar
+summary: >-
+  The declaration half of `.game` gets no written grammar. The forms table checks each
+  construct's arity, and the match arms keep its meaning.
+context: |
+  [parser-silence](parser-silence.yml) made every construct account for its line and left open
+  whether the declaration half should have a grammar the reader is derived from.
+  [line-format](line-format.yml) then held the forms against the arms and left open deriving the
+  reader from the table.
+
+  The owner chose to keep the table as a check.
+decision: |
+  **1. The decision: no grammar.** `FORMS` in `crates/game-format/src/forms.rs` stays a table the
+  arms are checked against, not a source the reader is generated from. Both markers close.
+  [verified] — the constant is declared there.
+
+  **2. What the predicate half keeps.** The binding body has a grammar of its own because it is
+  recursive. That is unchanged.
+rationale: |
+  **Why not derive the reader.** Deriving it needs an interpreter for the table, and for a flat
+  table of a few shapes that is more machinery than the arms it would replace. That is
+  [line-format](line-format.yml)'s own measurement. [inference]
+
+  **What it costs.** A construct's meaning is still code rather than a specification. The table
+  catches a wrong arity and cannot catch a wrong meaning. [inference]
+
+  **What this does not settle.** Nothing new.

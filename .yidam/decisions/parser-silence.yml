@@ -88,7 +88,9 @@ decision: |
   boundary this phase draws is that a construct must account for its line; what a construct *is*
   remains a match arm. Whether the declaration half should be described the way the expression
   half is — a written grammar, from which the reader is derived rather than compared — is a real
-  question and is not answered here. `[open]`
+  question and is not answered here. `[open]` — *quoted; answered by [table-not-grammar](table-not-grammar.yml).*
+
+  *Since closed.* No written grammar. The forms table is held against the arms.
 rationale: |
   **The shape of the defect is the shape of the design's best idea, inverted.** This project's
   central claim is that a bounded language is worth its constraints because it can be checked

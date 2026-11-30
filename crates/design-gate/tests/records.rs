@@ -20,7 +20,7 @@
 //! count only the first.
 //!
 //! **`cli/v0.12.0` gave the records a reader**, which is half of what this file was written
-//! because they did not have. `yidam decisions-log` lists all 21, newest first, with each
+//! because they did not have. `yidam decisions-log` lists all 19, newest first, with each
 //! `summary:`. It is read-only, owns no REGEN block, and reads exactly the one field this
 //! repository has never edited — see `no_record_has_changed_what_it_decided`. So the two indexes
 //! of this directory are complementary rather than redundant: the command says what was decided,
@@ -374,6 +374,9 @@ fn summary(src: &str) -> String {
 ///
 /// `archetype-on-evidence` moved it to 1029: five, none of them a path no record had written
 /// before.
+///
+/// `table-not-grammar` moved it to 1034 and the source files to 94: the forms table, which
+/// no record had written before.
 #[test]
 fn every_path_written_in_a_record_resolves() {
     let root = repo_root();
@@ -397,7 +400,7 @@ fn every_path_written_in_a_record_resolves() {
         "a path written in a decision record must point at something:\n  {}",
         bad.join("\n  ")
     );
-    assert_eq!((total, mentions, tests.len()), (1029, 162, 93));
+    assert_eq!((total, mentions, tests.len()), (1034, 162, 94));
 }
 
 /// **Seven of ninety records are cited by nothing, against three of forty-four nodes.**
@@ -605,7 +608,10 @@ fn a_record_nothing_cites_is_named() {
     //
     // `archetype-on-evidence` is the 141st and adds four: it cites `exit-archetype` and
     // `duplication`, and each marker it closed cites it back.
-    assert_eq!((c.len(), edges), (141, 562));
+    //
+    // `table-not-grammar` is the 142nd and adds four: it cites `parser-silence` and
+    // `line-format`, and each marker it closed cites it back.
+    assert_eq!((c.len(), edges), (142, 566));
 }
 
 /// **The directory holding half the artifact had no index, and now the index is the listing.**
@@ -723,7 +729,7 @@ fn the_index_this_directory_never_had_is_current() {
         have, full,
         "the index is stale — REGEN=1 cargo test -p design-gate --test records"
     );
-    assert_eq!(total, 21, "live open questions in this directory");
+    assert_eq!(total, 19, "live open questions in this directory");
 }
 
 /// **What a record decided has never changed. What it owes changes constantly, and the two are
@@ -972,9 +978,13 @@ fn no_record_has_changed_what_it_decided() {
     // The eightieth is `exit-archetype`, edited for the first time: it asked whether an archetype
     // per shape scales, and `archetype-on-evidence` closed the marker on the same line. The summary
     // did not move.
+    //
+    // The eighty-first is `line-format`, edited for the first time: it asked whether the reader
+    // should be derived from the table, and `table-not-grammar` closed the marker on the same line.
+    // The summary did not move.
     assert_eq!(
         edited,
-        80,
+        81,
         "records with a commit after the one that wrote them \
          ({} not yet committed, and not judged: {uncommitted:?})",
         uncommitted.len()
