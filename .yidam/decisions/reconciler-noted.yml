@@ -1,0 +1,29 @@
+id: reconciler-noted
+summary: >-
+  The reconciler stays a consequence noted in prose, not a fifth kind of subsystem. This corpus
+  describes one design, and the component belongs to the other.
+context: |
+  [arrival-realizer](arrival-realizer.yml) found that a design storing presentation or affordance,
+  rather than computing it, gets back a fourth component that reconciles what was stored with what
+  is true. It left open whether that makes the reconciler a kind of subsystem worth naming for the
+  engines that have one, or just a consequence to note.
+
+  The owner chose to note it and not name it.
+decision: |
+  **1. The decision: noted, not named.** No subsystem node is added for a reconciler, and no
+  class gains a value for it. The consequence stays where
+  [arrival-realizer](arrival-realizer.yml) wrote it: storing either thing costs an engine
+  component. The marker closes.
+
+  **2. What would reopen it.** A corpus node about an engine that has a reconciler, written from
+  a source on that engine, where the component cannot be said without a node to point at.
+rationale: |
+  **Why not name it.** Every subsystem here is one this design's engine realizes, and the gate
+  fails a `realizes:` line naming a node the corpus does not declare. A reconciler node would be
+  the first subsystem with no realizer and no evidence from another engine either, which is a node
+  added speculatively. [inference]
+
+  **What it costs.** A reader comparing engines finds the reconciler in one record's prose and
+  not in the graph. `yidam query` cannot return it. [inference]
+
+  **What this does not settle.** Nothing new.

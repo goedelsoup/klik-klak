@@ -107,4 +107,6 @@ rationale: |
   `effect-list-semantics` nor `verb-menu` could have seen from where it stood. Whether that makes
   the reconciler a *fifth kind of subsystem* worth naming for the engines that have one, or just a
   consequence to note, is not decided: this corpus describes one design and the component belongs
-  to the other. `[open]`
+  to the other. `[open]` — *quoted; answered by [reconciler-noted](reconciler-noted.yml).*
+
+  *Since closed.* Noted, not named: no subsystem node for a reconciler.

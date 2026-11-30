@@ -28,10 +28,6 @@ does not re-emit it.
 
 - **:61** — **What testimony bought is a reason, and it does not pretend to be a census.** One maker's post closes a question about that maker's decision. It is the weakest kind of evidence for questions about what authors in general experienced, and two of the three questions are that kind. That is the one par…
 
-### [arrival-realizer](arrival-realizer.yml)
-
-- **:110** — **What this does not settle.** The answer is conditional on two refusals holding, and this is the first place they combine. A design that stored presentation, or that stored affordance instead of computing it, gets the fourth component back — and nothing in this corpus records that choosing to store…
-
 ### [binary-dimension](binary-dimension.yml)
 
 - **:79** — **What stays open.** The reduction being free to the analysis is a fact about *this* checker, and this checker treats inventory as a count per item with a declared ceiling. A checker that modelled the item's identity — which of two crowbars — might not be indifferent, and nothing here has one.
@@ -81,7 +77,7 @@ does not re-emit it.
 
 - **:97** — **What this does not settle.** Whether the derivation is the *right* interface, which is a question about players and has no instrument here. Every figure above says what this design's menu *is*; none of them says a player could use it, and `.yidam/decisions/default-binding.yml`'s observation that t…
 
-**17 open.**
+**16 open.**
 
 ## What nothing cites
 
@@ -153,6 +149,7 @@ list is the one that record holds as a tripwire.
 - [ontology](ontology.yml)
 - [presentation-outside](presentation-outside.yml)
 - [proposals](proposals.yml)
+- [reconciler-noted](reconciler-noted.yml)
 - [runtime-boundaries](runtime-boundaries.yml)
 - [second-character](second-character.yml)
 - [seed-scope](seed-scope.yml)
