@@ -301,11 +301,14 @@ fn seven_phases_put_five_percent_of_their_lines_in_the_corpus() {
 /// a node no engine here realizes.
 ///
 /// `measured-shapes` is the 146th and rests on the engine: the scaling test is its evidence.
+///
+/// `no-identity-relation` is the 147th and rests on the engine: the scene layer's test is its
+/// evidence.
 #[test]
 fn the_evidence_each_record_rests_on() {
     let root = repo_root();
     let all = records(&root);
-    assert_eq!(all.len(), 146, "every record, in the order it was created");
+    assert_eq!(all.len(), 147, "every record, in the order it was created");
 
     let (mut document, mut engine, mut gate, mut alone, mut neither) = (0, 0, 0, 0, 0);
     for rel in &all {
@@ -318,7 +321,7 @@ fn the_evidence_each_record_rests_on() {
     }
     assert_eq!(
         (document, engine, gate),
-        (67, 71, 51),
+        (67, 72, 51),
         "records citing a document, the engine crates, and the gate — they overlap"
     );
     assert_eq!(
@@ -615,6 +618,8 @@ fn the_evidence_each_record_rests_on() {
 /// `reconciler-noted` makes it twenty-eight: it cites no evidence path.
 ///
 /// `measured-shapes` makes it twenty-nine: it cites the checker's scaling test and no document.
+///
+/// `no-identity-relation` makes it thirty: it cites the scene layer's test and no document.
 #[test]
 fn the_run_of_records_that_needed_no_document_is_broken() {
     let root = repo_root();
@@ -630,7 +635,7 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
     let gate_alone = run(&|r: &Rests| r.gate && !r.document && !r.engine);
     assert_eq!(
         (no_document, gate_alone),
-        (29, 0),
+        (30, 0),
         "consecutive newest records citing no catalog entry, and resting on the gate alone"
     );
 }
@@ -802,12 +807,13 @@ fn the_run_of_records_that_needed_no_document_is_broken() {
 /// `reconciler-noted` pushes `named-assertion` out, and neither rests on a document.
 ///
 /// `measured-shapes` pushes `class-reason` out, and neither rests on a document.
+///
+/// `no-identity-relation` pushes `once-declined` out, and neither rests on a document.
 #[test]
 fn the_last_eight_phases_mostly_re_read() {
     /// Each of the last eight records, and whether the document it rests on was new to this
     /// repository when the phase opened. `None` where the phase rested on no document.
     const RECENT: [(&str, Option<bool>); 8] = [
-        ("once-declined", None),
         ("threshold-outside", None),
         ("archetype-on-evidence", None),
         ("table-not-grammar", None),
@@ -815,6 +821,7 @@ fn the_last_eight_phases_mostly_re_read() {
         ("kept-realizes", None),
         ("reconciler-noted", None),
         ("measured-shapes", None),
+        ("no-identity-relation", None),
     ];
 
     let root = repo_root();
