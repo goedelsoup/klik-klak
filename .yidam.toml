@@ -14,12 +14,13 @@
 
 [yidam]
 origin    = "https://github.com/goedelsoup/yidam.git"
-commit    = "b99f56036bbc240dc364976bd211a24885ca039b"
-template  = "v0.17.0+4"
-committed = "2026-11-26"
-release   = "cli/v0.27.0+4"
+commit    = "1f5c3b72e8a79ed3f9d0816630cb597697f12f4d"
+template  = "v0.18.0"
+committed = "2026-12-03"
+release   = "cli/v0.28.0"
 cli       = "0.27.0 (b99f5603)"
 
 [build]
-# The index feature: `.yidam/decisions/index-install.yml`.
+# Features this repository's yidam binary must have beyond the released default set.
+# `mise run yidam-build` compiles rather than downloading when a release lacks one.
 features = ["index"]
