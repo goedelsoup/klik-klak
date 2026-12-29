@@ -4,9 +4,8 @@
 # repository. Updated by `mise run yidam-vendor-update`.
 #
 # `commit` is the resolvable pin: it is what the re-vendor procedure and CI
-# check out. `template` is the nearest template tag at or before it, `+n` when
-# n commits past, or "untagged". `committed` is that commit's date.
-# `release` is the cli/v* release the pin installs, `+n` when past it.
+# check out. `committed` is that commit's date. `release` is the cli/v*
+# release the pin installs, `+n` when n commits past it, or "unreleased".
 # `cli` is the binary that wrote this file, not the one the pin installs:
 # version (build commit).
 #
@@ -14,11 +13,10 @@
 
 [yidam]
 origin    = "https://github.com/goedelsoup/yidam.git"
-commit    = "1f5c3b72e8a79ed3f9d0816630cb597697f12f4d"
-template  = "v0.18.0"
-committed = "2026-12-03"
-release   = "cli/v0.28.0"
-cli       = "0.27.0 (b99f5603)"
+commit    = "b47e80976b837a525a6d37f50683cafc49480c1f"
+committed = "2026-12-28"
+release   = "cli/v0.37.0"
+cli       = "0.37.0 (b47e809)"
 
 [build]
 # Features this repository's yidam binary must have beyond the released default set.
