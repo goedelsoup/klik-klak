@@ -61,10 +61,10 @@ readers and agents can assess the node's reliability without reading sources:
 - **Write the tag exactly, and put anything else beside it.** `[verified — Pearl 2009]` is not
   a tag. Write `[verified]` and then the citation. `yidam lint` reports the near miss as
   `claim-tag-malformed`. [why](agent-conduct.evidence.md#claim-tag-malformed)
-- **A `[verified]` claim in a node that links no catalog entry is reported**, as
-  `verified-unsourced`. The fix is a citation or a demotion, and which it is belongs to you:
-  nothing proposes a promotion. A `cites:` into a dependency does not discharge it, because a
-  foreign tag is the producer's and does not transfer.
+- **A `[verified]` claim in a node that links no catalog entry and names no decision record
+  is reported**, as `verified-unsourced`. The fix is a citation or a demotion, and which it is
+  belongs to you: nothing proposes a promotion. A `cites:` into a dependency does not discharge
+  it, because a foreign tag is the producer's and does not transfer.
   [why](agent-conduct.evidence.md#verified-unsourced)
 - **To name a tag rather than make one, say that you are naming it.** The signal is **grammar,
   not typography** — a tag is read as named on four shapes and no others:
@@ -133,7 +133,7 @@ Four checks read them, and all four are named in `GRAPH.md`:
 - `edge-standing-unheld` reports an edge asserting a standing stronger than one its own
   endpoints declare. A node's standing there is the declared claim-typed field below, not the
   weakest marker in its prose; a node that declares no claim-typed field has no standing and is
-  compared to nothing. The check is one-directional, so an `open` edge between two `verified`
+  compared to nothing, and so is a question whose label begins with `?`. The check is one-directional, so an `open` edge between two `verified`
   nodes is not a defect. Prefer the demotion to the promotion.
   [why](agent-conduct.evidence.md#edge-standing-unheld)
 - `edge-source-unresolved` reports an edge whose `source:` names nothing this repository holds,

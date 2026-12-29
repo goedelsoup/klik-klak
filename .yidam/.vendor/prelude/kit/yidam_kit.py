@@ -25,6 +25,11 @@ step with nothing committed if a row breaks one.
 A step that reads a table a catalog entry declares reads it with `table(path)`, which types its
 cells by the declaration `yidam run` names in `$YIDAM_TABLES` (RFC-0059 §2.4).
 
+The rest of the step contract has one accessor per name: `in_dir()`, `out_dir()`, `step()` and
+`input_commit()`, and `computed_dir()`, the `.yidam/computed` directory under `out_dir()`, made if
+it is not there. Each refuses a name that is unset or blank, as `read()` and `table()` do. The
+`sys.path` line above reads `$YIDAM_IN` itself, because the kit is not imported yet.
+
 `yidam_kit.rs` is the same kit in Rust. The two are held to one another's output by the
 template's tests, byte for byte on the writer's side.
 """
@@ -45,6 +50,63 @@ SIGNALS_FORMAT_VERSION = 1
 
 class KitError(ValueError):
     """A graph this kit cannot read, or a value it will not write."""
+
+
+# -- the step contract -----------------------------------------------------------------------
+
+# Rust's `char::is_whitespace`, the Unicode White_Space property. `str.strip()` with no argument
+# also strips U+001C to U+001F, so a name set to one of those would be blank here and a value in
+# the Rust kit and the SDKs.
+_WHITE_SPACE = "".join(
+    chr(c)
+    for c in [*range(0x09, 0x0E), 0x20, 0x85, 0xA0, 0x1680, *range(0x2000, 0x200B), 0x2028,
+              0x2029, 0x202F, 0x205F, 0x3000]
+)
+
+
+def _blank(value):
+    return not value.strip(_WHITE_SPACE)
+
+
+def _contract(name, what):
+    """`$name`, or a refusal saying `what` is missing. A blank value is no value."""
+    value = os.environ.get(name, "")
+    if _blank(value):
+        raise KitError(
+            "no %s: $%s is unset. Is this step running under `yidam run`?" % (what, name)
+        )
+    return value
+
+
+def in_dir():
+    """The input tree `yidam run` stands the step in, from `$YIDAM_IN`."""
+    return _contract("YIDAM_IN", "input tree")
+
+
+def out_dir():
+    """The scratch tree the step writes into, from `$YIDAM_OUT`. `yidam run` commits it."""
+    return _contract("YIDAM_OUT", "output tree")
+
+
+def computed_dir():
+    """`.yidam/computed` under `out_dir()`, made if it is not there, where a calculator writes."""
+    path = os.path.join(out_dir(), ".yidam", "computed")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def step():
+    """The name of the step being run, from `$YIDAM_STEP`."""
+    return _contract("YIDAM_STEP", "step name")
+
+
+def input_commit():
+    """The commit the step's inputs were read at, from `$YIDAM_INPUT_COMMIT`.
+
+    Do not write it into an output: the receipt records it, and an output that carries it is new
+    at every run, so a re-run can never show the answer held.
+    """
+    return _contract("YIDAM_INPUT_COMMIT", "input commit")
 
 
 # -- reading ---------------------------------------------------------------------------------
@@ -314,8 +376,8 @@ def read(path=None):
     graph, and this says so rather than returning an empty one.
     """
     if path is None:
-        path = os.environ.get("YIDAM_GRAPH")
-        if not path:
+        path = os.environ.get("YIDAM_GRAPH", "")
+        if _blank(path):
             raise KitError(
                 "no resolved corpus: $YIDAM_GRAPH is unset. Does this step's `reads` cover "
                 ".yidam/corpus?"
@@ -327,24 +389,50 @@ def read(path=None):
 # -- tables ----------------------------------------------------------------------------------
 
 
+def _prelude(text):
+    """How many lines the `#` prelude a table file may open with is, and the text after it.
+
+    The longest run of lines from the start in which every line is empty or begins with `#`,
+    a trailing `\\r` not counted. Found in the raw lines, before a CSV reader sees them, as
+    `yidam`'s reader finds it. A `#` line after the header is a row.
+    """
+    count = 0
+    while text:
+        end = text.find("\n")
+        line, rest = (text, "") if end < 0 else (text[:end], text[end + 1 :])
+        if line.endswith("\r"):
+            line = line[:-1]
+        if line and not line.startswith("#"):
+            break
+        count += 1
+        text = rest
+    return count, text
+
+
 def _table_lines(text, fmt):
-    """The rows of a table file, the header first, read as `yidam`'s own reader reads them."""
+    """The rows of a table file, the header first, read as `yidam`'s own reader reads them.
+
+    With them, how many prelude lines come before the header.
+    """
     # A leading byte-order mark is not part of the first cell, to `yidam` either.
     if text.startswith("\ufeff"):
         text = text[1:]
+    skipped, text = _prelude(text)
+    if not text:
+        return skipped, []
     if fmt == "csv":
         # `yidam`'s reader has no cap on a cell, and Python's is 128 KiB unless raised.
         if csv.field_size_limit() <= len(text):
             csv.field_size_limit(min(len(text) + 1, 2**31 - 1))
         # A blank line is no record, as it is to `yidam`'s reader.
         try:
-            return [r for r in csv.reader(io.StringIO(text, newline="")) if r]
+            return skipped, [r for r in csv.reader(io.StringIO(text, newline="")) if r]
         except csv.Error as e:
             raise KitError("not readable as csv: %s" % e) from None
     rows = text.split("\n")
     if text.endswith("\n"):
         rows.pop()
-    return [(r[:-1] if r.endswith("\r") else r).split("\t") for r in rows]
+    return skipped, [(r[:-1] if r.endswith("\r") else r).split("\t") for r in rows]
 
 
 def _table_number(v):
@@ -374,15 +462,16 @@ def parse_table(declarations, path, text):
         )
     columns = decl["columns"]
     names = [c["name"] for c in columns]
-    lines = _table_lines(text, decl["format"])
+    skipped, lines = _table_lines(text, decl["format"])
     header = [h.strip() for h in lines[0]] if lines else []
     if header != names:
         raise KitError(
-            "%s: the header reads `%s`, and `%s` declares `%s`"
-            % (path, " ".join(header), decl["entry"], " ".join(names))
+            "%s: line %d: the header reads `%s`, and `%s` declares `%s`"
+            % (path, skipped + 1, " ".join(header), decl["entry"], " ".join(names))
         )
     rows = []
-    for number, cells in enumerate(lines[1:], 2):
+    # A row is numbered from the header's line, so a TSV row's number is its line in the file.
+    for number, cells in enumerate(lines[1:], skipped + 2):
         if len(cells) != len(columns):
             raise KitError(
                 "%s: row %d has %d cells, and `%s` declares %d columns"
@@ -409,18 +498,18 @@ def parse_table(declarations, path, text):
 def table(path, tables=None, root=None):
     """Read the declared table at `path`, repository-relative as its entry's `file` location.
 
-    `tables` defaults to `$YIDAM_TABLES` and `root` to `$YIDAM_IN`, which `yidam run` sets. See
-    `parse_table` for what a row is.
+    `tables` defaults to `$YIDAM_TABLES` and `root` to `in_dir()`, both of which `yidam run`
+    sets, and either missing is refused. See `parse_table` for what a row is.
     """
     if tables is None:
-        tables = os.environ.get("YIDAM_TABLES")
-        if not tables:
+        tables = os.environ.get("YIDAM_TABLES", "")
+        if _blank(tables):
             raise KitError(
                 "no table declarations: $YIDAM_TABLES is unset. Does this step's `reads` cover "
                 "a table a catalog entry declares?"
             )
     if root is None:
-        root = os.environ.get("YIDAM_IN", ".")
+        root = in_dir()
     with open(tables, encoding="utf-8") as f:
         declarations = f.read()
     with open(os.path.join(root, path), encoding="utf-8", newline="") as f:
