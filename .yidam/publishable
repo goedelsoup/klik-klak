@@ -1,0 +1,16 @@
+Who may read this corpus: anyone.
+
+It is published to be read at https://tonpa.goedelsoup.io/klik-klak, and as a bundle that other corpora can install.
+The bundle is attached to a release here when a `v*` tag is pushed.
+
+Why that is acceptable:
+
+- This repository is already public, so publishing shows nothing that was not already readable.
+- It is about how point-and-click adventure games are written. The people it names are game makers and authors, and
+  forum posters under the names they post with.
+- The games, manuals and threads it studies are not included. What is published is notes on them: figures,
+  file-and-line references and short quotations.
+
+The repository's MIT licence covers what was written here. It does not cover the games and manuals studied. Several of
+the game repositories carry no licence, and the one for Delores forbids redistribution. Published copies cannot be
+recalled.
