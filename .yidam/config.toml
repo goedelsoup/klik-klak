@@ -10,6 +10,11 @@
 # its unit in its name. An undeclared clock reports only that it is undeclared, so the
 # unit is learnable in exactly one way: set a value and read what `due` prints back.
 
+# Where this corpus is published. Copied into the bundle's manifest, so a corpus that installs
+# this one can cite a node at `<base>/node/<class>/<name>`. Top-level, so it goes above the
+# first section header.
+public_base = "https://tonpa.goedelsoup.io/klik-klak"
+
 [due]
 
 # How long an open question may stand, **in commits** — but not in commits since the
