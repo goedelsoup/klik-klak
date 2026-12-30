@@ -13,7 +13,7 @@
 # Where this corpus is published. Copied into the bundle's manifest, so a corpus that installs
 # this one can cite a node at `<base>/node/<class>/<name>`. Top-level, so it goes above the
 # first section header.
-public_base = "https://tonpa.goedelsoup.io/klik-klak"
+public_base = "https://tonpa.rigp.ai/goedelsoup/klik-klak"
 
 [due]
 
